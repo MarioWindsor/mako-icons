@@ -1,6 +1,6 @@
 {
   "name": "mako-icons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Mako icons: thin, rounded line icons on a 24 grid, drawn from geometry.",
   "private": true,
   "type": "module",

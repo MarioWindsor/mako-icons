@@ -1,8 +1,11 @@
 /* ==========================================================================
- * clog.mjs: the clear-space test (round 3, 13 Dec 2026). Shared by check.mjs and clog-table.mjs.
+ * clog.mjs: the clear-space test (round 3, 13 Dec 2026; lines moved to the fixed line 14 Dec).
+ * Shared by check.mjs and clog-table.mjs.
  *
- * Per icon, per size (16, 20, 24), per line (1.19, 1.36), with the drawing actually used at that
- * size (the small drawing up to its switch point), the icon is rasterised at SCALE x twice in a
+ * Per icon, per size (16, 20, 24), at that size's fixed line (sizes.mjs: 1.5 on the 24 grid, so
+ * 1px at 16, 1.25px at 20, 1.5px at 24; until 0.2.0 the test used 1.19 and 1.36px at every size),
+ * with the drawing actually used at that size (the small drawing up to its switch point), the
+ * icon is rasterised at SCALE x twice in a
  * canvas: once with a hairline (0.3 CSS px) and once with the real line (dots at 1.8 / 2.4 x).
  * Ink = alpha above half. Then:
  *   - holes: background regions not reachable from the border (flood fill). Every hole of the
@@ -13,13 +16,20 @@
  *     (the closest approach, found by growing every part outwards at once).
  * Parts of one continuous stroke that run close to each other without enclosing anything are not
  * measured (they are neither a hole nor separate parts).
+ * 32 and 64 are not run: their line on the grid is the same as 24's (32) or half of it (64) while
+ * every distance in px is larger, so a drawing that passes at 24 passes there too.
  * ========================================================================== */
 
 export var SCALE = 8;
 export var HAIRLINE = 0.3;
 export var MIN_CLEAR = 1; /* CSS px */
+import { sizeEntry, linePx } from './sizes.mjs';
+
 export var SIZES = [16, 20, 24];
-export var LINES = [1.19, 1.36];
+/* the line in CSS px at a size: the fixed line */
+export function lineAt(size) {
+	return linePx(sizeEntry(size));
+}
 
 /* the markup with the line baked in, as an image the canvas can draw */
 function standalone(markup, size, line) {
@@ -264,12 +274,11 @@ export async function clogTest(page, glyphs, small, upTo) {
 	for (var i = 0; i < names.length; i++) {
 		for (var s = 0; s < SIZES.length; s++) {
 			var used = drawingAt(names[i], SIZES[s], glyphs, small, upTo);
-			for (var l = 0; l < LINES.length; l++) {
-				var job = { scale: SCALE, size: SIZES[s], min: MIN_CLEAR, hair: standalone(used.markup, SIZES[s], HAIRLINE), real: standalone(used.markup, SIZES[s], LINES[l]) };
-				var found = await page.evaluate(MEASURE, job);
-				for (var f = 0; f < found.length; f++) {
-					results.push({ name: names[i], size: SIZES[s], line: LINES[l], what: found[f].what, px: found[f].px, small: used.small });
-				}
+			var line = lineAt(SIZES[s]);
+			var job = { scale: SCALE, size: SIZES[s], min: MIN_CLEAR, hair: standalone(used.markup, SIZES[s], HAIRLINE), real: standalone(used.markup, SIZES[s], line) };
+			var found = await page.evaluate(MEASURE, job);
+			for (var f = 0; f < found.length; f++) {
+				results.push({ name: names[i], size: SIZES[s], line: line, what: found[f].what, px: found[f].px, small: used.small });
 			}
 		}
 	}

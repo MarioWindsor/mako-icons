@@ -1,0 +1,154 @@
+/* ========================================================================== *
+ * mako-saas-tokens.css · a copy of Mako SaaS's tokens, for this repository's own pages
+ * --------------------------------------------------------------------------
+ * MIRRORS Mako SaaS 0.2.0 (css/0-root.css and css/5-theme.css). Not a new set of values: the
+ * root sizes and the theme roles these pages use, copied by name, with the default "ink" accent
+ * and plain grey neutrals (--neutral-chroma 0, so each step is written with chroma 0).
+ * Read by: index.html (the contact sheet, linked) and build-preview.mjs (inlined into
+ * dist/index.html, which must stay self-contained). When Mako SaaS changes a value, change it here.
+ * Light by default; dark under prefers-color-scheme: dark (unless .theme-light) and under
+ * .theme-dark, the framework's method. The preview page has no script for its switch: build-
+ * preview.mjs adds its radio inputs to the same selectors.
+ * The only px: the 16px and the 1px hairline.
+ * ========================================================================== */
+
+:root {
+	color-scheme: light dark;
+
+	/* == SIZE AND SPACE == */
+	--space-100: 16px;
+	--space-min: calc(var(--space-100) / 8);           /*  2 */
+	--space-25: calc(var(--space-100) / 4);            /*  4 */
+	--space-50: calc(var(--space-100) / 2);            /*  8 */
+	--space-75: calc(var(--space-100) * 0.75);         /* 12 */
+	--space-125: calc(var(--space-100) * 1.25);        /* 20 */
+	--space-150: calc(var(--space-100) * 1.5);         /* 24 */
+	--space-175: calc(var(--space-100) * 1.75);        /* 28 */
+	--space-200: calc(var(--space-100) * 2);           /* 32 */
+	--space-250: calc(var(--space-100) * 2.5);         /* 40 */
+	--space-300: calc(var(--space-100) * 3);           /* 48 */
+	--space-400: calc(var(--space-100) * 4);           /* 64 */
+	--border-width: 1px;
+
+	/* == TYPE: one scale at every width == */
+	--h4: var(--space-200);                            /* 32 */
+	--h5: var(--space-150);                            /* 24 */
+	--h6: var(--space-125);                            /* 20 */
+	--p: var(--space-100);                             /* 16 */
+	--label: calc(var(--space-100) * 0.875);           /* 14 */
+	--small: var(--space-75);                          /* 12 */
+	--font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--fontweight-large-text: 300;
+	--fontweight-large-text-bold: 500;
+	--fontweight-small-text: 400;
+	--fontweight-small-text-bold: 600;
+	--lineheight: 1.5;
+	--lineheight-tight: 1.25;
+
+	/* == CONTROLS, ICONS, LAYOUT == */
+	--space-button: var(--space-300);                  /* 48 */
+	--icon: var(--space-125);                          /* 20 */
+	--icon-small: var(--space-100);                    /* 16 */
+	--icon-large: var(--space-200);                    /* 32 */
+	--icon-xlarge: var(--space-400);                   /* 64 */
+	--gutter: var(--space-100);                        /* 16, then 24 from 1000px */
+	--card: calc(var(--p) * 20);                       /* 320 */
+	--container-width: calc(var(--card) * 5);          /* 1600 */
+	--radius: var(--space-50);                         /*  8 */
+	--radius-large: var(--space-100);                  /* 16 */
+	--radius-round: calc(var(--space-button) / 2);     /* 24 */
+	--shadow-raised: 0 var(--space-min) var(--space-50);
+
+	/* == THEME: light values == */
+	--neutral-0: oklch(0.997 0 0);
+	--neutral-50: oklch(0.975 0 0);
+	--neutral-100: oklch(0.948 0 0);
+	--neutral-200: oklch(0.905 0 0);
+	--neutral-300: oklch(0.855 0 0);
+	--neutral-500: oklch(0.640 0 0);
+	--neutral-600: oklch(0.530 0 0);
+	--neutral-700: oklch(0.460 0 0);
+	--neutral-900: oklch(0.290 0 0);
+	--accent: oklch(0.220 0 0);
+	--on-accent: oklch(1 0 0);
+	--accent-mark: oklch(0.220 0 0);
+	--raised-selected: var(--neutral-0);
+	--alert-error: oklch(0.520 0.2095 4);
+	--alert-info: oklch(0.510 0.1531 252);
+}
+
+@media (min-width: 1000px) {
+	:root {
+		--gutter: var(--space-150);                    /* 24 */
+	}
+}
+
+/* == THEME: dark values, twice (the system's dark, and the forced class), kept identical == */
+@media screen and (prefers-color-scheme: dark) {
+	:root:not(.theme-light) {
+		--neutral-0: oklch(0.165 0 0);
+		--neutral-50: oklch(0.220 0 0);
+		--neutral-100: oklch(0.290 0 0);
+		--neutral-200: oklch(0.380 0 0);
+		--neutral-300: oklch(0.460 0 0);
+		--neutral-500: oklch(0.640 0 0);
+		--neutral-600: oklch(0.790 0 0);
+		--neutral-700: oklch(0.855 0 0);
+		--neutral-900: oklch(0.948 0 0);
+		--accent: oklch(0.948 0 0);
+		--on-accent: oklch(0.165 0 0);
+		--accent-mark: oklch(0.948 0 0);
+		--raised-selected: var(--neutral-200);
+		--alert-error: oklch(0.840 0.093 4);
+		--alert-info: oklch(0.840 0.0817 252);
+	}
+}
+
+@media screen {
+	:root.theme-dark {
+		--neutral-0: oklch(0.165 0 0);
+		--neutral-50: oklch(0.220 0 0);
+		--neutral-100: oklch(0.290 0 0);
+		--neutral-200: oklch(0.380 0 0);
+		--neutral-300: oklch(0.460 0 0);
+		--neutral-500: oklch(0.640 0 0);
+		--neutral-600: oklch(0.790 0 0);
+		--neutral-700: oklch(0.855 0 0);
+		--neutral-900: oklch(0.948 0 0);
+		--accent: oklch(0.948 0 0);
+		--on-accent: oklch(0.165 0 0);
+		--accent-mark: oklch(0.948 0 0);
+		--raised-selected: var(--neutral-200);
+		--alert-error: oklch(0.840 0.093 4);
+		--alert-info: oklch(0.840 0.0817 252);
+		color-scheme: dark;
+	}
+}
+
+:root.theme-light {
+	color-scheme: light;
+}
+
+/* == THE ROLES == */
+:root {
+	--background: var(--neutral-0);
+	--surface: var(--neutral-0);
+	--panel: var(--neutral-50);
+	--line: var(--neutral-100);
+	--line-2: var(--neutral-200);
+	--field: var(--neutral-500);
+	--ink: var(--neutral-900);
+	--ink-2: var(--neutral-700);
+	--muted: var(--neutral-600);
+	--accent-soft: color-mix(in oklab, var(--accent) 35%, transparent);
+	--ink-wash: color-mix(in oklab, var(--ink) 8%, transparent);
+	--ink-wash-2: color-mix(in oklab, var(--ink) 16%, transparent);
+	--ink-soft: color-mix(in oklab, var(--ink) 35%, transparent);
+	--shadow: oklch(0.2 0 0 / 0.14);
+	--focus-glow: 0 0 var(--space-min) 0 var(--accent-mark), 0 0 var(--space-50) var(--space-min) var(--accent-soft);
+}
+
+:focus-visible {
+	outline: none;
+	box-shadow: var(--focus-glow);
+}

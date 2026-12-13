@@ -1,7 +1,71 @@
 {
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"count": 115,
 	"line": 1.5,
+	"lineUnit": "the 24 grid",
+	"sizes": [
+		{
+			"size": 16,
+			"role": "--icon-small",
+			"line": 1.5,
+			"linePx": 1,
+			"dot": 2.7,
+			"dotLarge": 3.6,
+			"drawing": "small where the icon has one (see \"small\"), otherwise the default",
+			"files": "svg/16/<name>.svg for the small drawings, svg/<name>.svg for the rest",
+			"symbol": "<name>-16 for the small drawings, <name> for the rest",
+			"className": "mako-icon-16"
+		},
+		{
+			"size": 20,
+			"role": "--icon",
+			"line": 1.5,
+			"linePx": 1.25,
+			"dot": 2.7,
+			"dotLarge": 3.6,
+			"drawing": "default (small where \"small\" says 20)",
+			"files": "svg/<name>.svg",
+			"symbol": "<name>",
+			"className": "mako-icon-20"
+		},
+		{
+			"size": 24,
+			"role": null,
+			"line": 1.5,
+			"linePx": 1.5,
+			"dot": 2.7,
+			"dotLarge": 3.6,
+			"drawing": "default",
+			"files": "svg/<name>.svg",
+			"symbol": "<name>",
+			"className": "mako-icon-24"
+		},
+		{
+			"size": 32,
+			"role": "--icon-large",
+			"line": 1.5,
+			"linePx": 2,
+			"dot": 2.7,
+			"dotLarge": 3.6,
+			"drawing": "default",
+			"files": "svg/<name>.svg",
+			"symbol": "<name>",
+			"className": "mako-icon-32"
+		},
+		{
+			"size": 64,
+			"role": "--icon-xlarge",
+			"line": 0.75,
+			"linePx": 2,
+			"dot": 1.35,
+			"dotLarge": 1.8,
+			"drawing": "default",
+			"files": "svg/64/<name>.svg",
+			"symbol": "<name>-64",
+			"className": "mako-icon-64"
+		}
+	],
+	"defaultSize": "1.25em (20px beside 16px text), the default drawing and line 1.5",
 	"groups": [
 		{
 			"title": "Navigation",

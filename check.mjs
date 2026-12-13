@@ -7,7 +7,8 @@
  * stroke-width, style; more than 5 elements; more than 2 decimals; geometry
  * outside 2..22 on either axis (getBBox); a box drawn as rect; an svg/ file out
  * of step with glyphs.js (svg-file.mjs); console errors on the contact sheet; and (round 3) any
- * clear-space failure (clog.mjs) not in CLOG_EXCEPTIONS.
+ * clear-space failure (clog.mjs, at the fixed line) not in CLOG_EXCEPTIONS; the contact sheet's
+ * line and dots at each size not matching sizes.mjs.
  * ========================================================================== */
 
 import { readFileSync, readdirSync } from 'node:fs';
@@ -16,6 +17,7 @@ import vm from 'node:vm';
 import { launch } from './tools/browser.mjs';
 import { svgFile } from './svg-file.mjs';
 import { clogTest } from './clog.mjs';
+import { SIZES } from './sizes.mjs';
 
 var HERE = new URL('.', import.meta.url).pathname;
 
@@ -49,7 +51,8 @@ var DOT_CLASSES = ['icon-dot', 'icon-dot-large'];
 var FILL_ALLOWED_DEFAULT = ['whatsapp'];
 /* accepted clear-space exceptions: name -> reason */
 var CLOG_EXCEPTIONS = {
-	'qr-code': 'owner\'s decision: square in square at 20 and 24, dot at 16; test lines predate the fixed line'
+	/* at the fixed line (0.2.0): small 16px gap 0.75px; 20px hole 0.5px; 24px hole 0.5px */
+	'qr-code': 'owner\'s decision: square in square at 20 and 24, dot at 16; fails the test at the fixed line too (16: gap 0.75px, 20: hole 0.5px, 24: hole 0.5px)'
 };
 var OPACITY_ALLOWED = ['loader']; /* the faint track of the loader, the one opacity in the pack */
 
@@ -231,21 +234,25 @@ page.on('pageerror', function (e) { errors.push(String(e)); });
 await page.goto(pathToFileURL(HERE + 'index.html').href);
 await page.getByRole('button', { name: 'Grid', exact: true }).click();
 await page.getByRole('button', { name: 'Dark', exact: true }).click();
-await page.getByRole('button', { name: '1.36', exact: true }).click();
+await page.getByRole('button', { name: 'Sizes', exact: true }).click();
 var renderedCount = await page.$$eval('.pack-sizes svg.icon', function (nodes) { return nodes.length; });
-if (renderedCount !== TOTAL * 3) {
-	fail('sheet', renderedCount + ' icons in the sizes view, expected ' + (TOTAL * 3));
+if (renderedCount !== TOTAL * SIZES.length) {
+	fail('sheet', renderedCount + ' icons in the sizes view, expected ' + (TOTAL * SIZES.length));
 }
-/* the dot rule in the sheet's CSS: a dot's stroke is a multiple of the line, not the drawing */
-var dotWidths = await page.evaluate(function () {
-	var small = document.querySelector('.pack-sizes svg.icon .icon-dot');
-	var large = document.querySelector('.pack-sizes svg.icon .icon-dot-large');
-	var line = document.querySelector('.pack-sizes svg.icon path:not([class])');
-	return [getComputedStyle(line).strokeWidth, getComputedStyle(small).strokeWidth, getComputedStyle(large).strokeWidth];
-});
-var widthNumbers = dotWidths.map(function (w) { return parseFloat(w); });
-if (Math.abs(widthNumbers[0] - 1.36) > 0.01 || Math.abs(widthNumbers[1] - 1.36 * 1.8) > 0.01 || Math.abs(widthNumbers[2] - 1.36 * 2.4) > 0.01) {
-	fail('sheet', 'dot stroke widths at line 1.36 are ' + dotWidths.join(' / ') + ', expected 1.36 / 2.448 / 3.264 px');
+/* the sheet's line at each size is the fixed line (sizes.mjs), and a dot is 1.8 / 2.4 x the line */
+var dotWidths = [];
+for (var sz = 0; sz < SIZES.length; sz++) {
+	var entry = SIZES[sz];
+	var widths = await page.evaluate(function (size) {
+		var line = document.querySelector('.pack-sizes svg.icon[data-size="' + size + '"] path:not([class])');
+		var small = document.querySelector('.pack-sizes svg.icon[data-size="' + size + '"] .icon-dot');
+		var large = document.querySelector('.pack-sizes svg.icon[data-size="' + size + '"] .icon-dot-large');
+		return [parseFloat(getComputedStyle(line).strokeWidth), parseFloat(getComputedStyle(small).strokeWidth), parseFloat(getComputedStyle(large).strokeWidth)];
+	}, entry.size);
+	dotWidths.push(entry.size + ': ' + widths.join(' / '));
+	if (Math.abs(widths[0] - entry.line) > 0.01 || Math.abs(widths[1] - entry.line * 1.8) > 0.01 || Math.abs(widths[2] - entry.line * 2.4) > 0.01) {
+		fail('sheet', 'at ' + entry.size + ' the line / dots are ' + widths.join(' / ') + ' on the grid, expected ' + entry.line + ' / ' + entry.line * 1.8 + ' / ' + entry.line * 2.4);
+	}
 }
 var boxes = await page.evaluate(function (input) {
 	var out = [];
@@ -282,7 +289,7 @@ for (var cf = 0; cf < clogResults.length; cf++) {
 		continue;
 	}
 	clogFailures++;
-	fail(c.name + (c.small ? ' (small)' : ''), 'clear space: ' + c.what + ' ' + c.px + 'px at ' + c.size + 'px, line ' + c.line + ' (needs 1px)');
+	fail(c.name + (c.small ? ' (small)' : ''), 'clear space: ' + c.what + ' ' + c.px + 'px at ' + c.size + 'px, line ' + c.line + 'px (needs 1px)');
 }
 await browser.close();
 if (errors.length) {
@@ -290,7 +297,7 @@ if (errors.length) {
 }
 
 /* --- Result --- */
-console.log('icons:', names.length, '| small drawings:', smallNames.length, '| svg files:', files.length, '+', smallFiles.length, 'small', '| elements measured:', boxes.length, '| rect:', rectCount, '| dot widths at 1.36:', dotWidths.join(' / '), '| clear-space failures:', clogFailures, '| sheet console errors:', errors.length);
+console.log('icons:', names.length, '| small drawings:', smallNames.length, '| svg files:', files.length, '+', smallFiles.length, 'small', '| elements measured:', boxes.length, '| rect:', rectCount, '| sheet line / dots on the grid:', dotWidths.join(', '), '| clear-space failures:', clogFailures, '| sheet console errors:', errors.length);
 if (failures.length) {
 	console.log('FAIL (' + failures.length + ')');
 	for (var p = 0; p < failures.length; p++) {

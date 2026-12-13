@@ -1,56 +1,34 @@
 /* ==========================================================================
- * Mako SaaS icon pack: contact sheet. Plain CSS, no Pomello stylesheet.
+ * Mako icons: contact sheet (index.html). Plain CSS on Mako SaaS's tokens (mako-saas-tokens.css,
+ * a marked copy of 0.2.0's root and theme roles). No px here: every size is a token.
+ * Sizes view: each icon at the five sizes the pack serves (16 small, 20 icon, 24 grid, 32 large,
+ * 64 xlarge), each with its fixed line (pack.js writes it on the svg). Grid view: 96 over the 24
+ * grid with the keylines, the line at the 2px cap.
  * ========================================================================== */
 
-:root {
-	--icon-stroke: 1.36px; /* the app: calc(var(--p) * 0.085), 1.36px on a phone, 1.19px on a laptop */
-	--font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	--small: 12px;
-	--p: 14px;
-}
-body.mode-light {
-	color-scheme: light;
-	--bg: oklch(0.985 0 0); --surface: oklch(1 0 0); --ink: oklch(0.2 0 0); --muted: oklch(0.5 0 0);
-	--line: oklch(0.9 0 0); --grid: oklch(0.93 0 0); --keyline: oklch(0.62 0.15 255 / 0.55); --safe: oklch(0.62 0.18 25 / 0.5);
-}
-body.mode-dark {
-	color-scheme: dark;
-	--bg: oklch(0.16 0 0); --surface: oklch(0.2 0 0); --ink: oklch(0.96 0 0); --muted: oklch(0.7 0 0);
-	--line: oklch(0.32 0 0); --grid: oklch(0.27 0 0); --keyline: oklch(0.7 0.13 255 / 0.55); --safe: oklch(0.7 0.16 25 / 0.5);
-}
-
 * { box-sizing: border-box; }
+
 body {
 	margin: 0;
-	background: var(--bg);
+	background: var(--background);
 	color: var(--ink);
 	font-family: var(--font-family);
 	font-size: var(--p);
-	line-height: 1.4;
+	font-weight: var(--fontweight-small-text);
+	line-height: var(--lineheight);
 }
+
 button { font: inherit; color: inherit; }
 
-/* The icon: the line is set here in screen pixels, the same at every size */
+/* The icon: the line and the dots are written on each svg by pack.js (stroke-width attributes),
+   so nothing here sets a line. */
 .icon {
 	display: inline-block;
 	flex: none;
 	vertical-align: middle;
-
-	& * {
-		vector-effect: non-scaling-stroke;
-		stroke-width: var(--icon-stroke);
-	}
-
-	/* Dots are zero-length round caps: their size follows the line, never the drawing */
-	& .icon-dot {
-		stroke-width: calc(var(--icon-stroke) * var(--icon-dot, 1.8));
-	}
-	& .icon-dot-large {
-		stroke-width: calc(var(--icon-stroke) * var(--icon-dot-large, 2.4));
-	}
 }
 
-/* The loader spins; under reduced motion it stands still and still reads as loading (track + quarter) */
+/* The loader spins; under reduced motion it stands still and still reads as loading */
 .icon-spin {
 	animation: icon-spin 0.9s linear infinite;
 }
@@ -65,128 +43,163 @@ button { font: inherit; color: inherit; }
 .bar {
 	position: sticky;
 	top: 0;
-	z-index: 10;
+	z-index: 2;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 12px 32px;
+	gap: var(--space-50) var(--gutter);
 	align-items: center;
-	padding: 12px 24px;
-	background: var(--surface);
-	border-bottom: 1px solid var(--line);
+	padding: var(--space-50) var(--gutter);
+	background: var(--background);
+	border-bottom: var(--border-width) solid var(--line);
 }
 .bar-group {
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: var(--space-50);
 }
 .bar-label {
-	margin-right: 4px;
-	font-size: var(--small);
-	font-weight: 600;
+	font-size: var(--label);
+	font-weight: var(--fontweight-small-text-bold);
+	line-height: var(--lineheight-tight);
 	color: var(--muted);
 }
 .bar-value {
 	font-size: var(--small);
 	color: var(--muted);
 }
-.pick {
-	height: 36px;
-	padding: 0 12px;
-	border: 1px solid var(--line);
-	border-radius: 8px;
-	background: var(--surface);
-	font-size: var(--small);
-	font-weight: 600;
-	cursor: pointer;
 
-	&[aria-pressed="true"] {
-		background: var(--ink);
-		border-color: var(--ink);
-		color: var(--surface);
+/* Segmented (Mako SaaS field.css): a tonal track, the chosen segment a lifted pill */
+.segmented {
+	display: flex;
+	gap: var(--space-min);
+	padding: var(--space-min);
+	border-radius: var(--radius);
+	background: var(--ink-wash);
+
+	& button {
+		min-height: calc(var(--space-button) - var(--space-min) * 2);
+		padding: 0 var(--space-75);
+		border: 0;
+		border-radius: calc(var(--radius) - var(--space-min));
+		background: transparent;
+		color: var(--muted);
+		font-size: var(--label);
+		font-weight: var(--fontweight-small-text);
+		line-height: var(--lineheight-tight);
+		white-space: nowrap;
+		cursor: pointer;
+
+		&:hover { color: var(--ink); }
+
+		&[aria-pressed="true"] {
+			background: var(--raised-selected);
+			box-shadow: var(--shadow-raised) var(--shadow);
+			color: var(--ink);
+			font-weight: var(--fontweight-small-text-bold);
+		}
 	}
 }
 
 main {
-	max-width: 1400px;
+	max-width: var(--container-width);
 	margin: 0 auto;
-	padding: 32px 24px 80px;
+	padding: var(--gutter) var(--gutter) var(--space-400);
+}
+
+.pack-lede {
+	margin: 0 0 var(--gutter);
+	font-size: var(--label);
+	color: var(--muted);
 }
 
 .pack-group {
-	margin-bottom: 48px;
-	padding: 16px;
-	background: var(--bg);
+	margin-bottom: var(--space-300);
 
 	& h2 {
-		margin: 0 0 16px;
-		font-size: 20px;
-		font-weight: 300;
+		margin: 0 0 var(--space-75);
+		font-size: var(--h6);
+		font-weight: var(--fontweight-large-text);
+		line-height: var(--lineheight-tight);
 	}
 }
 .pack-count {
 	font-size: var(--small);
+	font-weight: var(--fontweight-small-text);
 	color: var(--muted);
 }
 
-/* Sizes view: 16, 20, 24 and the name */
-.pack-sizes {
+/* A divided grid: a fixed count of equal tiles, 4 apart (many small items to compare at a glance) */
+.pack-sizes,
+.pack-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-	gap: 8px;
+	gap: var(--space-25);
 }
+.pack-sizes { grid-template-columns: minmax(0, 1fr); }
+.pack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 500px) {
+	.pack-sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.pack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+	.pack-sizes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.pack-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (min-width: 1500px) {
+	.pack-sizes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+	.pack-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+/* Sizes view: 16, 20, 24, 32, 64 and the name. The padding clears the radius. */
 .pack-cell {
-	padding: 16px 8px 12px;
-	border: 1px solid var(--line);
-	border-radius: 8px;
-	background: var(--surface);
+	padding: var(--space-100) var(--space-75) var(--space-75);
+	border-radius: var(--radius);
+	background: var(--panel);
 	text-align: center;
 }
 .pack-cell-icons {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	gap: 14px;
-	height: 28px;
-	margin-bottom: 8px;
+	gap: var(--space-75);
+	min-height: var(--icon-xlarge);
+	margin-bottom: var(--space-50);
 }
 .pack-cell-name {
 	font-size: var(--small);
+	line-height: var(--lineheight-tight);
 	color: var(--muted);
-	word-break: break-word;
+	overflow-wrap: anywhere;
 }
 
-/* Grid view: 96 px over the 24 grid with the keylines */
-.pack-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-	gap: 8px;
-}
+/* Grid view: 96 (the 24 grid x 4) with the keylines */
 .pack-tile {
-	padding: 12px 8px 8px;
-	border: 1px solid var(--line);
-	border-radius: 8px;
-	background: var(--surface);
+	padding: var(--space-50);
+	border-radius: var(--radius);
+	background: var(--panel);
 	text-align: center;
 }
 .pack-stage {
 	position: relative;
-	width: 96px;
-	height: 96px;
-	margin: 0 auto 8px;
+	width: calc(var(--space-150) * 4);
+	height: calc(var(--space-150) * 4);
+	margin: 0 auto var(--space-50);
+	background: var(--surface);
 
 	& svg {
 		position: absolute;
 		inset: 0;
+		width: 100%;
+		height: 100%;
 	}
 }
 .pack-guides * {
 	vector-effect: non-scaling-stroke;
-	stroke-width: 1px;
+	stroke-width: var(--border-width);
 	fill: none;
 }
-.pack-guides .guide-grid { stroke: var(--grid); }
-.pack-guides .guide-key { stroke: var(--keyline); }
-.pack-guides .guide-safe { stroke: var(--safe); stroke-dasharray: 3 3; }
+.pack-guides .guide-grid { stroke: var(--line); }
+.pack-guides .guide-key { stroke: color-mix(in oklab, var(--alert-info) 55%, transparent); }
+.pack-guides .guide-safe { stroke: color-mix(in oklab, var(--alert-error) 50%, transparent); stroke-dasharray: var(--space-25) var(--space-25); }
 
 body.view-sizes .pack-grid { display: none; }
 body.view-grid .pack-sizes { display: none; }

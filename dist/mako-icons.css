@@ -1,8 +1,12 @@
-/* Mako icons 0.1.0: mask classes. <span class="mako-icon mako-icon-house"></span> */
+/* Mako icons 0.2.0: mask classes. <span class="mako-icon mako-icon-house"></span>
+   Default: 1.25em (20px beside 16px text). Sizes: mako-icon-16 (Mako SaaS --icon-small), -20 (--icon), -24 (the grid), -32 (--icon-large), -64 (--icon-xlarge).
+   The line is part of the drawing and stops at 2px: 16 and 64 switch file (svg/16/, svg/64/), so use the size class, not only a width. */
 .mako-icon { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -0.25em; background-color: currentColor; -webkit-mask: var(--mako-icon) center / contain no-repeat; mask: var(--mako-icon) center / contain no-repeat; }
 .mako-icon-16 { width: 16px; height: 16px; }
 .mako-icon-20 { width: 20px; height: 20px; }
 .mako-icon-24 { width: 24px; height: 24px; }
+.mako-icon-32 { width: 32px; height: 32px; }
+.mako-icon-64 { width: 64px; height: 64px; }
 .mako-icon-list { --mako-icon: url("svg/list.svg"); }
 .mako-icon-calendar { --mako-icon: url("svg/calendar.svg"); }
 .mako-icon-user { --mako-icon: url("svg/user.svg"); }
@@ -131,3 +135,119 @@
 .mako-icon-16.mako-icon-palette { --mako-icon: url("svg/16/palette.svg"); }
 .mako-icon-16.mako-icon-building { --mako-icon: url("svg/16/building.svg"); }
 .mako-icon-16.mako-icon-image { --mako-icon: url("svg/16/image.svg"); }
+/* 64px: the same drawings with the line at 0.75 on the grid (2px), so large icons stay thin */
+.mako-icon-64.mako-icon-list { --mako-icon: url("svg/64/list.svg"); }
+.mako-icon-64.mako-icon-calendar { --mako-icon: url("svg/64/calendar.svg"); }
+.mako-icon-64.mako-icon-user { --mako-icon: url("svg/64/user.svg"); }
+.mako-icon-64.mako-icon-users { --mako-icon: url("svg/64/users.svg"); }
+.mako-icon-64.mako-icon-user-plus { --mako-icon: url("svg/64/user-plus.svg"); }
+.mako-icon-64.mako-icon-bar-chart { --mako-icon: url("svg/64/bar-chart.svg"); }
+.mako-icon-64.mako-icon-file { --mako-icon: url("svg/64/file.svg"); }
+.mako-icon-64.mako-icon-house { --mako-icon: url("svg/64/house.svg"); }
+.mako-icon-64.mako-icon-sign-out { --mako-icon: url("svg/64/sign-out.svg"); }
+.mako-icon-64.mako-icon-settings { --mako-icon: url("svg/64/settings.svg"); }
+.mako-icon-64.mako-icon-briefcase { --mako-icon: url("svg/64/briefcase.svg"); }
+.mako-icon-64.mako-icon-rupee { --mako-icon: url("svg/64/rupee.svg"); }
+.mako-icon-64.mako-icon-menu { --mako-icon: url("svg/64/menu.svg"); }
+.mako-icon-64.mako-icon-menu-two-lines { --mako-icon: url("svg/64/menu-two-lines.svg"); }
+.mako-icon-64.mako-icon-menu-two-lines-short { --mako-icon: url("svg/64/menu-two-lines-short.svg"); }
+.mako-icon-64.mako-icon-menu-staggered { --mako-icon: url("svg/64/menu-staggered.svg"); }
+.mako-icon-64.mako-icon-book { --mako-icon: url("svg/64/book.svg"); }
+.mako-icon-64.mako-icon-help-circle { --mako-icon: url("svg/64/help-circle.svg"); }
+.mako-icon-64.mako-icon-pencil { --mako-icon: url("svg/64/pencil.svg"); }
+.mako-icon-64.mako-icon-check { --mako-icon: url("svg/64/check.svg"); }
+.mako-icon-64.mako-icon-plus { --mako-icon: url("svg/64/plus.svg"); }
+.mako-icon-64.mako-icon-x { --mako-icon: url("svg/64/x.svg"); }
+.mako-icon-64.mako-icon-x-small { --mako-icon: url("svg/64/x-small.svg"); }
+.mako-icon-64.mako-icon-download { --mako-icon: url("svg/64/download.svg"); }
+.mako-icon-64.mako-icon-trash { --mako-icon: url("svg/64/trash.svg"); }
+.mako-icon-64.mako-icon-copy { --mako-icon: url("svg/64/copy.svg"); }
+.mako-icon-64.mako-icon-undo { --mako-icon: url("svg/64/undo.svg"); }
+.mako-icon-64.mako-icon-merge { --mako-icon: url("svg/64/merge.svg"); }
+.mako-icon-64.mako-icon-archive { --mako-icon: url("svg/64/archive.svg"); }
+.mako-icon-64.mako-icon-mail { --mako-icon: url("svg/64/mail.svg"); }
+.mako-icon-64.mako-icon-whatsapp { --mako-icon: url("svg/64/whatsapp.svg"); }
+.mako-icon-64.mako-icon-search { --mako-icon: url("svg/64/search.svg"); }
+.mako-icon-64.mako-icon-chevron-right { --mako-icon: url("svg/64/chevron-right.svg"); }
+.mako-icon-64.mako-icon-chevron-down { --mako-icon: url("svg/64/chevron-down.svg"); }
+.mako-icon-64.mako-icon-chevron-left { --mako-icon: url("svg/64/chevron-left.svg"); }
+.mako-icon-64.mako-icon-chevron-up { --mako-icon: url("svg/64/chevron-up.svg"); }
+.mako-icon-64.mako-icon-more-vertical { --mako-icon: url("svg/64/more-vertical.svg"); }
+.mako-icon-64.mako-icon-more-horizontal { --mako-icon: url("svg/64/more-horizontal.svg"); }
+.mako-icon-64.mako-icon-arrow-left { --mako-icon: url("svg/64/arrow-left.svg"); }
+.mako-icon-64.mako-icon-arrow-right { --mako-icon: url("svg/64/arrow-right.svg"); }
+.mako-icon-64.mako-icon-arrow-up { --mako-icon: url("svg/64/arrow-up.svg"); }
+.mako-icon-64.mako-icon-arrow-down { --mako-icon: url("svg/64/arrow-down.svg"); }
+.mako-icon-64.mako-icon-external-link { --mako-icon: url("svg/64/external-link.svg"); }
+.mako-icon-64.mako-icon-grip { --mako-icon: url("svg/64/grip.svg"); }
+.mako-icon-64.mako-icon-clock { --mako-icon: url("svg/64/clock.svg"); }
+.mako-icon-64.mako-icon-circle-slash { --mako-icon: url("svg/64/circle-slash.svg"); }
+.mako-icon-64.mako-icon-alert-triangle { --mako-icon: url("svg/64/alert-triangle.svg"); }
+.mako-icon-64.mako-icon-info { --mako-icon: url("svg/64/info.svg"); }
+.mako-icon-64.mako-icon-lock { --mako-icon: url("svg/64/lock.svg"); }
+.mako-icon-64.mako-icon-eye { --mako-icon: url("svg/64/eye.svg"); }
+.mako-icon-64.mako-icon-eye-off { --mako-icon: url("svg/64/eye-off.svg"); }
+.mako-icon-64.mako-icon-wifi { --mako-icon: url("svg/64/wifi.svg"); }
+.mako-icon-64.mako-icon-wifi-off { --mako-icon: url("svg/64/wifi-off.svg"); }
+.mako-icon-64.mako-icon-check-circle { --mako-icon: url("svg/64/check-circle.svg"); }
+.mako-icon-64.mako-icon-x-circle { --mako-icon: url("svg/64/x-circle.svg"); }
+.mako-icon-64.mako-icon-loader { --mako-icon: url("svg/64/loader.svg"); }
+.mako-icon-64.mako-icon-calendar-clock { --mako-icon: url("svg/64/calendar-clock.svg"); }
+.mako-icon-64.mako-icon-repeat { --mako-icon: url("svg/64/repeat.svg"); }
+.mako-icon-64.mako-icon-map-pin { --mako-icon: url("svg/64/map-pin.svg"); }
+.mako-icon-64.mako-icon-video { --mako-icon: url("svg/64/video.svg"); }
+.mako-icon-64.mako-icon-phone { --mako-icon: url("svg/64/phone.svg"); }
+.mako-icon-64.mako-icon-receipt { --mako-icon: url("svg/64/receipt.svg"); }
+.mako-icon-64.mako-icon-printer { --mako-icon: url("svg/64/printer.svg"); }
+.mako-icon-64.mako-icon-wallet { --mako-icon: url("svg/64/wallet.svg"); }
+.mako-icon-64.mako-icon-bank { --mako-icon: url("svg/64/bank.svg"); }
+.mako-icon-64.mako-icon-qr-code { --mako-icon: url("svg/64/qr-code.svg"); }
+.mako-icon-64.mako-icon-credit-card { --mako-icon: url("svg/64/credit-card.svg"); }
+.mako-icon-64.mako-icon-percent { --mako-icon: url("svg/64/percent.svg"); }
+.mako-icon-64.mako-icon-send { --mako-icon: url("svg/64/send.svg"); }
+.mako-icon-64.mako-icon-message { --mako-icon: url("svg/64/message.svg"); }
+.mako-icon-64.mako-icon-bell { --mako-icon: url("svg/64/bell.svg"); }
+.mako-icon-64.mako-icon-target { --mako-icon: url("svg/64/target.svg"); }
+.mako-icon-64.mako-icon-clipboard { --mako-icon: url("svg/64/clipboard.svg"); }
+.mako-icon-64.mako-icon-package { --mako-icon: url("svg/64/package.svg"); }
+.mako-icon-64.mako-icon-shield { --mako-icon: url("svg/64/shield.svg"); }
+.mako-icon-64.mako-icon-key { --mako-icon: url("svg/64/key.svg"); }
+.mako-icon-64.mako-icon-globe { --mako-icon: url("svg/64/globe.svg"); }
+.mako-icon-64.mako-icon-smartphone { --mako-icon: url("svg/64/smartphone.svg"); }
+.mako-icon-64.mako-icon-palette { --mako-icon: url("svg/64/palette.svg"); }
+.mako-icon-64.mako-icon-building { --mako-icon: url("svg/64/building.svg"); }
+.mako-icon-64.mako-icon-sidebar-left { --mako-icon: url("svg/64/sidebar-left.svg"); }
+.mako-icon-64.mako-icon-sidebar-right { --mako-icon: url("svg/64/sidebar-right.svg"); }
+.mako-icon-64.mako-icon-sidebar-left-close { --mako-icon: url("svg/64/sidebar-left-close.svg"); }
+.mako-icon-64.mako-icon-sidebar-left-open { --mako-icon: url("svg/64/sidebar-left-open.svg"); }
+.mako-icon-64.mako-icon-sidebar-right-close { --mako-icon: url("svg/64/sidebar-right-close.svg"); }
+.mako-icon-64.mako-icon-sidebar-right-open { --mako-icon: url("svg/64/sidebar-right-open.svg"); }
+.mako-icon-64.mako-icon-user-circle { --mako-icon: url("svg/64/user-circle.svg"); }
+.mako-icon-64.mako-icon-image { --mako-icon: url("svg/64/image.svg"); }
+.mako-icon-64.mako-icon-upload { --mako-icon: url("svg/64/upload.svg"); }
+.mako-icon-64.mako-icon-folder { --mako-icon: url("svg/64/folder.svg"); }
+.mako-icon-64.mako-icon-paperclip { --mako-icon: url("svg/64/paperclip.svg"); }
+.mako-icon-64.mako-icon-share { --mako-icon: url("svg/64/share.svg"); }
+.mako-icon-64.mako-icon-tag { --mako-icon: url("svg/64/tag.svg"); }
+.mako-icon-64.mako-icon-pin { --mako-icon: url("svg/64/pin.svg"); }
+.mako-icon-64.mako-icon-star { --mako-icon: url("svg/64/star.svg"); }
+.mako-icon-64.mako-icon-camera { --mako-icon: url("svg/64/camera.svg"); }
+.mako-icon-64.mako-icon-list-bullet { --mako-icon: url("svg/64/list-bullet.svg"); }
+.mako-icon-64.mako-icon-list-numbered { --mako-icon: url("svg/64/list-numbered.svg"); }
+.mako-icon-64.mako-icon-checklist { --mako-icon: url("svg/64/checklist.svg"); }
+.mako-icon-64.mako-icon-minus { --mako-icon: url("svg/64/minus.svg"); }
+.mako-icon-64.mako-icon-link { --mako-icon: url("svg/64/link.svg"); }
+.mako-icon-64.mako-icon-filter { --mako-icon: url("svg/64/filter.svg"); }
+.mako-icon-64.mako-icon-sort { --mako-icon: url("svg/64/sort.svg"); }
+.mako-icon-64.mako-icon-history { --mako-icon: url("svg/64/history.svg"); }
+.mako-icon-64.mako-icon-monitor { --mako-icon: url("svg/64/monitor.svg"); }
+.mako-icon-64.mako-icon-sun { --mako-icon: url("svg/64/sun.svg"); }
+.mako-icon-64.mako-icon-moon { --mako-icon: url("svg/64/moon.svg"); }
+.mako-icon-64.mako-icon-compose { --mako-icon: url("svg/64/compose.svg"); }
+.mako-icon-64.mako-icon-sparkle { --mako-icon: url("svg/64/sparkle.svg"); }
+.mako-icon-64.mako-icon-mic { --mako-icon: url("svg/64/mic.svg"); }
+.mako-icon-64.mako-icon-thumbs-up { --mako-icon: url("svg/64/thumbs-up.svg"); }
+.mako-icon-64.mako-icon-thumbs-down { --mako-icon: url("svg/64/thumbs-down.svg"); }
+.mako-icon-64.mako-icon-expand { --mako-icon: url("svg/64/expand.svg"); }
+.mako-icon-64.mako-icon-refresh { --mako-icon: url("svg/64/refresh.svg"); }
+.mako-icon-64.mako-icon-sign-in { --mako-icon: url("svg/64/sign-in.svg"); }
