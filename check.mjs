@@ -47,8 +47,10 @@ var ELEMENT_LIMIT = 5;
 var DOT_CLASSES = ['icon-dot', 'icon-dot-large'];
 /* round 3: any small drawing may use a solid part; of the defaults only a brand mark may (it follows its owner's shape) */
 var FILL_ALLOWED_DEFAULT = ['whatsapp'];
-/* accepted clear-space exceptions: name -> reason (none at present) */
-var CLOG_EXCEPTIONS = {};
+/* accepted clear-space exceptions: name -> reason */
+var CLOG_EXCEPTIONS = {
+	'qr-code': 'owner\'s decision: square in square at 20 and 24, dot at 16; test lines predate the fixed line'
+};
 var OPACITY_ALLOWED = ['loader']; /* the faint track of the loader, the one opacity in the pack */
 
 var failures = [];

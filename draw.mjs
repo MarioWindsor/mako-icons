@@ -702,45 +702,67 @@ var LIST = path(boxD(3.5, 4.5, 6.5, 7.5, 1) + boxD(3.5, 10.5, 6.5, 13.5, 1) + bo
  * ========================================================================== */
 
 /*
- * whatsapp is a brand mark: it follows its owner's shape (proportions measured from the public mark):
- * a ring on the full circle, a short sharp tail whose tip is the keyline square's bottom-left corner,
- * leaving the circle at 8 o'clock and 6:30, and a SOLID receiver about 10 x 10 centred on the bubble:
- * two pads 2 thick and about 3.8 long (earpiece steep at the upper left, mouthpiece shallow at the
- * lower right) joined by a neck 1.6 thick that bulges to the lower left, the pads stepping in on the
- * hollow side. The receiver has stroke="none" so its thickness is the drawing's, not the line's.
+ * whatsapp is a brand mark: it follows its owner's shape. Fitted to the public mark (13 Dec, fix round):
+ * - the ring is our line on a circle of centre-line radius 9.4 (the mark's ring centre-line mapped to 9.4);
+ * - the tail leaves the circle at clock 239.5 (upper edge) and meets it again at 209.5 (lower edge), so the
+ *   lower edge rises from the tip to the circle and leaves a notch above the circle's bottom; tip (2.3, 21.6);
+ * - the receiver is one closed solid path (stroke="none"): a band round a centre at its upper right with an
+ *   earpiece pad and a mouthpiece pad stepping in on the hollow side. Its numbers were tuned against the
+ *   mark's handset (overlap 0.90 intersection over union on the 24 grid), not traced.
  */
 var WA_RING = 9.4;
-var WA_NECK_INNER = 4.6; /* neck 2 thick */
-var WA_PAD_INNER = 3.6; /* pads 3 thick */
-var WA_PAD_DEGREES = 42;
+var WA_TAIL_UPPER = 239.5;
+var WA_TAIL_LOWER = 209.5;
+var WA_TIP = [2.3, 21.6];
+var WA_RECEIVER = { cx: 14.82, cy: 9.27, ro: 7.71, tn: 2.06, te: 3.02, tm: 3.05, ear: 290.25, mouth: 160.22, de: 36.57, dm: 35.81, oc: 2.16, ic: 0.79 };
 function whatsappBubbleD() {
-	var a = polar(12, 12, WA_RING, 240);
-	var b = polar(12, 12, WA_RING, 195);
-	return 'M' + pt(a[0], a[1]) + 'A' + num(WA_RING) + ' ' + num(WA_RING) + ' 0 1 1 ' + pt(b[0], b[1]) + 'L2.3 21.7Z';
+	var a = polar(12, 12, WA_RING, WA_TAIL_UPPER);
+	var b = polar(12, 12, WA_RING, WA_TAIL_LOWER);
+	return 'M' + pt(a[0], a[1]) + 'A' + num(WA_RING) + ' ' + num(WA_RING) + ' 0 1 1 ' + pt(b[0], b[1]) + 'L' + pt(WA_TIP[0], WA_TIP[1]) + 'Z';
 }
-function receiverPoints(size) {
-	/* neck centre line radius 5.6 about a centre at the upper right; pads 2 thick on the outer edge */
-	var ro = 6.6 * size;
-	var ri = WA_NECK_INNER * size;
-	var rp = WA_PAD_INNER * size;
-	var points = handsetPoints(0, 0, ro, ri, rp, WA_PAD_DEGREES, 1.2 * size, 0.4 * size, 300, 150);
-	var x0 = 99, y0 = 99, x1 = -99, y1 = -99;
-	for (var i = 0; i < points.length; i++) {
-		x0 = Math.min(x0, points[i][0]); x1 = Math.max(x1, points[i][0]);
-		y0 = Math.min(y0, points[i][1]); y1 = Math.max(y1, points[i][1]);
+/* arc samples for the receiver, every 5 degrees, never nearer a corner than its size */
+function receiverArc(cx, cy, r, from, to, skipFrom, skipTo) {
+	var list = [];
+	var steps = Math.max(2, Math.ceil(Math.abs(to - from) / 5));
+	var skipA = skipFrom / r * 180 / Math.PI;
+	var skipB = skipTo / r * 180 / Math.PI;
+	for (var i = 1; i < steps; i++) {
+		var a = from + (to - from) * i / steps;
+		if (Math.abs(a - from) < skipA || Math.abs(to - a) < skipB) {
+			continue;
+		}
+		list.push(polar(cx, cy, r, a));
 	}
-	var dx = 12 - (x0 + x1) / 2;
-	var dy = 12 - (y0 + y1) / 2;
-	var moved = [];
-	for (var j = 0; j < points.length; j++) {
-		moved.push([points[j][0] + dx, points[j][1] + dy, points[j][2]]);
-	}
-	return { points: moved, width: x1 - x0, height: y1 - y0 };
+	return list;
 }
-var WA_RECEIVER = receiverPoints(1.04);
-console.log('whatsapp receiver box:', num(WA_RECEIVER.width), 'x', num(WA_RECEIVER.height));
-var WHATSAPP_R3 = candidate('whatsapp', 'brand shape', path(whatsappBubbleD()) + '<path fill="currentColor" stroke="none" d="' + poly(WA_RECEIVER.points, true) + '"/>');
-candidate('whatsapp', 'outline (comparison only)', path(whatsappBubbleD()) + path(poly(WA_RECEIVER.points, true)));
+/*
+ * The receiver: a band round (cx, cy); its outer edge radius ro runs from the ear end (clock ear) to the
+ * mouth end (clock mouth); the neck is tn thick; the ear pad te thick and de degrees long; the mouth pad
+ * tm thick and dm degrees long; outer corners oc, the steps ic (squircle corners by poly()).
+ */
+function receiverD(p) {
+	var points = [];
+	function push(q, size) { points.push([q[0], q[1], size || 0]); }
+	function run(list) { for (var i = 0; i < list.length; i++) { push(list[i]); } }
+	var rn = p.ro - p.tn;
+	var re = p.ro - p.te;
+	var rm = p.ro - p.tm;
+	push(polar(p.cx, p.cy, p.ro, p.ear), p.oc);
+	run(receiverArc(p.cx, p.cy, p.ro, p.ear, p.mouth, p.oc * 1.2, p.oc * 1.2));
+	push(polar(p.cx, p.cy, p.ro, p.mouth), p.oc);
+	push(polar(p.cx, p.cy, rm, p.mouth), p.oc);
+	run(receiverArc(p.cx, p.cy, rm, p.mouth, p.mouth + p.dm, p.oc * 1.2, p.ic * 1.2));
+	push(polar(p.cx, p.cy, rm, p.mouth + p.dm), p.ic);
+	push(polar(p.cx, p.cy, rn, p.mouth + p.dm), p.ic);
+	run(receiverArc(p.cx, p.cy, rn, p.mouth + p.dm, p.ear - p.de, p.ic * 1.2, p.ic * 1.2));
+	push(polar(p.cx, p.cy, rn, p.ear - p.de), p.ic);
+	push(polar(p.cx, p.cy, re, p.ear - p.de), p.ic);
+	run(receiverArc(p.cx, p.cy, re, p.ear - p.de, p.ear, p.ic * 1.2, p.oc * 1.2));
+	push(polar(p.cx, p.cy, re, p.ear), p.oc);
+	return poly(points, true);
+}
+var WHATSAPP_R3 = candidate('whatsapp', 'brand shape', path(whatsappBubbleD()) + '<path fill="currentColor" stroke="none" d="' + receiverD(WA_RECEIVER) + '"/>');
+candidate('whatsapp', 'outline (comparison only)', path(whatsappBubbleD()) + path(receiverD(WA_RECEIVER)));
 
 /* phone: round 1's receiver (pads and a thinner neck), the generic phone */
 var PHONE_R1 = path('M3 6C3 4.2 4.2 3 6 3H8.5L10.5 8L8 9.5A11 11 0 0 0 14.5 16L16 13.5L21 15.5V18C21 19.8 19.8 21 18 21A15 15 0 0 1 3 6Z');
@@ -749,8 +771,8 @@ var PHONE_R1 = path('M3 6C3 4.2 4.2 3 6 3H8.5L10.5 8L8 9.5A11 11 0 0 0 14.5 16L1
 var QR3_FINDERS = boxD(2.5, 2.5, 10, 10, 1.5) + boxD(14, 2.5, 21.5, 10, 1.5) + boxD(2.5, 14, 10, 21.5, 1.5);
 var QR3_DEFAULT = path(QR3_FINDERS) + dots([[6.25, 6.25], [17.75, 6.25], [6.25, 17.75]]) + path('M14 14H17.5V17.5M21.5 17.5V21.5H18') + dots([[21.5, 14]]);
 /* qr-code small (16): (a) solid finders; (b) hollow finders, no centre */
-var QR3_SMALL_SOLID = candidate('qr-code', 'small (a) solid finders', '<path fill="currentColor" d="' + QR3_FINDERS + '"/>' + path('M14 14H17.5V17.5M21.5 17.5V21.5H18'));
-var QR3_SMALL_HOLLOW = candidate('qr-code', 'small (b) hollow finders', path(QR3_FINDERS) + path('M14 14H17.5V17.5M21.5 17.5V21.5H18'));
+var QR3_SMALL_SOLID = ('<path fill="currentColor" d="' + QR3_FINDERS + '"/>' + path('M14 14H17.5V17.5M21.5 17.5V21.5H18'));
+var QR3_SMALL_HOLLOW = (path(QR3_FINDERS) + path('M14 14H17.5V17.5M21.5 17.5V21.5H18'));
 
 /* palette: wells moved in (arc r 4.25 about the body's centre), dots; four by default, three small */
 var PALETTE_BODY = bittenDiscD(12, 12, 10, 21.5, 15, 5, 1.5);
@@ -847,7 +869,8 @@ add('receipt', path(poly([[5, 21], [5, 3, 5], [19, 3, 5], [19, 21], [15.5, 19], 
 add('printer', path(poly([[6, 17], [2, 17, 3], [2, 8, 3], [22, 8, 3], [22, 17, 3], [18, 17]], false)) + path(poly([[6, 8], [6, 3, 3], [18, 3, 3], [18, 8]], false)) + path(boxD(6, 13, 18, 21)));
 add('wallet', path(boxD(2, 4.5, 22, 19.5)) + path('M22 9.5H18A2.5 2.5 0 0 0 18 14.5H22'));
 add('bank', path('M3 9L12 3L21 9Z') + path('M6 12.75V17.25M12 12.75V17.25M18 12.75V17.25') + path('M3 21H21'));
-add('qr-code', QR3_DEFAULT);
+/* the owner's decision (fix round): round 1's square in square at 20 and 24 */
+add('qr-code', QR_A);
 add('credit-card', path(boxD(2, 5, 22, 19)) + path('M2 10H22M6 15H10'));
 add('percent', path('M19 5L5 19') + circle(7, 7, 2.5) + circle(17, 17, 2.5));
 
@@ -912,8 +935,8 @@ add('refresh', path(REFRESH_BASE.d));
 add('sign-in', path(FRAME_IN) + path('M3 12H15' + headRight(15, 12)));
 
 /* --- Small drawings (16px), found by looking at every icon at 16 with a 1.36 line --- */
-/* qr-code: the finder centres become dots, the module corner one L and one dot */
-small('qr-code', QR3_SMALL_SOLID);
+/* qr-code: the owner's decision (fix round): round 1's option B, a dot in each finder, at 16 */
+small('qr-code', QR_B);
 /* palette: three wells */
 small('palette', PALETTE_R3_SMALL);
 /* list: the tiny squares are solid (a dot for a tiny square) */
