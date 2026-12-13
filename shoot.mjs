@@ -1,5 +1,5 @@
 /* ==========================================================================
- * shoot.mjs: one PNG per group at a 1.36 px line (16, 20, 24), and one PNG per
+ * shoot.mjs: one PNG per group of the sizes view (16, 20, 24, 32, 64 at the fixed line), and one PNG per
  * group of the 96 px grid view, into shots/. Run: node shoot.mjs [scale]
  * ========================================================================== */
 
@@ -23,7 +23,6 @@ var errors = [];
 page.on('console', function (m) { if (m.type() === 'error') { errors.push(m.text()); } });
 page.on('pageerror', function (e) { errors.push(String(e)); });
 await page.goto(pathToFileURL(HERE + 'index.html').href);
-await page.getByRole('button', { name: '1.36', exact: true }).click();
 
 var titles = await page.$$eval('.pack-group h2', function (nodes) {
 	var list = [];
