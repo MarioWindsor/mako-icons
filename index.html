@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Mako SaaS icon pack</title>
+	<link rel="stylesheet" href="pack.css">
+</head>
+<body class="mode-light view-sizes">
+	<!-- Controls Section -->
+	<div class="bar" role="toolbar" aria-label="Controls">
+		<div class="bar-group">
+			<span class="bar-label">Line</span>
+			<button type="button" class="pick" data-line-pick="1.19" aria-pressed="false">1.19</button>
+			<button type="button" class="pick" data-line-pick="1.36" aria-pressed="true">1.36</button>
+		</div>
+		<div class="bar-group">
+			<span class="bar-label">Mode</span>
+			<button type="button" class="pick" data-mode-pick="light" aria-pressed="true">Light</button>
+			<button type="button" class="pick" data-mode-pick="dark" aria-pressed="false">Dark</button>
+		</div>
+		<div class="bar-group">
+			<span class="bar-label">View</span>
+			<button type="button" class="pick" data-view-pick="sizes" aria-pressed="true">Sizes</button>
+			<button type="button" class="pick" data-view-pick="grid" aria-pressed="false">Grid</button>
+		</div>
+		<span class="bar-value" id="pack-count"></span>
+	</div>
+	<!-- END: Controls Section -->
+
+	<!-- Icons Section -->
+	<main id="pack"></main>
+	<!-- END: Icons Section -->
+
+	<script src="glyphs.js"></script>
+	<script src="pack.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Static site: dist/ is built locally with `npm run build` and committed.
+[build]
+  publish = "dist"

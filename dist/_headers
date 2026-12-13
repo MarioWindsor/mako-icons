@@ -1,0 +1,16 @@
+/*
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
+
+/svg/*
+  Cache-Control: public, max-age=3600
+
+/mako-icons.svg
+  Cache-Control: public, max-age=3600
+
+/mako-icons.css
+  Cache-Control: public, max-age=3600
+
+/mako-icons.json
+  Cache-Control: public, max-age=3600

@@ -1,0 +1,196 @@
+{
+	"version": "0.1.0",
+	"count": 115,
+	"line": 1.5,
+	"groups": [
+		{
+			"title": "Navigation",
+			"names": [
+				"list",
+				"calendar",
+				"user",
+				"users",
+				"user-plus",
+				"bar-chart",
+				"file",
+				"house",
+				"sign-out",
+				"settings",
+				"briefcase",
+				"rupee",
+				"menu",
+				"menu-two-lines",
+				"menu-two-lines-short",
+				"menu-staggered",
+				"book",
+				"help-circle"
+			]
+		},
+		{
+			"title": "Actions",
+			"names": [
+				"pencil",
+				"check",
+				"plus",
+				"x",
+				"x-small",
+				"download",
+				"trash",
+				"copy",
+				"undo",
+				"merge",
+				"archive",
+				"mail",
+				"whatsapp",
+				"search"
+			]
+		},
+		{
+			"title": "Chevrons and arrows",
+			"names": [
+				"chevron-right",
+				"chevron-down",
+				"chevron-left",
+				"chevron-up",
+				"more-vertical",
+				"more-horizontal",
+				"arrow-left",
+				"arrow-right",
+				"arrow-up",
+				"arrow-down",
+				"external-link",
+				"grip"
+			]
+		},
+		{
+			"title": "Status",
+			"names": [
+				"clock",
+				"circle-slash",
+				"alert-triangle",
+				"info",
+				"lock",
+				"eye",
+				"eye-off",
+				"wifi",
+				"wifi-off",
+				"check-circle",
+				"x-circle",
+				"loader"
+			]
+		},
+		{
+			"title": "Scheduling and place",
+			"names": [
+				"calendar-clock",
+				"repeat",
+				"map-pin",
+				"video",
+				"phone"
+			]
+		},
+		{
+			"title": "Money",
+			"names": [
+				"receipt",
+				"printer",
+				"wallet",
+				"bank",
+				"qr-code",
+				"credit-card",
+				"percent"
+			]
+		},
+		{
+			"title": "Messages and care",
+			"names": [
+				"send",
+				"message",
+				"bell",
+				"target",
+				"clipboard",
+				"package"
+			]
+		},
+		{
+			"title": "Account and settings",
+			"names": [
+				"shield",
+				"key",
+				"globe",
+				"smartphone",
+				"palette",
+				"building",
+				"sidebar-left",
+				"sidebar-right",
+				"sidebar-left-close",
+				"sidebar-left-open",
+				"sidebar-right-close",
+				"sidebar-right-open",
+				"user-circle"
+			]
+		},
+		{
+			"title": "Files and things",
+			"names": [
+				"image",
+				"upload",
+				"folder",
+				"paperclip",
+				"share",
+				"tag",
+				"pin",
+				"star",
+				"camera"
+			]
+		},
+		{
+			"title": "Lists and editor",
+			"names": [
+				"list-bullet",
+				"list-numbered",
+				"checklist",
+				"minus",
+				"link",
+				"filter",
+				"sort",
+				"history"
+			]
+		},
+		{
+			"title": "Theme",
+			"names": [
+				"monitor",
+				"sun",
+				"moon"
+			]
+		},
+		{
+			"title": "From the usage references",
+			"names": [
+				"compose",
+				"sparkle",
+				"mic",
+				"thumbs-up",
+				"thumbs-down",
+				"expand",
+				"refresh",
+				"sign-in"
+			]
+		}
+	],
+	"small": {
+		"list": 16,
+		"help-circle": 16,
+		"pencil": 16,
+		"grip": 16,
+		"alert-triangle": 16,
+		"info": 16,
+		"eye-off": 16,
+		"qr-code": 16,
+		"key": 16,
+		"palette": 16,
+		"building": 16,
+		"image": 16
+	}
+}
