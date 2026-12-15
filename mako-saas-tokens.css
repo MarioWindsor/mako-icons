@@ -4,8 +4,8 @@
  * MIRRORS Mako SaaS 0.2.0 (css/0-root.css and css/5-theme.css). Not a new set of values: the
  * root sizes and the theme roles these pages use, copied by name, with the default "ink" accent
  * and plain grey neutrals (--neutral-chroma 0, so each step is written with chroma 0).
- * Read by: index.html (the contact sheet, linked) and build-preview.mjs (inlined into
- * dist/index.html, which must stay self-contained). When Mako SaaS changes a value, change it here.
+ * Read by: build-preview.mjs (inlined into dist/index.html, which must stay self-contained) and
+ * tools/sheet.mjs --ui. When Mako SaaS changes a value, change it here.
  * Light by default; dark under prefers-color-scheme: dark (unless .theme-light) and under
  * .theme-dark, the framework's method. The preview page has no script for its switch: build-
  * preview.mjs adds its radio inputs to the same selectors.

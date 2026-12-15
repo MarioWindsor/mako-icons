@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mako icons {{value version}}: icons that behave like type</title>
+<meta name="description" content="{{value count}} line icons for Mako SaaS. Each text size gets its own icon: about 1.25 times the text, rounded to an even pixel, drawn with the letters' own line.">
+<link rel="icon" href="{{slot favicon}}">
+<script>{{script early}}</script>
+<style>
+{{styles}}
+</style>
+</head>
+<body>
+{{part top}}
+<main>
+{{part scale}}
+{{part drawings}}
+{{part icons}}
+{{part in-use}}
+{{part use}}
+</main>
+{{part footer}}
+{{part detail}}
+<script type="application/json" id="page-data">{{slot data}}</script>
+<script>{{script page}}</script>
+</body>
+</html>

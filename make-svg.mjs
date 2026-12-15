@@ -1,41 +1,20 @@
 /* ==========================================================================
- * make-svg.mjs: writes svg/<name>.svg (one file an icon) from glyphs.js.
- * Each file carries the line (1.25) and the dot sizes as attributes (svg-file.mjs).
- * Small drawings (16px only) go to svg/small/<name>.svg.
+ * make-svg.mjs: the source copies from glyphs.js (0.3.0).
+ *   svg/small/<name>.svg          small drawing, line 1.65 (12, 14px text): its own, or the medium
+ *   svg/<name>.svg                medium drawing, line 1.63 (16px text)
+ *   svg/medium-light/<name>.svg   medium drawing, line 1.32 (20, 24px text, set at weight 300)
+ *   svg/large/<name>.svg          large drawing, line 1.32 (32 to 64px text): its own, or the medium
+ * Every icon is in every folder, each with its set's line (svg-file.mjs); dist/svg/ is the same.
  * Run: node make-svg.mjs
  * ========================================================================== */
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { svgFile } from './svg-file.mjs';
+import { writeTree } from './svg-file.mjs';
 
 var HERE = new URL('.', import.meta.url).pathname;
 var sandbox = {};
-vm.runInNewContext(readFileSync(HERE + 'glyphs.js', 'utf8') + '\nthis.ICON_GLYPHS = ICON_GLYPHS; this.ICON_GLYPHS_SMALL = ICON_GLYPHS_SMALL;', sandbox);
-var glyphs = sandbox.ICON_GLYPHS;
-var smallGlyphs = sandbox.ICON_GLYPHS_SMALL;
+vm.runInNewContext(readFileSync(HERE + 'glyphs.js', 'utf8') + '\nthis.G = ICON_GLYPHS; this.S = ICON_GLYPHS_SMALL; this.L = ICON_GLYPHS_LARGE;', sandbox);
 
-mkdirSync(HERE + 'svg', { recursive: true });
-var old = readdirSync(HERE + 'svg');
-for (var i = 0; i < old.length; i++) {
-	if (old[i].endsWith('.svg')) {
-		unlinkSync(HERE + 'svg/' + old[i]);
-	}
-}
-
-var names = Object.keys(glyphs);
-for (var j = 0; j < names.length; j++) {
-	writeFileSync(HERE + 'svg/' + names[j] + '.svg', svgFile(glyphs[names[j]]));
-}
-mkdirSync(HERE + 'svg/small', { recursive: true });
-var oldSmall = readdirSync(HERE + 'svg/small');
-for (var k = 0; k < oldSmall.length; k++) {
-	if (oldSmall[k].endsWith('.svg')) {
-		unlinkSync(HERE + 'svg/small/' + oldSmall[k]);
-	}
-}
-var smallNames = Object.keys(smallGlyphs);
-for (var m = 0; m < smallNames.length; m++) {
-	writeFileSync(HERE + 'svg/small/' + smallNames[m] + '.svg', svgFile(smallGlyphs[smallNames[m]]));
-}
-console.log('svg written:', names.length, '| small:', smallNames.length);
+var count = writeTree(HERE + 'svg/', sandbox.G, sandbox.S, sandbox.L);
+console.log('svg written:', count, 'x 4 sets (small: ' + Object.keys(sandbox.S).length + ' own, medium, medium-light, large: ' + Object.keys(sandbox.L).length + ' own)');

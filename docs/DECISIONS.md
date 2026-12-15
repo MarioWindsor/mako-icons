@@ -1,42 +1,90 @@
-# Mako icons: where things stand (14 Dec 2026)
+# Mako icons: where things stand (16 Dec 2026)
 
 ## Status
-Version 0.2.0. A working draft, not approved. 115 drawings, 12 with a simpler drawing for 16px. Five sizes, 16 / 20 / 24 / 32 / 64, matching Mako SaaS's icon roles.
+Version 0.3.0. 115 icons, all reviewed or redrawn for nine text sizes: 29 have their own small drawing,
+31 their own large one. Not yet used in a product. Spec: `docs/icon-spec.md` (binding); direction for each
+icon: `docs/drawing-brief.md`.
 
 ## Decided by the owner
-- The line is fixed and part of the drawing: 1px at 16, 1.25px at 20, 1.5px at 24 (1.5 on the 24 grid). The earlier rule (the line follows the text's stem, 1.19 to 1.36px) is withdrawn.
-- Large icons stay thin: the line stops at 2px. So 1px at 16, 1.25px at 20, 1.5px at 24, 2px at 32, and 2px at 64 (not the 4px plain scaling would give). Built in 0.2.0: `dist/svg/64/`, symbols `<name>-64`, `mako-icon-64`.
-- Follow the convention of the popular icon sets: one drawing per icon, the line written on the drawing and scaling with it, overridden only where a size needs it. No rule that derives the line from the text. Judge the result in a real app, then adjust.
-- A simpler drawing may replace the detailed one at 16px.
-- Brand marks follow their owner's shape (WhatsApp).
-- qr-code: a small line square inside each finder at 20 and 24 (round 1's drawing); a dot inside each finder at 16 (round 1's option B). The clear-space test does not pass these, at the old 1.19 / 1.36 lines nor at the fixed line; qr-code is a written exception in check.mjs for that reason.
+- 15 Dec 2026, the brief at the top of the spec: "each font size has an appropriately detailed icon,
+  sized proportionally, while being mindful of line height; the line thickness should be the line
+  thickness of the font at that size in regular (400); the level of detail can vary, smaller or larger,
+  so don't hesitate to redraw; thin and rounded, squircle style; don't mess with brand icons; small
+  components within the icon can go from outline to fill as it shrinks."
+- 16 Dec 2026, on the line beside headings: "so should we make our bigger icons thinner? it would fix
+  the issue with qr code as well i think", then "i approve". The line equals the stem of the text at the
+  weight Mako SaaS sets it in: 400 up to 16px, 300 from 20px (1.32 on the 24 grid). 20 and 24 keep the
+  medium drawing with the light line (the medium-light file set); 32 to 64 the large drawing at 1.32.
+  This replaces "the line equals the text's stem at weight 400" (15 Dec 2026), which itself replaced the
+  0.2.0 decisions "the line is fixed: 1px at 16 … 1.5px at 24", "large icons stay thin: the line stops at
+  2px" and "no rule that derives the line from the text". The line is still not capped.
+- 15 Dec 2026: "make sure to do a visual weight and prototype match not just technical specification
+  match" (spec, section 8): weight, prototype and in-place judgement outrank the check.
+- 15 Dec 2026, on the phone: "losing its meaning for the sake of stylisation". Meaning before style: name the
+  two or three features that make an object itself, and protect them. Soften corners, never features.
+- 15 Dec 2026, on sparkle: it "looks like add sparkle or sparkle plus". No plus and no crossed strokes at any size.
+- 15 Dec 2026, on the bell: its "dangling part" was too large at some sizes. A secondary part keeps one
+  proportion to its parent at every size and never grows with it.
+- 16 Dec 2026, on icon sizes: "since all the text sizes use even numbers, do you think an even number icon
+  size or bounding box container would be required to avoid excessive sub pixel antialiasing issues? as
+  well as spacing and alignment issues?" Every icon size is an even number of px, about 1.25 times the
+  text: 12 → 16, 14 → 18, 16 → 20, 20 → 24, 24 → 30, 32 → 40, 40 → 50, 48 → 60, 64 → 80. The small file set's
+  line becomes 1.65 on the grid (1.10px at 16 against the stem's 1.07; 1.24px at 18 against 1.25).
+- 16 Dec 2026, placement: in running text an icon's centre sits 0.375em above the baseline (where flex
+  centring in a button or chip puts it), rounded to a whole px: 4, 5, 6, 7, 9, 12, 15, 18, 24. Its margin box
+  has no height, so it never makes a line taller. In a button, chip or label the container centres it
+  (align-items center, the text's line-height equal to the icon size).
+- The icon is about 1.25 times its text (Mako SaaS's `--lineheight-tight`), an even px; nine text sizes, three drawings:
+  small (12, 14), medium (16, 20, 24), large (32 to 64); four file sets: small, medium, medium-light
+  (20, 24), large.
+- Brand marks follow their owner's shape: whatsapp's 0.2.0 markup serves all three drawings, untouched;
+  only its line follows the file set like every icon's.
+- qr-code (16 Dec 2026): the centre of each finder is a dot at small, a SOLID small squircle at medium
+  (16 to 24, no pinhole), an outlined square 2.4 on the centre line at large (its hole open at 40px).
+  Only the small dot stays a written exception to the clear-space test.
 - Names: full words, single hyphens. One icon for leaving: sign-out, with sign-in.
-- 14 Dec 2026, through the migration session: "Fix mako-icons sizing and presentation so that it aligns with mako-saas."
 
-## Decided in the build, on trial (14 Dec 2026, 0.2.0)
-- Sizes 16, 20, 24, 32, 64: Mako SaaS's four roles (`--icon-small`, `--icon`, `--icon-large`, `--icon-xlarge`) plus the grid size, kept because the drawings are made on it.
-- One list of sizes in `sizes.mjs`, read by the build, the preview, its check and the clear-space test, so a line value lives in one place.
-- 64 has its own files, symbols and a mask class that switches file, mirroring 16: a mask or an `<img>` cannot change a line.
-- `mako-icons.json` keeps `line: 1.5` and adds `sizes` (role, line on the grid and in px, dots, drawing, files, symbol, class), so an older reader still works.
-- The clear-space test runs at the fixed line by size (1, 1.25, 1.5px at 16, 20, 24); 32 and 64 are not run, since their line on the grid is the same as 24's or half of it while every distance in px is larger.
-- At the fixed line only qr-code fails (16 small: gap 0.75px; 20: hole 0.5px; 24: hole 0.5px), already a written exception; no drawing that passed before fails now, so no new exception was added.
-- `svg/` and `svg/small/` (the source copies, 1.25 non-scaling line) stay as they are: products use `dist/`, and changing them was outside the brief.
-- Both pages read one marked copy of Mako SaaS 0.2.0's tokens (`mako-saas-tokens.css`): the contact sheet links it, the preview inlines it so it stays self-contained.
-- Preview: Size starts on 20, the everyday `--icon`; the segments carry the role (16 small, 20 icon, 24 grid, 32 large, 64 xlarge).
-- Preview: the sticky bar holds only Size (65px on a phone); Theme sits in the header, since it is not changed while scrolling.
-- Preview: the theme radios join the framework's `.theme-light` / `.theme-dark` selectors, so the switch works with JavaScript off and the framework's classes work too.
-- Preview tiles: a divided grid, 4 apart (3 / 5 / 8 / 12 across at 0 / 500 / 1000 / 1500), because the pack is many small equal items compared at a glance; a card grid (tracks of 320) would give one tile a row on a phone. The 64 icon fits its 117px tile at 390.
-- Preview "In use": each component shows its icon at its Mako SaaS size (rows, buttons, tab bar 20; chips 16; an empty state 64), not at the switch's size, to show how the pack reads in the framework.
-- Preview panels: the five sizes with their lines, and a 6× magnifier of the 24 drawing (labelled as a magnifier, not a size).
-- Contact sheet: the line switch (1.19 / 1.36) becomes the five sizes side by side, each with its fixed line, since a contact sheet is for comparing; the Grid view draws the line at the 2px cap.
-- Buttons 48 high with 14px text (`--label`) and segments at `--label`, as the brief's 0.2.0 values say; Mako SaaS 0.1.0's button.css still writes `--p`.
+## Decided in the build, on trial (15 Dec 2026, 0.3.0)
+- One list of sizes in `sizes.mjs` (text, role, weight, icon px, drawing, file set; lines per file set),
+  read by every script.
+- Lines on the 24 grid: small 1.65, medium 1.63, medium-light and large 1.32 (San Francisco's stem:
+  0.0892em at 12 and 14 and 0.085em at 16 at weight 400; 0.0686em at 300). The files are within 0.05px of
+  the measured stem (1.32 against 1.37 at 20, 4.40 against 4.39 at 64); the page shows the files' figures.
+- `glyphs.js`: `ICON_LINES` is keyed by file set (small, medium, medium-light, large); `ICON_SIZES` says,
+  per text size, the weight, icon, drawing, set and line, so a generator knows 20 and 24 take the
+  medium drawing at 1.32.
+- Drawing is split into `draw/kit.mjs` and four section files (`draw/a.mjs` … `d.mjs`, the brief's
+  sections), so artists work in parallel; whatsapp is in c.mjs (communication).
+- `ICON_SMALL_UP_TO` is kept for products' generators with a new meaning: the largest text size a small
+  drawing serves (14). `candidates.js` is dropped (only the retired review scripts read it).
+- Every folder and every sprite symbol set holds every icon (own drawing or the medium), so a product
+  never needs to know which icons have their own.
+- `.mako-icon-12` … `-64` set `font-size` to the text size, so the icon is 1.25em of it and its
+  inline placement (−0.125em) matches that text.
+- Clear-space test: once per file set at the smallest icon it serves (16px small 1px, 20px medium 1px,
+  24px medium-light 1px, 40px large 1.5px), with the drawing that actually serves there. At the even sizes
+  two drawings needed a touch (16 Dec 2026): user-circle small's shoulders now end on the ring, as in
+  medium; building got a small drawing without the wing window (1px clear does not fit in the wing at 16).
+- The bare `.mako-icon` keeps vertical-align -0.125em and margin-block -0.125em: measured, that already puts
+  its centre 0.375em above the baseline.
+- The page sets the opening sentence, the scale rows from 20 up and the clinic app's page heading at
+  weight 300, the weight the icon's line matches there.
+- `tools/sheet.mjs` replaces the contact sheet (index.html, pack.css, pack.js), review.mjs,
+  review-phone.mjs, shoot.mjs and clog-table.mjs (all in git history).
+- The page (`page/`, built into `dist/index.html`) is a type specimen: one icon at nine text sizes, its three
+  drawings, the full set, the icons in use. Copied addresses carry the full host (`page/data.mjs`).
+- An icon on its own line (a tab bar, an empty state) takes its own size, not the size of the word under it.
+- The sidebar toggles need a label or tooltip: two blind readers could not tell them apart.
+
+## How the set was judged (15 and 16 Dec 2026)
+Two readers with no names and no knowledge of the pack named the shuffled set at 15px, then at 50px: 115 of
+115 both times, no guesses. What they found weak was redrawn after the first reading (wifi-off, palette,
+users, key, mail, wallet, list, pin) or after the second (calendar large). Reasons for single drawings are
+comments beside each icon in `draw/a.mjs` … `d.mjs`.
 
 ## Open
-- Several drawings were judged better in an earlier round than in round 3, especially at larger sizes: eye-off, wifi-off, sparkle. The earlier states are in history/. Pick the best drawing per icon; do not assume the latest is the best.
-- The round 3 drawings were tuned to pass a clear-space test at 1.19 and 1.36px lines. The test now runs at the fixed line (1, 1.25, 1.5px); some round 3 compromises (bell's clapper, calendar-clock's badge, palette's wells) can be reconsidered.
-- Only about 51 of the 115 icons are used by the first product. Decide which of the rest stay.
-- Weak drawings as of round 3: palette, calendar-clock, bell, merge, thumbs-up, thumbs-down.
-- Not checked: Safari on a phone, Windows, Android (0.2.0's pages were checked in headless Chrome only).
-
-## Origin
-Every drawing was made for this pack from geometry. No third-party icon file was opened, traced or copied. The WhatsApp mark is its owner's trademark, redrawn by eye from the public mark for use as a product button icon; marketing material should use the owner's official file.
+- Not used in Pomello yet. Mako SaaS still sizes icons 16 / 20 / 32 / 64 (`--icon-*`), not 1.25em of the text.
+- Beside text of 20px or more that is not weight 300 (a bold heading), the icon is a little thin.
+- whatsapp's receiver is a solid with stroke="none": it keeps its size while the ring thins from 20px up,
+  so the mark looks slightly heavier inside than at 16. Left untouched (brand rule).
+- Not checked in Safari, on a phone, or beside Segoe UI and Roboto (the stem was measured on San Francisco).

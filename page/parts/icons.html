@@ -1,0 +1,27 @@
+<!-- Icons: the whole pack at one text size -->
+<section class="section icons-section" aria-labelledby="icons-title">
+	<div class="section-head container">
+		<h2 class="section-title" id="icons-title">All icons</h2>
+		<p class="section-line">Each shown at its true size beside the text size you pick, with the drawing for it.</p>
+	</div>
+	<div class="icons-bar">
+		<div class="icons-bar-inner container">
+			<div class="icons-search" id="icons-search" hidden>
+				<label class="visually-hidden" for="icons-search-field">Search icons</label>
+				{{alone search 20 icons-search-icon}}
+				<input class="field icons-search-field" id="icons-search-field" type="search" placeholder="Search: bin, gear, home …" autocomplete="off" spellcheck="false">
+				<p class="icons-count" id="icons-count" aria-live="polite">{{value count}} icons</p>
+			</div>
+			{{slot sizes}}
+		</div>
+	</div>
+	<div class="container">
+		<div class="icons-empty" id="icons-empty" hidden>
+			<p class="icons-empty-title">No icon for “<span id="icons-empty-query"></span>”.</p>
+			<p class="icons-empty-line">Try an everyday word (bin, gear, home, mail) or part of a name (arrow, user).</p>
+			<button class="button button-secondary" type="button" id="icons-empty-clear">Clear the search</button>
+		</div>
+		{{slot grid}}
+	</div>
+</section>
+<!-- END: Icons -->

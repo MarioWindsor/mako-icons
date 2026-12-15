@@ -1,0 +1,29 @@
+<!-- Detail: one icon, opened from the grid (filled by page.js) -->
+<dialog class="detail" id="detail" aria-labelledby="detail-name">
+	<div class="detail-inner">
+		<div class="detail-head">
+			<h2 class="detail-name" id="detail-name">icon</h2>
+			<div class="detail-steps">
+				<button class="icon-button" type="button" id="detail-previous" aria-label="Previous icon" title="Previous icon (left arrow)">{{alone chevron-left 20}}</button>
+				<button class="icon-button" type="button" id="detail-next" aria-label="Next icon" title="Next icon (right arrow)">{{alone chevron-right 20}}</button>
+				<button class="icon-button" type="button" id="detail-close" aria-label="Close" title="Close (Esc)">{{alone x 20}}</button>
+			</div>
+		</div>
+		<p class="detail-sample" id="detail-sample"></p>
+		<p class="detail-sample-figures" id="detail-sample-figures"></p>
+		<div class="detail-drawings" id="detail-drawings"></div>
+		<div class="detail-code">
+			<div class="detail-code-row">
+				<p class="detail-code-label">CSS class</p>
+				<div class="code-line"><pre><code id="detail-class"></code></pre><button class="button button-outline" type="button" data-copy="detail-class">Copy</button></div>
+			</div>
+			<div class="detail-code-row">
+				<p class="detail-code-label">File</p>
+				<div class="code-line"><pre><code id="detail-file"></code></pre><button class="button button-outline" type="button" data-copy="detail-file">Copy</button></div>
+			</div>
+		</div>
+		<p class="detail-note" id="detail-note" hidden>WhatsApp is a trademark of its owner. Its mark is used in its owner’s shape, not redrawn.</p>
+		<p class="visually-hidden" id="detail-status" aria-live="polite"></p>
+	</div>
+</dialog>
+<!-- END: Detail -->

@@ -1,121 +1,149 @@
 /* ==========================================================================
- * check.mjs: the pack's mechanical check. Run: node check.mjs
- * Fails (exit 1) on: a missing, extra or forbidden name; a forbidden element
- * or attribute; a fill outside small drawings and brand marks; a dot that is not
- * a zero-length subpath on a path of class icon-dot / icon-dot-large; an opacity
- * anywhere but the loader; transform,
- * stroke-width, style; more than 5 elements; more than 2 decimals; geometry
- * outside 2..22 on either axis (getBBox); a box drawn as rect; an svg/ file out
- * of step with glyphs.js (svg-file.mjs); console errors on the contact sheet; and (round 3) any
- * clear-space failure (clog.mjs, at the fixed line) not in CLOG_EXCEPTIONS; the contact sheet's
- * line and dots at each size not matching sizes.mjs.
+ * check.mjs: the pack's mechanical check (0.3.0, 16 Dec 2026; docs/icon-spec.md).
+ *
+ *   node check.mjs                    the whole pack: glyphs.js, svg/, every drawing
+ *   node check.mjs --file a           one section file, read fresh from draw/a.mjs (no draw.mjs needed)
+ *   node check.mjs --only bell,house  some icons, read fresh from draw/
+ *
+ * Every drawing an icon has (medium, and its own small and large):
+ *   - elements path, circle, line, polyline, ellipse only, self-closing; no rect, transform, group,
+ *     mask, style or stroke-width; at most 5 elements in small and medium, 7 in large
+ *   - solids: fill="currentColor" (on path, circle, ellipse), with the normal stroke or stroke="none";
+ *     fill-rule="evenodd" only on a solid (a mark cut out of it)
+ *   - dots: a path of class icon-dot / icon-dot-large made only of zero-length subpaths (M x y h0.01)
+ *   - opacity only on the loader's track; numbers with at most 2 decimals
+ *   - geometry (getBBox) inside 2..22; the ink of a stroke="none" solid may reach the ink edge
+ *     (2 - half the thinnest line the drawing is drawn with .. 22 + that)
+ *   - clear space (clog.mjs), each file set at its real line with the drawing that serves there:
+ *     small at 16px (1.65, 1px), medium at 20px (1.63, 1px), medium-light at 24px (1.32, 1px),
+ *     large at 40px (1.32, 1.5px); failures not in CLEAR_SPACE_EXCEPTIONS fail
+ * The whole pack also: 115 names in ICON_GROUPS order, none forbidden; the svg/ copies (four sets:
+ * small/, medium, medium-light/, large/) in step with glyphs.js (make-svg.mjs); whatsapp exactly its 0.2.0 markup, with no own small or large drawing.
  * ========================================================================== */
 
 import { readFileSync, readdirSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 import { launch } from './tools/browser.mjs';
-import { svgFile } from './svg-file.mjs';
+import { svgFile, markupFor } from './svg-file.mjs';
 import { clogTest } from './clog.mjs';
-import { SIZES } from './sizes.mjs';
+import { LINES, FILE_SETS } from './sizes.mjs';
+import { loadSections, allNames, pickNames } from './draw/sections.mjs';
 
 var HERE = new URL('.', import.meta.url).pathname;
 
-var EXPECTED = [
-	'list', 'calendar', 'user', 'users', 'user-plus', 'bar-chart', 'file', 'house', 'sign-out', 'settings', 'briefcase', 'rupee', 'menu', 'menu-two-lines', 'menu-two-lines-short', 'menu-staggered', 'book', 'help-circle',
-	'pencil', 'check', 'plus', 'x', 'x-small', 'download', 'trash', 'copy', 'undo', 'merge', 'archive', 'mail', 'whatsapp', 'search',
-	'chevron-right', 'chevron-down', 'chevron-left', 'chevron-up', 'more-vertical', 'more-horizontal', 'arrow-left', 'arrow-right', 'arrow-up', 'arrow-down', 'external-link', 'grip',
-	'clock', 'circle-slash', 'alert-triangle', 'info', 'lock', 'eye', 'eye-off', 'wifi', 'wifi-off', 'check-circle', 'x-circle', 'loader',
-	'calendar-clock', 'repeat', 'map-pin', 'video', 'phone',
-	'receipt', 'printer', 'wallet', 'bank', 'qr-code', 'credit-card', 'percent',
-	'send', 'message', 'bell', 'target', 'clipboard', 'package',
-	'shield', 'key', 'globe', 'smartphone', 'palette', 'building', 'sidebar-left', 'sidebar-right', 'sidebar-left-close', 'sidebar-left-open', 'sidebar-right-close', 'sidebar-right-open', 'user-circle',
-	'image', 'upload', 'folder', 'paperclip', 'share', 'tag', 'pin', 'star', 'camera',
-	'list-bullet', 'list-numbered', 'checklist', 'minus', 'link', 'filter', 'sort', 'history',
-	'monitor', 'sun', 'moon',
-	'compose', 'sparkle', 'mic', 'thumbs-up', 'thumbs-down', 'expand', 'refresh', 'sign-in'
-];
-var FORBIDDEN_NAMES = ['log-in', 'log-out', 'sidebar'];
 var TOTAL = 115;
+var FORBIDDEN_NAMES = ['log-in', 'log-out', 'sidebar'];
 var ELEMENTS = ['path', 'circle', 'line', 'polyline', 'ellipse'];
 var ATTRIBUTES = {
-	path: ['d', 'class', 'fill', 'opacity', 'stroke'],
-	circle: ['cx', 'cy', 'r', 'opacity'],
+	path: ['d', 'class', 'fill', 'fill-rule', 'opacity', 'stroke'],
+	circle: ['cx', 'cy', 'r', 'opacity', 'fill', 'stroke'],
 	line: ['x1', 'y1', 'x2', 'y2'],
 	polyline: ['points'],
-	ellipse: ['cx', 'cy', 'rx', 'ry']
+	ellipse: ['cx', 'cy', 'rx', 'ry', 'fill', 'stroke']
 };
-var ELEMENT_LIMIT = 5;
+var ELEMENT_LIMIT = { small: 5, medium: 5, large: 7 };
 var DOT_CLASSES = ['icon-dot', 'icon-dot-large'];
-/* round 3: any small drawing may use a solid part; of the defaults only a brand mark may (it follows its owner's shape) */
-var FILL_ALLOWED_DEFAULT = ['whatsapp'];
-/* accepted clear-space exceptions: name -> reason */
-var CLOG_EXCEPTIONS = {
-	/* at the fixed line (0.2.0): small 16px gap 0.75px; 20px hole 0.5px; 24px hole 0.5px */
-	'qr-code': 'owner\'s decision: square in square at 20 and 24, dot at 16; fails the test at the fixed line too (16: gap 0.75px, 20: hole 0.5px, 24: hole 0.5px)'
-};
 var OPACITY_ALLOWED = ['loader']; /* the faint track of the loader, the one opacity in the pack */
+var BRAND = 'whatsapp'; /* follows its owner's shape: the 0.2.0 markup, all three drawings */
+
+/*
+ * The written exceptions to the clear-space test, short on purpose: name -> reason.
+ * The eye wins where it and a number disagree (spec, section 8), and the reason is written here.
+ */
+var CLEAR_SPACE_EXCEPTIONS = {
+	/* key: "name" (every file set) or "name set" */
+	'qr-code small': 'the owner\'s decision: a dot in each finder at small; the dot sits closer to the finder ring than 1px at 16px by design'
+};
 
 var failures = [];
 function fail(name, message) {
 	failures.push(name + ': ' + message);
 }
 
-/* --- Load glyphs.js --- */
-var sandbox = {};
-vm.runInNewContext(readFileSync(HERE + 'glyphs.js', 'utf8') + '\nthis.ICON_GLYPHS = ICON_GLYPHS; this.ICON_GROUPS = ICON_GROUPS; this.ICON_GLYPHS_SMALL = ICON_GLYPHS_SMALL; this.ICON_SMALL_UP_TO = ICON_SMALL_UP_TO;', sandbox);
-var glyphs = sandbox.ICON_GLYPHS;
-var smallGlyphs = sandbox.ICON_GLYPHS_SMALL;
-var smallUpTo = sandbox.ICON_SMALL_UP_TO;
-var smallNames = Object.keys(smallGlyphs);
-/* every drawing to check: the defaults, then the small drawings (same rules) */
+/* --- What to check --- */
+var argv = process.argv.slice(2);
+var loaded = await loadSections();
+var picked = pickNames(argv, loaded.icons);
+var whole = picked === null;
+var icons = {};
+var names = [];
+if (whole) {
+	/* the whole pack: glyphs.js as written by draw.mjs, and the section files must agree with it */
+	var sandbox = {};
+	vm.runInNewContext(readFileSync(HERE + 'glyphs.js', 'utf8') + '\nthis.G = ICON_GLYPHS; this.S = ICON_GLYPHS_SMALL; this.L = ICON_GLYPHS_LARGE; this.R = ICON_GROUPS;', sandbox);
+	names = Object.keys(sandbox.G);
+	for (var i = 0; i < names.length; i++) {
+		icons[names[i]] = { medium: sandbox.G[names[i]], small: sandbox.S[names[i]] || null, large: sandbox.L[names[i]] || null };
+		var fresh = loaded.icons[names[i]];
+		if (fresh && (fresh.medium !== icons[names[i]].medium || fresh.small !== icons[names[i]].small || fresh.large !== icons[names[i]].large)) {
+			fail(names[i], 'glyphs.js differs from draw/' + fresh.section + '.mjs (run node draw.mjs)');
+		}
+	}
+	for (var lp = 0; lp < loaded.problems.length; lp++) {
+		fail('draw', loaded.problems[lp]);
+	}
+	var expected = allNames();
+	if (names.length !== TOTAL) {
+		fail('pack', 'has ' + names.length + ' icons, expected ' + TOTAL);
+	}
+	if (names.join(',') !== expected.join(',')) {
+		fail('pack', 'glyphs.js is not in ICON_GROUPS order, or names differ');
+	}
+	for (var fn = 0; fn < names.length; fn++) {
+		if (FORBIDDEN_NAMES.indexOf(names[fn]) !== -1) {
+			fail(names[fn], 'forbidden name (use sign-in / sign-out)');
+		}
+	}
+} else {
+	names = picked;
+	for (var p = 0; p < picked.length; p++) {
+		icons[picked[p]] = loaded.icons[picked[p]];
+	}
+}
+
+/* the brand mark: exactly its 0.2.0 markup */
+if (icons[BRAND]) {
+	var old = {};
+	vm.runInNewContext(readFileSync(HERE + 'history/0.2.0/glyphs.js', 'utf8') + '\nthis.G = ICON_GLYPHS;', old);
+	if (icons[BRAND].medium !== old.G[BRAND] || icons[BRAND].small || icons[BRAND].large) {
+		fail(BRAND, 'the brand mark must be its 0.2.0 markup, with no own small or large drawing');
+	}
+}
+
+/* every drawing to check */
 var drawings = [];
-var names = Object.keys(glyphs);
-
-/* --- Names --- */
-if (names.length !== TOTAL) {
-	fail('pack', 'has ' + names.length + ' icons, expected ' + TOTAL);
+for (var d = 0; d < names.length; d++) {
+	var icon = icons[names[d]];
+	/* one entry per file set; own: the icon's own drawing (its markup rules are checked once, there) */
+	drawings.push({ name: names[d], drawing: 'medium', set: 'medium', markup: icon.medium, own: true });
+	drawings.push({ name: names[d], drawing: 'small', set: 'small', markup: icon.small || icon.medium, own: !!icon.small });
+	drawings.push({ name: names[d], drawing: 'medium', set: 'medium-light', markup: icon.medium, own: false });
+	drawings.push({ name: names[d], drawing: 'large', set: 'large', markup: icon.large || icon.medium, own: !!icon.large });
 }
-if (EXPECTED.length !== TOTAL) {
-	fail('check', 'expected list has ' + EXPECTED.length + ' names');
+function label(item) {
+	var serving = !item.own && item.drawing !== 'medium';
+	return item.name + ' (' + item.set + (serving ? ', medium serving' : '') + ')';
 }
-for (var i = 0; i < EXPECTED.length; i++) {
-	if (!Object.prototype.hasOwnProperty.call(glyphs, EXPECTED[i])) {
-		fail(EXPECTED[i], 'missing');
+/* the thinnest line a drawing is drawn with: a stroke="none" solid may reach half of it past 2..22 */
+function thinnestLine(drawing) {
+	var thinnest = Infinity;
+	for (var i = 0; i < FILE_SETS.length; i++) {
+		if (FILE_SETS[i].drawing === drawing) {
+			thinnest = Math.min(thinnest, LINES[FILE_SETS[i].name]);
+		}
 	}
-}
-for (var j = 0; j < names.length; j++) {
-	if (EXPECTED.indexOf(names[j]) === -1) {
-		fail(names[j], 'not in the spec list');
-	}
-	if (FORBIDDEN_NAMES.indexOf(names[j]) !== -1) {
-		fail(names[j], 'forbidden name (use sign-in / sign-out)');
-	}
-}
-var orderMatches = names.join(',') === EXPECTED.join(',');
-if (!orderMatches) {
-	fail('pack', 'icons are not in the spec group order');
+	return thinnest;
 }
 
-/* --- Markup: elements, attributes, fill, decimals --- */
-for (var dk = 0; dk < names.length; dk++) {
-	drawings.push({ name: names[dk], label: names[dk], markup: glyphs[names[dk]], small: false });
-}
-for (var sk = 0; sk < smallNames.length; sk++) {
-	if (!Object.prototype.hasOwnProperty.call(glyphs, smallNames[sk])) {
-		fail(smallNames[sk], 'small drawing without a default drawing');
-	}
-	if ([16, 20].indexOf(smallUpTo[smallNames[sk]]) === -1) {
-		fail(smallNames[sk], 'switch point must be 16 or 20, is ' + smallUpTo[smallNames[sk]]);
-	}
-	drawings.push({ name: smallNames[sk], label: smallNames[sk] + ' (small)', markup: smallGlyphs[smallNames[sk]], small: true });
-}
+/* --- Markup rules (each own drawing; the medium serving is checked as the medium) --- */
+var solidElements = [];
 for (var k = 0; k < drawings.length; k++) {
-	var name = drawings[k].label;
-	var markup = drawings[k].markup;
-	var isSmall = drawings[k].small;
-	var baseName = drawings[k].name;
-	var tags = markup.match(/<[^>]+>/g) || [];
+	var item = drawings[k];
+	if (!item.own) {
+		continue;
+	}
+	var name = label(item);
+	var tags = item.markup.match(/<[^>]+>/g) || [];
 	var count = 0;
 	for (var t = 0; t < tags.length; t++) {
 		var tag = tags[t];
@@ -140,16 +168,20 @@ for (var k = 0; k < drawings.length; k++) {
 				fail(name, 'attribute ' + pair[1] + ' on <' + element + '> is not allowed');
 			}
 		}
-		if (values.fill !== undefined) {
-			if (!((isSmall || FILL_ALLOWED_DEFAULT.indexOf(baseName) !== -1) && element === 'path' && values.fill === 'currentColor')) {
-				fail(name, 'fill is only allowed in small drawings and brand marks');
-			}
+		if (values.fill !== undefined && values.fill !== 'currentColor') {
+			fail(name, 'a solid is fill="currentColor", not ' + values.fill);
 		}
 		if (values.stroke !== undefined && !(values.stroke === 'none' && values.fill === 'currentColor')) {
-			fail(name, 'stroke may only be "none", on a solid part');
+			fail(name, 'stroke may only be "none", on a solid');
+		}
+		if (values['fill-rule'] !== undefined && !(values['fill-rule'] === 'evenodd' && values.fill === 'currentColor')) {
+			fail(name, 'fill-rule may only be "evenodd", on a solid');
+		}
+		if (values.fill !== undefined && values['class'] !== undefined) {
+			fail(name, 'a dot is a stroke, not a solid');
 		}
 		if (values.opacity !== undefined) {
-			if (OPACITY_ALLOWED.indexOf(baseName) === -1 || !/^0?\.\d+$/.test(values.opacity)) {
+			if (OPACITY_ALLOWED.indexOf(item.name) === -1 || !/^0?\.\d+$/.test(values.opacity)) {
 				fail(name, 'opacity is only allowed on the loader, as a value below 1');
 			}
 		}
@@ -167,93 +199,51 @@ for (var k = 0; k < drawings.length; k++) {
 			}
 		}
 	}
-	if (/transform|stroke-width|style=/.test(markup)) {
-		fail(name, 'transform, stroke-width or style found');
+	if (/transform|stroke-width|style=|<rect|<g[ >]|<mask/.test(item.markup)) {
+		fail(name, 'rect, transform, group, mask, style or stroke-width found');
 	}
-	if (count > ELEMENT_LIMIT) {
-		fail(name, count + ' elements, the limit is ' + ELEMENT_LIMIT);
+	if (count > ELEMENT_LIMIT[item.drawing]) {
+		fail(name, count + ' elements, the limit is ' + ELEMENT_LIMIT[item.drawing]);
 	}
 	if (count === 0) {
 		fail(name, 'empty');
 	}
 }
 
-/* --- No rect anywhere (glyphs or files) --- */
-var rectCount = 0;
-for (var r = 0; r < names.length; r++) {
-	rectCount += (glyphs[names[r]].match(/<rect/g) || []).length;
-}
-for (var rs = 0; rs < smallNames.length; rs++) {
-	rectCount += (smallGlyphs[smallNames[rs]].match(/<rect/g) || []).length;
-}
-if (rectCount) {
-	fail('pack', rectCount + ' rect elements');
-}
-
-/* --- svg/ files in step with glyphs.js --- */
-var files = readdirSync(HERE + 'svg').filter(function (file) { return file.endsWith('.svg'); });
-if (files.length !== TOTAL) {
-	fail('svg', files.length + ' files, expected ' + TOTAL);
-}
-var smallFiles = readdirSync(HERE + 'svg/small').filter(function (file) { return file.endsWith('.svg'); });
-if (smallFiles.length !== smallNames.length) {
-	fail('svg/small', smallFiles.length + ' files, expected ' + smallNames.length);
-}
-for (var sf = 0; sf < smallNames.length; sf++) {
-	var smallFile = '';
-	try {
-		smallFile = readFileSync(HERE + 'svg/small/' + smallNames[sf] + '.svg', 'utf8');
-	} catch (error) {
-		fail(smallNames[sf], 'svg/small file missing');
-		continue;
+/* --- svg/ copies in step with glyphs.js (the whole pack only) --- */
+var fileCount = 0;
+if (whole) {
+	var folders = [];
+	for (var fs = 0; fs < FILE_SETS.length; fs++) {
+		folders.push([FILE_SETS[fs].folder, FILE_SETS[fs].name]);
 	}
-	if (smallFile !== svgFile(smallGlyphs[smallNames[sf]])) {
-		fail(smallNames[sf], 'svg/small file differs from glyphs.js (run node make-svg.mjs)');
-	}
-}
-for (var f = 0; f < names.length; f++) {
-	var file = '';
-	try {
-		file = readFileSync(HERE + 'svg/' + names[f] + '.svg', 'utf8');
-	} catch (error) {
-		fail(names[f], 'svg file missing');
-		continue;
-	}
-	if (file !== svgFile(glyphs[names[f]])) {
-		fail(names[f], 'svg file differs from glyphs.js (run node make-svg.mjs)');
+	for (var fo = 0; fo < folders.length; fo++) {
+		var listed = readdirSync(HERE + 'svg/' + folders[fo][0]).filter(function (file) { return file.endsWith('.svg'); });
+		if (listed.length !== names.length) {
+			fail('svg/' + folders[fo][0], listed.length + ' files, expected ' + names.length);
+		}
+		for (var f = 0; f < names.length; f++) {
+			var file = '';
+			try {
+				file = readFileSync(HERE + 'svg/' + folders[fo][0] + names[f] + '.svg', 'utf8');
+			} catch (error) {
+				fail(names[f], 'svg/' + folders[fo][0] + ' file missing');
+				continue;
+			}
+			fileCount++;
+			var set = folders[fo][1];
+			if (file !== svgFile(markupFor(set, icons[names[f]].medium, icons[names[f]].small, icons[names[f]].large), set) + '\n') {
+				fail(names[f], 'svg/' + folders[fo][0] + ' file differs from glyphs.js (run node make-svg.mjs)');
+			}
+		}
 	}
 }
 
-/* --- Geometry: getBBox of every element in a headless page, and the contact sheet's console --- */
+/* --- Geometry: getBBox of every element, in a headless page --- */
 var browser = await launch();
-var context = await browser.newContext({ viewport: { width: 1200, height: 900 } });
+var context = await browser.newContext({ viewport: { width: 400, height: 400 } });
 var page = await context.newPage();
-var errors = [];
-page.on('console', function (m) { if (m.type() === 'error') { errors.push(m.text()); } });
-page.on('pageerror', function (e) { errors.push(String(e)); });
-await page.goto(pathToFileURL(HERE + 'index.html').href);
-await page.getByRole('button', { name: 'Grid', exact: true }).click();
-await page.getByRole('button', { name: 'Dark', exact: true }).click();
-await page.getByRole('button', { name: 'Sizes', exact: true }).click();
-var renderedCount = await page.$$eval('.pack-sizes svg.icon', function (nodes) { return nodes.length; });
-if (renderedCount !== TOTAL * SIZES.length) {
-	fail('sheet', renderedCount + ' icons in the sizes view, expected ' + (TOTAL * SIZES.length));
-}
-/* the sheet's line at each size is the fixed line (sizes.mjs), and a dot is 1.8 / 2.4 x the line */
-var dotWidths = [];
-for (var sz = 0; sz < SIZES.length; sz++) {
-	var entry = SIZES[sz];
-	var widths = await page.evaluate(function (size) {
-		var line = document.querySelector('.pack-sizes svg.icon[data-size="' + size + '"] path:not([class])');
-		var small = document.querySelector('.pack-sizes svg.icon[data-size="' + size + '"] .icon-dot');
-		var large = document.querySelector('.pack-sizes svg.icon[data-size="' + size + '"] .icon-dot-large');
-		return [parseFloat(getComputedStyle(line).strokeWidth), parseFloat(getComputedStyle(small).strokeWidth), parseFloat(getComputedStyle(large).strokeWidth)];
-	}, entry.size);
-	dotWidths.push(entry.size + ': ' + widths.join(' / '));
-	if (Math.abs(widths[0] - entry.line) > 0.01 || Math.abs(widths[1] - entry.line * 1.8) > 0.01 || Math.abs(widths[2] - entry.line * 2.4) > 0.01) {
-		fail('sheet', 'at ' + entry.size + ' the line / dots are ' + widths.join(' / ') + ' on the grid, expected ' + entry.line + ' / ' + entry.line * 1.8 + ' / ' + entry.line * 2.4);
-	}
-}
+var own = drawings.filter(function (item) { return item.own; });
 var boxes = await page.evaluate(function (input) {
 	var out = [];
 	var holder = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -266,42 +256,43 @@ var boxes = await page.evaluate(function (input) {
 		var children = holder.children;
 		for (var c = 0; c < children.length; c++) {
 			var box = children[c].getBBox();
-			out.push({ name: input[i].name, element: children[c].tagName, x0: box.x, y0: box.y, x1: box.x + box.width, y1: box.y + box.height });
+			out.push({ name: input[i].name, drawing: input[i].drawing, element: children[c].tagName, exact: children[c].getAttribute('stroke') === 'none', x0: box.x, y0: box.y, x1: box.x + box.width, y1: box.y + box.height });
 		}
 	}
 	holder.remove();
 	return out;
-}, drawings.map(function (item) { return { name: item.label, markup: item.markup }; }));
+}, own.map(function (item) { return { name: label(item), drawing: item.drawing, markup: item.markup }; }));
 var EPSILON = 0.005;
 for (var b = 0; b < boxes.length; b++) {
 	var box = boxes[b];
-	if (box.x0 < 2 - EPSILON || box.y0 < 2 - EPSILON || box.x1 > 22 + EPSILON || box.y1 > 22 + EPSILON) {
-		fail(box.name, '<' + box.element + '> geometry ' + [box.x0, box.y0, box.x1, box.y1].map(function (v) { return v.toFixed(2); }).join(', ') + ' leaves 2..22');
+	var reach = box.exact ? thinnestLine(box.drawing) / 2 : 0;
+	if (box.x0 < 2 - reach - EPSILON || box.y0 < 2 - reach - EPSILON || box.x1 > 22 + reach + EPSILON || box.y1 > 22 + reach + EPSILON) {
+		fail(box.name, '<' + box.element + '> geometry ' + [box.x0, box.y0, box.x1, box.y1].map(function (v) { return v.toFixed(2); }).join(', ') + ' leaves 2..22' + (box.exact ? ' (ink edge)' : ''));
 	}
 }
-/* --- Clear space (clog.mjs): every size and line, with the drawing used at that size --- */
+
+/* --- Clear space (clog.mjs): every file set, with the drawing that serves there, at its test size and real line --- */
 var clogPage = await context.newPage();
-var clogResults = await clogTest(clogPage, glyphs, smallGlyphs, smallUpTo);
+var clogResults = await clogTest(clogPage, drawings);
 var clogFailures = 0;
+var excused = 0;
 for (var cf = 0; cf < clogResults.length; cf++) {
 	var c = clogResults[cf];
-	if (CLOG_EXCEPTIONS[c.name]) {
+	if (CLEAR_SPACE_EXCEPTIONS[c.name] || CLEAR_SPACE_EXCEPTIONS[c.name + ' ' + c.set]) {
+		excused++;
 		continue;
 	}
 	clogFailures++;
-	fail(c.name + (c.small ? ' (small)' : ''), 'clear space: ' + c.what + ' ' + c.px + 'px at ' + c.size + 'px, line ' + c.line + 'px (needs 1px)');
+	fail(label(c), 'clear space: ' + c.what + ' ' + c.px + 'px at ' + c.icon + 'px, line ' + c.linePx + 'px (needs ' + c.min + 'px)');
 }
 await browser.close();
-if (errors.length) {
-	fail('sheet', errors.length + ' console errors: ' + errors.slice(0, 3).join(' / '));
-}
 
 /* --- Result --- */
-console.log('icons:', names.length, '| small drawings:', smallNames.length, '| svg files:', files.length, '+', smallFiles.length, 'small', '| elements measured:', boxes.length, '| rect:', rectCount, '| sheet line / dots on the grid:', dotWidths.join(', '), '| clear-space failures:', clogFailures, '| sheet console errors:', errors.length);
+console.log((whole ? 'whole pack' : 'picked') + ': icons ' + names.length + ' | own small ' + drawings.filter(function (x) { return x.drawing === 'small' && x.own; }).length + ' | own large ' + drawings.filter(function (x) { return x.drawing === 'large' && x.own; }).length + (whole ? ' | svg files ' + fileCount : '') + ' | elements measured ' + boxes.length + ' | clear-space failures ' + clogFailures + (excused ? ' (+' + excused + ' written exceptions)' : ''));
 if (failures.length) {
 	console.log('FAIL (' + failures.length + ')');
-	for (var p = 0; p < failures.length; p++) {
-		console.log('  ' + failures[p]);
+	for (var fl = 0; fl < failures.length; fl++) {
+		console.log('  ' + failures[fl]);
 	}
 	process.exit(1);
 }

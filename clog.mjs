@@ -1,47 +1,38 @@
 /* ==========================================================================
- * clog.mjs: the clear-space test (round 3, 13 Dec 2026; lines moved to the fixed line 14 Dec).
- * Shared by check.mjs and clog-table.mjs.
+ * clog.mjs: the clear-space test (0.3.0, 15 Dec 2026), used by check.mjs.
  *
- * Per icon, per size (16, 20, 24), at that size's fixed line (sizes.mjs: 1.5 on the 24 grid, so
- * 1px at 16, 1.25px at 20, 1.5px at 24; until 0.2.0 the test used 1.19 and 1.36px at every size),
- * with the drawing actually used at that size (the small drawing up to its switch point), the
- * icon is rasterised at SCALE x twice in a
- * canvas: once with a hairline (0.3 CSS px) and once with the real line (dots at 1.8 / 2.4 x).
- * Ink = alpha above half. Then:
+ * Each file set (a drawing with a line) is tested at the smallest icon it serves, at its real line
+ * (sizes.mjs CLEAR_SPACE):
+ *   small at 16px (12px text), line 1.65 on the grid (1.10px), clear space at least 1px
+ *   medium at 20px (16px text), line 1.63 (1.36px), at least 1px
+ *   medium-light at 24px (20px text), the medium drawing with line 1.32 (1.32px), at least 1px
+ *   large at 40px (32px text), line 1.32 (2.20px), at least 1.5px
+ * An icon without its own small or large drawing is tested with its medium drawing there (it serves there).
+ * The icon is rasterised at SCALE x twice in a canvas: once with a hairline (0.3 CSS px) and once with
+ * the real line (dots at 1.8 / 2.4 x). Ink = alpha above half. Then:
  *   - holes: background regions not reachable from the border (flood fill). Every hole of the
  *     hairline render must still exist at the real line, and its INSCRIBED WIDTH (twice the largest
- *     distance from a hole pixel to ink, a distance transform) must be at least 1 CSS px.
+ *     distance from a hole pixel to ink, a distance transform) must be at least the minimum.
  *   - gaps: ink parts that are separate in the hairline render (two lines, a dot beside an outline)
- *     must stay separate at the real line with at least 1 CSS px of clear space between them
+ *     must stay separate at the real line with at least the minimum of clear space between them
  *     (the closest approach, found by growing every part outwards at once).
  * Parts of one continuous stroke that run close to each other without enclosing anything are not
- * measured (they are neither a hole nor separate parts).
- * 32 and 64 are not run: their line on the grid is the same as 24's (32) or half of it (64) while
- * every distance in px is larger, so a drawing that passes at 24 passes there too.
+ * measured (they are neither a hole nor separate parts). A solid with stroke="none" keeps its outline.
  * ========================================================================== */
 
+import { LINES, DOT, DOT_LARGE, CLEAR_SPACE } from './sizes.mjs';
+
 export var SCALE = 8;
-export var HAIRLINE = 0.3;
-export var MIN_CLEAR = 1; /* CSS px */
-import { sizeEntry, linePx } from './sizes.mjs';
+export var HAIRLINE = 0.3; /* CSS px */
 
-export var SIZES = [16, 20, 24];
-/* the line in CSS px at a size: the fixed line */
-export function lineAt(size) {
-	return linePx(sizeEntry(size));
-}
-
-/* the markup with the line baked in, as an image the canvas can draw */
-function standalone(markup, size, line) {
-	var px = size * SCALE;
-	var inner = markup.replace(/<(path|circle|line|polyline|ellipse)([ >])/g, function (all, tag, after) {
-		return '<' + tag + ' vector-effect="non-scaling-stroke" stroke-width="LINE_' + '"' + after;
-	});
-	var base = line * SCALE;
-	inner = inner.replace(/stroke-width="LINE_"([^>]*?)class="icon-dot-large"/g, 'stroke-width="' + (base * 2.4) + '"$1class="icon-dot-large"')
-		.replace(/stroke-width="LINE_"([^>]*?)class="icon-dot"/g, 'stroke-width="' + (base * 1.8) + '"$1class="icon-dot"')
-		.replace(/stroke-width="LINE_"/g, 'stroke-width="' + base + '"');
-	return '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">' + inner.replace(/currentColor/g, '#000') + '</svg>';
+/* the markup with a line (on the 24 grid) written on every element, as an svg the canvas can draw */
+function standalone(markup, iconPx, line) {
+	var px = iconPx * SCALE;
+	var inner = markup
+		.replace(/class="icon-dot-large"/g, 'class="icon-dot-large" stroke-width="' + (line * DOT_LARGE) + '"')
+		.replace(/class="icon-dot"/g, 'class="icon-dot" stroke-width="' + (line * DOT) + '"')
+		.replace(/currentColor/g, '#000');
+	return '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="' + line + '" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
 }
 
 /* runs in the page: rasterise two renders and measure */
@@ -258,28 +249,32 @@ var MEASURE = async function (job) {
 	return out;
 };
 
-/* which drawing is used at a size */
-export function drawingAt(name, size, glyphs, small, upTo) {
-	if (small && small[name] && size <= ((upTo && upTo[name]) || 16)) {
-		return { markup: small[name], small: true };
+/* the test entry of a drawing */
+export function clearSpaceFor(set) {
+	for (var i = 0; i < CLEAR_SPACE.length; i++) {
+		if (CLEAR_SPACE[i].set === set) {
+			return CLEAR_SPACE[i];
+		}
 	}
-	return { markup: glyphs[name], small: false };
+	return null;
 }
 
-/* run the test on every icon; returns [{ name, size, line, what, px, small }] */
-export async function clogTest(page, glyphs, small, upTo) {
+/*
+ * clogTest(page, items): items [{ name, drawing, set, markup, own }] (own: the icon's own drawing, not the
+ * medium serving); returns [{ name, drawing, own, icon, line, linePx, min, what, px }]
+ */
+export async function clogTest(page, items) {
 	await page.setContent('<!DOCTYPE html><html><body></body></html>');
 	var results = [];
-	var names = Object.keys(glyphs);
-	for (var i = 0; i < names.length; i++) {
-		for (var s = 0; s < SIZES.length; s++) {
-			var used = drawingAt(names[i], SIZES[s], glyphs, small, upTo);
-			var line = lineAt(SIZES[s]);
-			var job = { scale: SCALE, size: SIZES[s], min: MIN_CLEAR, hair: standalone(used.markup, SIZES[s], HAIRLINE), real: standalone(used.markup, SIZES[s], line) };
-			var found = await page.evaluate(MEASURE, job);
-			for (var f = 0; f < found.length; f++) {
-				results.push({ name: names[i], size: SIZES[s], line: line, what: found[f].what, px: found[f].px, small: used.small });
-			}
+	for (var i = 0; i < items.length; i++) {
+		var item = items[i];
+		var set = item.set || item.drawing;
+		var test = clearSpaceFor(set);
+		var line = LINES[set];
+		var job = { scale: SCALE, size: test.icon, min: test.min, hair: standalone(item.markup, test.icon, HAIRLINE * 24 / test.icon), real: standalone(item.markup, test.icon, line) };
+		var found = await page.evaluate(MEASURE, job);
+		for (var f = 0; f < found.length; f++) {
+			results.push({ name: item.name, drawing: item.drawing, set: set, own: item.own, icon: test.icon, line: line, linePx: Math.round(test.icon * line / 24 * 100) / 100, min: test.min, what: found[f].what, px: found[f].px });
 		}
 	}
 	return results;

@@ -1,13 +1,14 @@
 {
   "name": "mako-icons",
-  "version": "0.2.0",
-  "description": "Mako icons: thin, rounded line icons on a 24 grid, drawn from geometry.",
+  "version": "0.3.0",
+  "description": "Mako icons: thin, rounded line icons, 1.25em of their text, in three drawings (small, medium, large).",
   "private": true,
   "type": "module",
   "scripts": {
     "draw": "node draw.mjs",
     "svg": "node make-svg.mjs",
     "check": "node check.mjs",
+    "sheet": "node tools/sheet.mjs",
     "build": "node build.mjs",
     "preview-check": "node preview-check.mjs",
     "all": "node draw.mjs && node make-svg.mjs && node check.mjs && node build.mjs && node preview-check.mjs"

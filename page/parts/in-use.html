@@ -1,0 +1,96 @@
+<!-- In use: a small clinic app in Mako SaaS -->
+<section class="section in-use-section container" aria-labelledby="in-use-title">
+	<div class="section-head">
+		<h2 class="section-title" id="in-use-title">In use</h2>
+		<p class="section-line">Two rules, one made-up clinic app.</p>
+	</div>
+
+	<ol class="rules">
+		<li class="rule">
+			<p class="rule-title">Beside a word, an icon takes the word’s size.</p>
+			<p class="rule-figures"><span>Menu item 14 → 18</span><span>Button 14 → 18</span><span>Status 12 → 16</span><span>Heading 32 → 40</span></p>
+		</li>
+		<li class="rule">
+			<p class="rule-title">On its own line, an icon takes its own size.</p>
+			<p class="rule-figures"><span>Tab bar 20, over a 12 word</span><span>Empty state 80</span></p>
+		</li>
+	</ol>
+
+	<figure class="example">
+		<figcaption class="visually-hidden">An example screen: Linden Physio, a clinic’s appointments for Tuesday on a laptop, and its messages on a phone.</figcaption>
+		<div class="example-stage" inert>
+
+			<div class="app-frame">
+				<div class="app-sidebar">
+					<p class="app-brand">Linden Physio</p>
+					<nav class="navigation">
+						<a class="is-current" href="#">{{inline calendar 14}}<span>Today</span></a>
+						<a href="#">{{inline users 14}}<span>Patients</span></a>
+						<a href="#">{{inline message 14}}<span>Messages</span><span class="navigation-count">2</span></a>
+						<a href="#">{{inline receipt 14}}<span>Invoices</span></a>
+						<a href="#">{{inline settings 14}}<span>Settings</span></a>
+					</nav>
+					<span class="sidebar-toggle" title="Hide the sidebar">{{inline sidebar-left-close 14}}<span>Hide sidebar</span></span>
+				</div>
+				<div class="app-main">
+					<div class="app-header">
+						<h3 class="app-title">{{inline calendar-clock 32}} Appointments</h3>
+						<p class="app-subtitle">Tuesday 15 December · 5 booked</p>
+					</div>
+					<div class="app-actions">
+						<span class="button button-primary">{{inline plus 14}}New appointment</span>
+						<span class="button button-secondary">{{inline filter 14}}Filter</span>
+						<span class="button button-quiet">{{inline printer 14}}Print</span>
+					</div>
+					<ul class="list">
+						<li class="list-row">
+							<span class="list-time">09:00</span>
+							<span class="list-text"><span class="list-name">Asha Menon</span><span class="list-detail">Lower back · Room 2</span></span>
+							<span class="status status-success">{{inline check-circle 12}}Confirmed</span>
+						</li>
+						<li class="list-row">
+							<span class="list-time">09:45</span>
+							<span class="list-text"><span class="list-name">Tom Becker</span><span class="list-detail">Knee, week 3 · Room 1</span></span>
+							<span class="status status-info">{{inline clock 12}}Waiting</span>
+						</li>
+						<li class="list-row">
+							<span class="list-time">10:30</span>
+							<span class="list-text"><span class="list-name">Priya Rao</span><span class="list-detail">Shoulder · Room 2</span></span>
+							<span class="status status-success">{{inline check-circle 12}}Confirmed</span>
+						</li>
+						<li class="list-row">
+							<span class="list-time">11:15</span>
+							<span class="list-text"><span class="list-name">Leo Martins</span><span class="list-detail">First visit · Room 3</span></span>
+							<span class="status status-warning">{{inline alert-triangle 12}}Not confirmed</span>
+						</li>
+						<li class="list-row">
+							<span class="list-time">12:00</span>
+							<span class="list-text"><span class="list-name">Mei Chen</span><span class="list-detail">Neck · Room 1</span></span>
+							<span class="status">{{inline x-circle 12}}Cancelled</span>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="phone-frame">
+				<div class="phone-screen">
+					<p class="phone-title">Messages</p>
+					<div class="empty-state">
+						{{alone message 80 empty-state-icon}}
+						<p class="empty-state-title">No messages yet</p>
+						<p class="empty-state-line">When a patient writes, it shows here.</p>
+						<span class="button button-secondary">{{inline send 14}}Write to a patient</span>
+					</div>
+				</div>
+				<nav class="tab-bar">
+					<a class="tab-bar-item" href="#">{{alone calendar 20}}<span>Today</span></a>
+					<a class="tab-bar-item" href="#">{{alone users 20}}<span>Patients</span></a>
+					<a class="tab-bar-item is-current" href="#">{{alone message 20}}<span>Messages</span></a>
+					<a class="tab-bar-item" href="#">{{alone menu 20}}<span>More</span></a>
+				</nav>
+			</div>
+
+		</div>
+	</figure>
+</section>
+<!-- END: In use -->
