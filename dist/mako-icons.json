@@ -156,7 +156,6 @@
 			"own": [
 				"list",
 				"calendar",
-				"file",
 				"house",
 				"settings",
 				"briefcase",
@@ -673,7 +672,6 @@
 	"small": {
 		"list": 14,
 		"calendar": 14,
-		"file": 14,
 		"house": 14,
 		"settings": 14,
 		"briefcase": 14,

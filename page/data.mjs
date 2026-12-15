@@ -26,7 +26,7 @@ export var PICKER = [
 	{ name: 'trash', word: 'Delete', phrase: 'Delete the draft', small: ['One rib', 'fdb419c3'], medium: ['Two ribs', 'a832f3b1'], large: ['A lid with a rim', '841dc9ee'] },
 	{ name: 'clipboard', word: 'Tasks', phrase: 'Tasks for today', small: ['Solid clip', '4721ace9'], medium: ['Outlined clip', 'c3436044'], large: ['Adds a tick', '83e926a2'] },
 	{ name: 'sparkle', word: 'Magic', phrase: 'Magic in a click', small: ['One star', '16e6094c'], medium: ['Two stars', '92788778'], large: ['Three stars', '9bf1bf42'] },
-	{ name: 'file', word: 'Files', phrase: 'Files from March', small: ['Blank sheet', 'c36cebe0'], medium: ['Two lines of text', '82bf2f0e'], large: ['Three lines of text', 'e04d2aae'] },
+	{ name: 'file', word: 'Files', phrase: 'Files from March', small: null, medium: ['Two lines of text', '82bf2f0e'], large: ['Three lines of text', 'e04d2aae'] },
 	{ name: 'settings', word: 'Adjust', phrase: 'Adjust the hours', small: ['Two sliders, solid knobs', '970db17b'], medium: ['Three sliders, open knobs', '908e8d6c'], large: ['Larger knobs', 'fbc99ec9'] },
 	{ name: 'building', word: 'Office', phrase: 'Office in Pune', small: ['No window in the wing', '299da200'], medium: ['One column of windows', 'c36b989d'], large: ['Two columns of windows', '463fe7b5'] },
 	{ name: 'bell', word: 'Alerts', phrase: 'Alerts for today', small: null, medium: ['Plain bell', 'f7506fc4'], large: ['Adds a glint', '8661d61f'] }

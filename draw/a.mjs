@@ -115,7 +115,8 @@ export var ICONS = {
 		medium: RING + circle(12, 9, 3.5) + path('M5.4 19.5A7 5 0 0 1 18.6 19.5')
 	},
 	'file': {
-		small: path(FILE_SHEET) + path(FILE_FOLD),
+		/* two lines at every size from 16px: without them the sheet read as a blank page beside "Notes" (Pomello's
+		   sidebar, 16 Dec 2026); the even sizes (16 and 18, not 15) leave them room */
 		medium: path(FILE_SHEET) + path(FILE_FOLD) + path('M8 13H16M8 17H13'),
 		/* three lines, each shorter */
 		large: path(FILE_SHEET) + path(FILE_FOLD) + path('M8 12.5H16M8 15.75H14.5M8 19H12')

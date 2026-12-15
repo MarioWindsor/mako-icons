@@ -146,7 +146,6 @@ var ICON_GLYPHS = {
 var ICON_GLYPHS_SMALL = {
 	'list': '<path fill="currentColor" stroke="none" d="M4.5 3.75L7 3.75C8.2 3.75 8.5 4.05 8.5 5.25L8.5 7.75C8.5 8.95 8.2 9.25 7 9.25L4.5 9.25C3.3 9.25 3 8.95 3 7.75L3 5.25C3 4.05 3.3 3.75 4.5 3.75ZM4.5 14.75L7 14.75C8.2 14.75 8.5 15.05 8.5 16.25L8.5 18.75C8.5 19.95 8.2 20.25 7 20.25L4.5 20.25C3.3 20.25 3 19.95 3 18.75L3 16.25C3 15.05 3.3 14.75 4.5 14.75Z"/><path d="M11.5 5H21M11.5 8.5H17M11.5 16H21M11.5 19.5H17"/>',
 	'calendar': '<path d="M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z"/><path d="M3 9H21M8 2V6M16 2V6"/>',
-	'file': '<path d="M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2"/><path d="M13 2L13 6C13 8.4 13.6 9 16 9L20 9"/>',
 	'house': '<path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path fill="currentColor" d="M10.25 21V18.25A1.75 1.75 0 0 1 13.75 18.25V21Z"/>',
 	'settings': '<path d="M3 7.5H21M3 16.5H21"/><path fill="currentColor" d="M5.9 7.5A2.1 2.1 0 1 0 10.1 7.5A2.1 2.1 0 1 0 5.9 7.5ZM13.9 16.5A2.1 2.1 0 1 0 18.1 16.5A2.1 2.1 0 1 0 13.9 16.5Z"/>',
 	'briefcase': '<path d="M6 8L18 8C21.2 8 22 8.8 22 12L22 16C22 19.2 21.2 20 18 20L6 20C2.8 20 2 19.2 2 16L2 12C2 8.8 2.8 8 6 8Z"/><path d="M8 8L8 7C8 4.6 8.6 4 11 4L13 4C15.4 4 16 4.6 16 7L16 8"/><path d="M2 13.5H22"/>',
@@ -215,7 +214,7 @@ var ICON_GLYPHS_LARGE = {
 
 
 /* The largest TEXT size (px) each small drawing serves: 14 (0.2.0: an icon size, 16) */
-var ICON_SMALL_UP_TO = {"list":14,"calendar":14,"file":14,"house":14,"settings":14,"briefcase":14,"help-circle":14,"pencil":14,"trash":14,"archive":14,"alert-triangle":14,"info":14,"lock":14,"eye":14,"eye-off":14,"wifi":14,"calendar-clock":14,"map-pin":14,"wallet":14,"qr-code":14,"bell":14,"clipboard":14,"smartphone":14,"palette":14,"building":14,"user-circle":14,"image":14,"share":14,"tag":14,"sparkle":14};
+var ICON_SMALL_UP_TO = {"list":14,"calendar":14,"house":14,"settings":14,"briefcase":14,"help-circle":14,"pencil":14,"trash":14,"archive":14,"alert-triangle":14,"info":14,"lock":14,"eye":14,"eye-off":14,"wifi":14,"calendar-clock":14,"map-pin":14,"wallet":14,"qr-code":14,"bell":14,"clipboard":14,"smartphone":14,"palette":14,"building":14,"user-circle":14,"image":14,"share":14,"tag":14,"sparkle":14};
 
 /* The line on the 24 grid per file set (a drawing with a line): the stem of the text at its weight (400 to 16px, 300 from 20px).
    medium-light = the medium drawing with the light line, for 20 and 24px text. The dots are multiples of the line. */
