@@ -1145,14 +1145,12 @@ code, pre {
 
 .icons-bar-inner {
 	display: flex;
-	flex-direction: column;
+	align-items: center;
 	gap: var(--space-50);
 	padding-block: var(--space-50);
 
 	@media (min-width: 1000px) {
-		flex-direction: row;
-		align-items: center;
-		gap: var(--space-150);
+		gap: var(--space-100);
 		padding-block: var(--space-75);
 	}
 }
@@ -1177,30 +1175,35 @@ code, pre {
 }
 
 .icons-search-field {
-	padding-inline: calc(var(--space-75) + var(--icon) + var(--space-50)) calc(var(--space-100) * 5.5);
+	padding-inline: calc(var(--space-75) + var(--space-125) + var(--space-50)) calc(var(--space-100) * 5.5); /* the bar's own icon is always 20 (--space-125): --icon follows the size picked */
 
 	&::-webkit-search-cancel-button {
 		display: none;
 	}
 }
 
-.sizes {
-	@media (width < 1000px) {
-		& label {
-			min-height: calc(var(--space-button) - var(--space-50) - var(--space-min) * 2);
-			padding: 0;
-		}
-	}
+/* the text size: a dropdown that keeps the field's look, its chevron drawn by the pack */
+.size-select {
+	position: relative;
+	flex: none;
+}
 
-	@media (min-width: 1000px) {
-		flex: none;
-		margin-inline-start: auto;
+.size-select-field {
+	width: auto;
+	padding-inline: var(--space-75) calc(var(--space-75) + var(--space-125) + var(--space-25)); /* its chevron is always 20 */
+	font-variant-numeric: tabular-nums;
+	appearance: none;
+	-webkit-appearance: none;
+	cursor: pointer;
+}
 
-		& label {
-			min-width: var(--space-300);
-			padding: 0 var(--space-50);
-		}
-	}
+.size-select-icon {
+	position: absolute;
+	top: 50%;
+	inset-inline-end: var(--space-75);
+	translate: 0 -50%;
+	color: var(--muted);
+	pointer-events: none;
 }
 
 .icon-grid {
@@ -2173,10 +2176,10 @@ code, pre {
 			<div class="icons-search" id="icons-search" hidden>
 				<label class="visually-hidden" for="icons-search-field">Search icons</label>
 				<svg class="icon icon-size-20 drawing-medium line-medium icons-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="search" data-drawing="medium" data-set="medium"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M15.8 15.8L21 21"/></svg>
-				<input class="field icons-search-field" id="icons-search-field" type="search" placeholder="Search: bin, gear, home …" autocomplete="off" spellcheck="false">
+				<input class="field icons-search-field" id="icons-search-field" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
 				<p class="icons-count" id="icons-count" aria-live="polite">115 icons</p>
 			</div>
-			<fieldset class="segmented sizes"><legend class="visually-hidden">Text size</legend><input class="control" type="radio" name="size" id="size-12" value="12"><label for="size-12" title="12px text: 16px icon, small">12</label><input class="control" type="radio" name="size" id="size-14" value="14"><label for="size-14" title="14px text: 18px icon, small">14</label><input class="control" type="radio" name="size" id="size-16" value="16" checked><label for="size-16" title="16px text: 20px icon, medium">16</label><input class="control" type="radio" name="size" id="size-20" value="20"><label for="size-20" title="20px text: 24px icon, medium, light">20</label><input class="control" type="radio" name="size" id="size-24" value="24"><label for="size-24" title="24px text: 30px icon, medium, light">24</label><input class="control" type="radio" name="size" id="size-32" value="32"><label for="size-32" title="32px text: 40px icon, large">32</label><input class="control" type="radio" name="size" id="size-40" value="40"><label for="size-40" title="40px text: 50px icon, large">40</label><input class="control" type="radio" name="size" id="size-48" value="48"><label for="size-48" title="48px text: 60px icon, large">48</label><input class="control" type="radio" name="size" id="size-64" value="64"><label for="size-64" title="64px text: 80px icon, large">64</label></fieldset>
+			<div class="size-select"><label class="visually-hidden" for="size-select">Text size</label><select class="field size-select-field" id="size-select" name="size"><option id="size-12" value="12" title="12px text: 16px icon, small">12px text</option><option id="size-14" value="14" title="14px text: 18px icon, small">14px text</option><option id="size-16" value="16" selected title="16px text: 20px icon, medium">16px text</option><option id="size-20" value="20" title="20px text: 24px icon, medium, light">20px text</option><option id="size-24" value="24" title="24px text: 30px icon, medium, light">24px text</option><option id="size-32" value="32" title="32px text: 40px icon, large">32px text</option><option id="size-40" value="40" title="40px text: 50px icon, large">40px text</option><option id="size-48" value="48" title="48px text: 60px icon, large">48px text</option><option id="size-64" value="64" title="64px text: 80px icon, large">64px text</option></select><svg class="icon icon-size-20 drawing-medium line-medium size-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="chevron-down" data-drawing="medium" data-set="medium"><path d="M5.5 8.75L12 15.25L18.5 8.75"/></svg></div>
 		</div>
 	</div>
 	<div class="container">
@@ -2474,7 +2477,7 @@ code, pre {
 <script type="application/json" id="page-data">{"host":"https://mako-icons.netlify.app/","version":"0.3.0","total":115,"lines":{"small":1.65,"medium":1.63,"medium-light":1.32,"large":1.32},"folders":{"small":"svg/small/","medium":"svg/","medium-light":"svg/medium-light/","large":"svg/large/"},"dot":1.8,"dotLarge":2.4,"sizes":[{"text":12,"weight":400,"icon":16,"drawing":"small","set":"small","label":"small","line":"1.10"},{"text":14,"weight":400,"icon":18,"drawing":"small","set":"small","label":"small","line":"1.24"},{"text":16,"weight":400,"icon":20,"drawing":"medium","set":"medium","label":"medium","line":"1.36"},{"text":20,"weight":300,"icon":24,"drawing":"medium","set":"medium-light","label":"medium, light","line":"1.32"},{"text":24,"weight":300,"icon":30,"drawing":"medium","set":"medium-light","label":"medium, light","line":"1.65"},{"text":32,"weight":300,"icon":40,"drawing":"large","set":"large","label":"large","line":"2.20"},{"text":40,"weight":300,"icon":50,"drawing":"large","set":"large","label":"large","line":"2.75"},{"text":48,"weight":300,"icon":60,"drawing":"large","set":"large","label":"large","line":"3.30"},{"text":64,"weight":300,"icon":80,"drawing":"large","set":"large","label":"large","line":"4.40"}],"picks":[{"name":"house","word":"Home","rest":" visit today","drawings":{"small":{"markup":"\u003cpath d=\"M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5\"/>\u003cpath d=\"M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2\"/>\u003cpath fill=\"currentColor\" d=\"M10.25 21V18.25A1.75 1.75 0 0 1 13.75 18.25V21Z\"/>","caption":"Solid door","own":true},"medium":{"markup":"\u003cpath d=\"M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5\"/>\u003cpath d=\"M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2\"/>\u003cpath d=\"M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21\"/>","caption":"Outlined door","own":true},"large":{"markup":"\u003cpath d=\"M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5\"/>\u003cpath d=\"M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2\"/>\u003cpath d=\"M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21\"/>\u003cpath d=\"M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26\"/>","caption":"Adds a chimney","own":true}}},{"name":"calendar","word":"Today","rest":" and Friday","drawings":{"small":{"markup":"\u003cpath d=\"M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z\"/>\u003cpath d=\"M3 9H21M8 2V6M16 2V6\"/>","caption":"Empty page","own":true},"medium":{"markup":"\u003cpath d=\"M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z\"/>\u003cpath d=\"M3 9H21M8 2V6M16 2V6\"/>\u003cpath fill=\"currentColor\" d=\"M16.5 16.15L16.7 16.15C17.26 16.15 17.4 16.29 17.4 16.85L17.4 17.05C17.4 17.61 17.26 17.75 16.7 17.75L16.5 17.75C15.94 17.75 15.8 17.61 15.8 17.05L15.8 16.85C15.8 16.29 15.94 16.15 16.5 16.15Z\"/>","caption":"One day marked","own":true},"large":{"markup":"\u003cpath d=\"M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z\"/>\u003cpath d=\"M3 9H21M8 2V6M16 2V6\"/>\u003cpath class=\"icon-dot\" d=\"M12 12.4h0.01M16.6 12.4h0.01M7.4 16.95h0.01M12 16.95h0.01M16.6 16.95h0.01\"/>","caption":"A month of days","own":true}}},{"name":"lock","word":"Locked","rest":" by admin","drawings":{"small":{"markup":"\u003cpath d=\"M9 10L15 10C18.2 10 19 10.8 19 14L19 17C19 20.2 18.2 21 15 21L9 21C5.8 21 5 20.2 5 17L5 14C5 10.8 5.8 10 9 10Z\"/>\u003cpath d=\"M8 10V7A4 4 0 0 1 16 7V10\"/>\u003cpath class=\"icon-dot\" d=\"M12 15.5h0.01\"/>","caption":"A dot","own":true},"medium":{"markup":"\u003cpath d=\"M9 10L15 10C18.2 10 19 10.8 19 14L19 17C19 20.2 18.2 21 15 21L9 21C5.8 21 5 20.2 5 17L5 14C5 10.8 5.8 10 9 10Z\"/>\u003cpath d=\"M8 10V7A4 4 0 0 1 16 7V10\"/>\u003cpath d=\"M12 14.5V16.5\"/>","caption":"A slot","own":true},"large":{"markup":"\u003cpath d=\"M9 10L15 10C18.2 10 19 10.8 19 14L19 17C19 20.2 18.2 21 15 21L9 21C5.8 21 5 20.2 5 17L5 14C5 10.8 5.8 10 9 10Z\"/>\u003cpath d=\"M8 10V7A4 4 0 0 1 16 7V10\"/>\u003cpath fill=\"currentColor\" d=\"M11.45 14.75A0.55 0.55 0 1 0 12.55 14.75A0.55 0.55 0 1 0 11.45 14.75ZM12 15V16.75\"/>","caption":"A keyhole","own":true}}},{"name":"trash","word":"Delete","rest":" the draft","drawings":{"small":{"markup":"\u003cpath d=\"M3 6.5H21M9 6.5L9 5C9 3.4 9.4 3 11 3L13 3C14.6 3 15 3.4 15 5L15 6.5\"/>\u003cpath d=\"M5 6.5L5.79 18.01C5.96 20.4 6.6 21 9 21L15 21C17.4 21 18.04 20.4 18.21 18.01L19 6.5\"/>\u003cpath d=\"M12 10.5V17\"/>","caption":"One rib","own":true},"medium":{"markup":"\u003cpath d=\"M3 6.5H21M9 6.5L9 5C9 3.4 9.4 3 11 3L13 3C14.6 3 15 3.4 15 5L15 6.5\"/>\u003cpath d=\"M5 6.5L5.79 18.01C5.96 20.4 6.6 21 9 21L15 21C17.4 21 18.04 20.4 18.21 18.01L19 6.5\"/>\u003cpath d=\"M10 10.5V17M14 10.5V17\"/>","caption":"Two ribs","own":true},"large":{"markup":"\u003cpath d=\"M3.8 5.2L20.2 5.2C21.24 5.2 21.5 5.46 21.5 6.5L21.5 6.5C21.5 7.54 21.24 7.8 20.2 7.8L3.8 7.8C2.76 7.8 2.5 7.54 2.5 6.5L2.5 6.5C2.5 5.46 2.76 5.2 3.8 5.2Z\"/>\u003cpath d=\"M9 5.2L9 4.35C9 2.95 9.35 2.6 10.75 2.6L13.25 2.6C14.65 2.6 15 2.95 15 4.35L15 5.2\"/>\u003cpath d=\"M4.75 7.8L5.52 18.01C5.7 20.4 6.35 21 8.75 21L15.25 21C17.65 21 18.3 20.4 18.48 18.01L19.25 7.8\"/>\u003cpath d=\"M10 11.5V17.5M14 11.5V17.5\"/>","caption":"A lid with a rim","own":true}}},{"name":"clipboard","word":"Tasks","rest":" for today","drawings":{"small":{"markup":"\u003cpath d=\"M9.9 4L9 4C5 4 4 5 4 9L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9C20 5 19 4 15 4L14.1 4\"/>\u003cpath fill=\"currentColor\" stroke=\"none\" d=\"M10.8 2.5L13.2 2.5C14.64 2.5 15 2.86 15 4.3L15 4.7C15 6.14 14.64 6.5 13.2 6.5L10.8 6.5C9.36 6.5 9 6.14 9 4.7L9 4.3C9 2.86 9.36 2.5 10.8 2.5Z\"/>\u003cpath d=\"M8.5 12H15.5M8.5 16.5H13\"/>","caption":"Solid clip","own":true},"medium":{"markup":"\u003cpath d=\"M9 4L9 4C5 4 4 5 4 9L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9C20 5 19 4 15 4L15 4\"/>\u003cpath d=\"M11 2L13 2C14.6 2 15 2.4 15 4L15 5C15 6.6 14.6 7 13 7L11 7C9.4 7 9 6.6 9 5L9 4C9 2.4 9.4 2 11 2Z\"/>\u003cpath d=\"M8.5 12.5H15.5M8.5 16.5H13\"/>","caption":"Outlined clip","own":true},"large":{"markup":"\u003cpath d=\"M9 4L9 4C5 4 4 5 4 9L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9C20 5 19 4 15 4L15 4\"/>\u003cpath d=\"M11 2L13 2C14.6 2 15 2.4 15 4L15 5C15 6.6 14.6 7 13 7L11 7C9.4 7 9 6.6 9 5L9 4C9 2.4 9.4 2 11 2Z\"/>\u003cpath d=\"M8 12.6L9.3 13.9L11.6 11.6M13.5 12.8H16M8.5 17.5H15.5\"/>","caption":"Adds a tick","own":true}}},{"name":"sparkle","word":"Magic","rest":" in a click","drawings":{"small":{"markup":"\u003cpath d=\"M12.15 3.18C13.69 10.05 13.95 10.31 20.82 11.85C21.23 11.94 21.23 12.06 20.82 12.15C13.95 13.69 13.69 13.95 12.15 20.82C12.06 21.23 11.94 21.23 11.85 20.82C10.31 13.95 10.05 13.69 3.18 12.15C2.77 12.06 2.77 11.94 3.18 11.85C10.05 10.31 10.31 10.05 11.85 3.18C11.94 2.77 12.06 2.77 12.15 3.18Z\"/>","caption":"One star","own":true},"medium":{"markup":"\u003cpath d=\"M10.64 5.61C12.01 11.76 12.24 11.99 18.39 13.36C18.76 13.45 18.76 13.55 18.39 13.64C12.24 15.01 12.01 15.24 10.64 21.39C10.55 21.76 10.45 21.76 10.36 21.39C8.99 15.24 8.76 15.01 2.61 13.64C2.24 13.55 2.24 13.45 2.61 13.36C8.76 11.99 8.99 11.76 10.36 5.61C10.45 5.24 10.55 5.24 10.64 5.61Z\"/>\u003cpath fill=\"currentColor\" stroke=\"none\" d=\"M18.81 1.99C19.47 4.44 19.56 4.53 22.01 5.19C22.15 5.22 22.15 5.28 22.01 5.31C19.56 5.97 19.47 6.06 18.81 8.51C18.78 8.65 18.72 8.65 18.69 8.51C18.03 6.06 17.94 5.97 15.49 5.31C15.35 5.28 15.35 5.22 15.49 5.19C17.94 4.53 18.03 4.44 18.69 1.99C18.72 1.85 18.78 1.85 18.81 1.99Z\"/>","caption":"Two stars","own":true},"large":{"markup":"\u003cpath d=\"M10.64 5.61C12.01 11.76 12.24 11.99 18.39 13.36C18.76 13.45 18.76 13.55 18.39 13.64C12.24 15.01 12.01 15.24 10.64 21.39C10.55 21.76 10.45 21.76 10.36 21.39C8.99 15.24 8.76 15.01 2.61 13.64C2.24 13.55 2.24 13.45 2.61 13.36C8.76 11.99 8.99 11.76 10.36 5.61C10.45 5.24 10.55 5.24 10.64 5.61Z\"/>\u003cpath fill=\"currentColor\" stroke=\"none\" d=\"M18.81 1.99C19.47 4.44 19.56 4.53 22.01 5.19C22.15 5.22 22.15 5.28 22.01 5.31C19.56 5.97 19.47 6.06 18.81 8.51C18.78 8.65 18.72 8.65 18.69 8.51C18.03 6.06 17.94 5.97 15.49 5.31C15.35 5.28 15.35 5.22 15.49 5.19C17.94 4.53 18.03 4.44 18.69 1.99C18.72 1.85 18.78 1.85 18.81 1.99ZM20.29 18.12C20.64 19.31 20.69 19.36 21.88 19.71C21.95 19.74 21.95 19.76 21.88 19.79C20.69 20.14 20.64 20.19 20.29 21.38C20.26 21.45 20.24 21.45 20.21 21.38C19.86 20.19 19.81 20.14 18.62 19.79C18.55 19.76 18.55 19.74 18.62 19.71C19.81 19.36 19.86 19.31 20.21 18.12C20.24 18.05 20.26 18.05 20.29 18.12Z\"/>","caption":"Three stars","own":true}}},{"name":"file","word":"Files","rest":" from March","drawings":{"small":{"markup":"\u003cpath d=\"M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2\"/>\u003cpath d=\"M13 2L13 6C13 8.4 13.6 9 16 9L20 9\"/>\u003cpath d=\"M8 13H16M8 17H13\"/>","caption":"Same as medium","own":false},"medium":{"markup":"\u003cpath d=\"M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2\"/>\u003cpath d=\"M13 2L13 6C13 8.4 13.6 9 16 9L20 9\"/>\u003cpath d=\"M8 13H16M8 17H13\"/>","caption":"Two lines of text","own":true},"large":{"markup":"\u003cpath d=\"M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2\"/>\u003cpath d=\"M13 2L13 6C13 8.4 13.6 9 16 9L20 9\"/>\u003cpath d=\"M8 12.5H16M8 15.75H14.5M8 19H12\"/>","caption":"Three lines of text","own":true}}},{"name":"settings","word":"Adjust","rest":" the hours","drawings":{"small":{"markup":"\u003cpath d=\"M3 7.5H21M3 16.5H21\"/>\u003cpath fill=\"currentColor\" d=\"M5.9 7.5A2.1 2.1 0 1 0 10.1 7.5A2.1 2.1 0 1 0 5.9 7.5ZM13.9 16.5A2.1 2.1 0 1 0 18.1 16.5A2.1 2.1 0 1 0 13.9 16.5Z\"/>","caption":"Two sliders, solid knobs","own":true},"medium":{"markup":"\u003cpath d=\"M3 6H7M11 6H21M3 12H13M17 12H21M3 18H5M9 18H21\"/>\u003ccircle cx=\"9\" cy=\"6\" r=\"2\"/>\u003ccircle cx=\"15\" cy=\"12\" r=\"2\"/>\u003ccircle cx=\"7\" cy=\"18\" r=\"2\"/>","caption":"Three sliders, open knobs","own":true},"large":{"markup":"\u003cpath d=\"M3 6H6.75M11.25 6H21M3 12H13.25M17.75 12H21M3 18H5.25M9.75 18H21\"/>\u003ccircle cx=\"9\" cy=\"6\" r=\"2.25\"/>\u003ccircle cx=\"15.5\" cy=\"12\" r=\"2.25\"/>\u003ccircle cx=\"7.5\" cy=\"18\" r=\"2.25\"/>","caption":"Larger knobs","own":true}}},{"name":"building","word":"Office","rest":" in Pune","drawings":{"small":{"markup":"\u003cpath d=\"M3 21L3 7C3 3.8 3.8 3 7 3L11 3C14.2 3 15 3.8 15 7L15 21M15 9L18 9C20.4 9 21 9.6 21 12L21 21M2 21H22M6.5 7.5H8.5M6.5 11.5H8.5M6.5 15.5H8.5\"/>","caption":"No window in the wing","own":true},"medium":{"markup":"\u003cpath d=\"M3 21L3 7C3 3.8 3.8 3 7 3L11 3C14.2 3 15 3.8 15 7L15 21M15 9L18 9C20.4 9 21 9.6 21 12L21 21M2 21H22M6.5 7.5H8.5M6.5 11.5H8.5M6.5 15.5H8.5M18 13.5V16.5\"/>","caption":"One column of windows","own":true},"large":{"markup":"\u003cpath d=\"M3 21L3 7C3 3.8 3.8 3 7 3L11 3C14.2 3 15 3.8 15 7L15 21M15 9L18 9C20.4 9 21 9.6 21 12L21 21M2 21H22M6 7H7.6M10.4 7H12M6 10.5H7.6M10.4 10.5H12M6 14H7.6M10.4 14H12M18 13.5V16.5\"/>","caption":"Two columns of windows","own":true}}},{"name":"bell","word":"Alerts","rest":" for today","drawings":{"small":{"markup":"\u003cpath d=\"M12 4C15.9 4 18.5 6.5 18.5 10.2V12.6C18.5 14.3 19.05 15.2 19.9 15.75C20.75 16.3 20.65 17.25 19.7 17.25H4.3C3.35 17.25 3.25 16.3 4.1 15.75C4.95 15.2 5.5 14.3 5.5 12.6V10.2C5.5 6.5 8.1 4 12 4ZM12 2V4\"/>\u003cpath fill=\"currentColor\" d=\"M13.5 20.4A1.5 1.1 0 0 1 10.5 20.4Z\"/>","caption":"Same as medium","own":false},"medium":{"markup":"\u003cpath d=\"M12 4C15.9 4 18.5 6.5 18.5 10.2V12.6C18.5 14.3 19.05 15.2 19.9 15.75C20.75 16.3 20.65 17.25 19.7 17.25H4.3C3.35 17.25 3.25 16.3 4.1 15.75C4.95 15.2 5.5 14.3 5.5 12.6V10.2C5.5 6.5 8.1 4 12 4ZM12 2V4\"/>\u003cpath fill=\"currentColor\" d=\"M13.5 20.4A1.5 1.1 0 0 1 10.5 20.4Z\"/>","caption":"Plain bell","own":true},"large":{"markup":"\u003cpath d=\"M12 4C15.9 4 18.5 6.5 18.5 10.2V12.6C18.5 14.3 19.05 15.2 19.9 15.75C20.75 16.3 20.65 17.25 19.7 17.25H4.3C3.35 17.25 3.25 16.3 4.1 15.75C4.95 15.2 5.5 14.3 5.5 12.6V10.2C5.5 6.5 8.1 4 12 4ZM12 2V4\"/>\u003cpath d=\"M8.6 9.8A3.6 3.6 0 0 1 10.7 7.1\"/>\u003cpath fill=\"currentColor\" d=\"M13.5 20.4A1.5 1.1 0 0 1 10.5 20.4Z\"/>","caption":"Adds a glint","own":true}}}],"realSizes":[{"drawing":"small","title":"Small","texts":[12,14]},{"drawing":"medium","title":"Medium","texts":[16,20,24]},{"drawing":"large","title":"Large","texts":[32,48]}],"drawingNames":{"small":"Small","medium":"Medium","large":"Large"},"displayNames":{"qr-code":"QR code","whatsapp":"WhatsApp","wifi":"Wi-Fi","wifi-off":"Wi-Fi off"},"serves":{"small":"12 and 14 px text","medium":"16 to 24 px text, lighter line from 20","large":"32 to 64 px text"}}</script>
 <script>/* ==========================================================================
  * page/home.js: the Icons page's script (0.3.0, 16 Dec 2026). Inlined after site.js, home page only.
- * Without it the page still works: the sizes are radio inputs read by CSS, the scale shows the default
+ * Without it the page still works: the size is a dropdown whose chosen option CSS reads, the scale shows the default
  * icon, the grid's icons link to their files.
  * With it: the picker, the search, the icon dialog.
  * ========================================================================== */
@@ -2643,8 +2646,8 @@ code, pre {
 	var opener = null;
 
 	function currentSize() {
-		var checked = document.querySelector('input[name="size"]:checked');
-		var text = checked ? Number(checked.value) : 16;
+		var select = document.getElementById('size-select');
+		var text = select ? Number(select.value) : 16;
 		for (var i = 0; i < data.sizes.length; i++) {
 			if (data.sizes[i].text === text) {
 				return data.sizes[i];

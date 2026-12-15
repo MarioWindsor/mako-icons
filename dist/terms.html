@@ -1145,14 +1145,12 @@ code, pre {
 
 .icons-bar-inner {
 	display: flex;
-	flex-direction: column;
+	align-items: center;
 	gap: var(--space-50);
 	padding-block: var(--space-50);
 
 	@media (min-width: 1000px) {
-		flex-direction: row;
-		align-items: center;
-		gap: var(--space-150);
+		gap: var(--space-100);
 		padding-block: var(--space-75);
 	}
 }
@@ -1177,30 +1175,35 @@ code, pre {
 }
 
 .icons-search-field {
-	padding-inline: calc(var(--space-75) + var(--icon) + var(--space-50)) calc(var(--space-100) * 5.5);
+	padding-inline: calc(var(--space-75) + var(--space-125) + var(--space-50)) calc(var(--space-100) * 5.5); /* the bar's own icon is always 20 (--space-125): --icon follows the size picked */
 
 	&::-webkit-search-cancel-button {
 		display: none;
 	}
 }
 
-.sizes {
-	@media (width < 1000px) {
-		& label {
-			min-height: calc(var(--space-button) - var(--space-50) - var(--space-min) * 2);
-			padding: 0;
-		}
-	}
+/* the text size: a dropdown that keeps the field's look, its chevron drawn by the pack */
+.size-select {
+	position: relative;
+	flex: none;
+}
 
-	@media (min-width: 1000px) {
-		flex: none;
-		margin-inline-start: auto;
+.size-select-field {
+	width: auto;
+	padding-inline: var(--space-75) calc(var(--space-75) + var(--space-125) + var(--space-25)); /* its chevron is always 20 */
+	font-variant-numeric: tabular-nums;
+	appearance: none;
+	-webkit-appearance: none;
+	cursor: pointer;
+}
 
-		& label {
-			min-width: var(--space-300);
-			padding: 0 var(--space-50);
-		}
-	}
+.size-select-icon {
+	position: absolute;
+	top: 50%;
+	inset-inline-end: var(--space-75);
+	translate: 0 -50%;
+	color: var(--muted);
+	pointer-events: none;
 }
 
 .icon-grid {

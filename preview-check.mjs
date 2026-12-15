@@ -76,7 +76,7 @@ async function run(javaScript) {
 	var side = await sideways(page);
 	console.log(label + ': requests', requests.length, '| errors', errors.length, '| sideways scroll', side, 'px');
 	if (side > 0) { problems.push(label + ': sideways scroll ' + side + 'px'); }
-	var start = await page.evaluate(function () { return document.getElementById('size-16').checked; });
+	var start = await page.evaluate(function () { return document.getElementById('size-16').selected; });
 	if (!start) { problems.push(label + ': the size control does not start on 16'); }
 
 	/* the nine scale rows */
@@ -126,7 +126,7 @@ async function run(javaScript) {
 	/* the grid at each size: the visible svg, its size, its drawing, its line */
 	for (var z = 0; z < SIZES.length; z++) {
 		var size = SIZES[z];
-		await page.click('label[for=size-' + size.text + ']');
+		await page.selectOption('#size-select', String(size.text));
 		var probes = ['calendar', 'check'];
 		for (var p = 0; p < probes.length; p++) {
 			var measured = await page.evaluate(function (name) {
@@ -155,7 +155,7 @@ async function run(javaScript) {
 			}
 		}
 	}
-	await page.click('label[for=size-16]');
+	await page.selectOption('#size-select', '16');
 
 	/* buttons and fields: one control high */
 	var controls = await page.evaluate(function () {
@@ -287,7 +287,7 @@ for (var wi = 0; wi < widths.length; wi++) {
 	await widthPage.goto(FILE);
 	await widthPage.waitForTimeout(200);
 	var at = await sideways(widthPage);
-	await widthPage.click('label[for=size-64]');
+	await widthPage.selectOption('#size-select', '64');
 	var at64 = await sideways(widthPage);
 	var pickerWide = await widthPage.evaluate(function () {
 		var wide = [];

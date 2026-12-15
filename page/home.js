@@ -1,6 +1,6 @@
 /* ==========================================================================
  * page/home.js: the Icons page's script (0.3.0, 16 Dec 2026). Inlined after site.js, home page only.
- * Without it the page still works: the sizes are radio inputs read by CSS, the scale shows the default
+ * Without it the page still works: the size is a dropdown whose chosen option CSS reads, the scale shows the default
  * icon, the grid's icons link to their files.
  * With it: the picker, the search, the icon dialog.
  * ========================================================================== */
@@ -169,8 +169,8 @@
 	var opener = null;
 
 	function currentSize() {
-		var checked = document.querySelector('input[name="size"]:checked');
-		var text = checked ? Number(checked.value) : 16;
+		var select = document.getElementById('size-select');
+		var text = select ? Number(select.value) : 16;
 		for (var i = 0; i < data.sizes.length; i++) {
 			if (data.sizes[i].text === text) {
 				return data.sizes[i];

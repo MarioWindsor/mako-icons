@@ -239,12 +239,17 @@ function slotTheme() {
 	return out + '</fieldset>';
 }
 
+/* the text size: a dropdown beside the search, so the sticky bar is one row on a phone (owner, 16 Dec 2026).
+   Each option keeps the id the CSS reads (#size-16 …): :root:has(#size-16:checked) matches the chosen option,
+   so it still works without JavaScript */
 function slotSizes() {
-	var options = [];
+	var out = '<div class="size-select"><label class="visually-hidden" for="size-select">Text size</label>';
+	out += '<select class="field size-select-field" id="size-select" name="size">';
 	for (var i = 0; i < SIZES.length; i++) {
-		options.push({ value: String(SIZES[i].text), label: String(SIZES[i].text), title: SIZES[i].text + 'px text: ' + units(SIZES[i].icon) + 'px icon, ' + SET_LABELS[SIZES[i].set] });
+		var text = String(SIZES[i].text);
+		out += '<option id="size-' + text + '" value="' + text + '"' + (text === String(DEFAULT_TEXT) ? ' selected' : '') + ' title="' + SIZES[i].text + 'px text: ' + units(SIZES[i].icon) + 'px icon, ' + SET_LABELS[SIZES[i].set] + '">' + text + 'px text</option>';
 	}
-	return segmentedRadios('size', 'Text size', options, String(DEFAULT_TEXT), 'sizes');
+	return out + '</select>' + aloneIcon('chevron-down', 20, 'size-select-icon') + '</div>';
 }
 
 function slotPicker() {
