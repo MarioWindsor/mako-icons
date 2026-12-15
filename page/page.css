@@ -405,7 +405,7 @@ code, pre {
 }
 
 .site-version {
-	margin-inline-start: var(--space-25);
+	margin-inline-start: var(--space-50);
 	color: var(--neutral-500); /* the name's size and weight, quieter than --muted: a scale step by the owner's choice (16 Dec 2026), the same mid grey in light and dark */
 	font-variant-numeric: tabular-nums;
 }
