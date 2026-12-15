@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /test-cdn.html
+
+Sitemap: https://mako-icons.netlify.app/sitemap.xml

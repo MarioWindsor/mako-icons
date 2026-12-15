@@ -76,6 +76,17 @@ icon: `docs/drawing-brief.md`.
 - An icon on its own line (a tab bar, an empty state) takes its own size, not the size of the word under it.
 - The sidebar toggles need a label or tooltip: two blind readers could not tell them apart.
 
+## The public site (16 Dec 2026, for the launch)
+- Owner: MIT licence, "Mario Windsor & Co" as copyright holder, github.com/MarioWindsor/mako-icons public,
+  contact hello@mariowindsor.com, a maker's link to https://mariowindsor.com on every page (no nofollow).
+- Owner: the theme switch is Pomello's compact pill (monitor, sun, moon; 24 px buttons, 16 px icon), the
+  chosen one ringed in ink. The icon dialog and "Three drawings" show each drawing at its real sizes first,
+  then enlarged "to compare the detail". Text of 20 px and up is weight 300 everywhere (checked per page).
+- In the build: seven pages from `page/` by `build-site.mjs`, each self-contained (inlined styles and
+  scripts, inline svg); flat `*.html` files so links work from disk and on Netlify; the navigation takes its
+  own row below 1000 px, so the phone needs no menu button; the zip is written with node:zlib, no
+  dependency; the Why page compares against our own 0.2.0 drawing and names no other icon set.
+
 ## How the set was judged (15 and 16 Dec 2026)
 Two readers with no names and no knowledge of the pack named the shuffled set at 15px, then at 50px: 115 of
 115 both times, no guesses. What they found weak was redrawn after the first reading (wifi-off, palette,

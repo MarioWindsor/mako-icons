@@ -11,9 +11,18 @@
     "sheet": "node tools/sheet.mjs",
     "build": "node build.mjs",
     "preview-check": "node preview-check.mjs",
-    "all": "node draw.mjs && node make-svg.mjs && node check.mjs && node build.mjs && node preview-check.mjs"
+    "all": "node draw.mjs && node make-svg.mjs && node check.mjs && node tools/images.mjs && node build.mjs && node preview-check.mjs",
+    "images": "node tools/images.mjs",
+    "site": "node build-site.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.65.0"
-  }
+  },
+  "license": "MIT",
+  "author": "Mario Windsor & Co (https://mariowindsor.com)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarioWindsor/mako-icons.git"
+  },
+  "homepage": "https://mako-icons.netlify.app/"
 }

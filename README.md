@@ -1,14 +1,20 @@
 # Mako icons
 
-115 thin, rounded line icons for Mako SaaS (first used by Pomello), drawn from geometry on a 24 grid.
-Nothing is copied from another icon set. `whatsapp` is a brand mark in its owner's shape.
+115 thin, rounded line icons drawn for text: each text size gets its own icon, about 1.25 times the text
+size, rounded to an even number of pixels, with lines as thick as the letters beside it. Drawn from
+geometry on a 24 grid for Mako SaaS. Nothing is copied from another icon set. `whatsapp` is a brand mark
+in its owner's shape.
+
+- Site: https://mako-icons.netlify.app/ (the icons, why they are different, how to use them)
+- Download: https://mako-icons.netlify.app/mako-icons-0.3.0.zip
+- Licence: MIT (`LICENSE`). The WhatsApp mark and the name "Mako" are not covered.
+- Made by [Mario Windsor & Co](https://mariowindsor.com) · hello@mariowindsor.com
 
 ## Status
 
-Version 0.3.0 (16 Dec 2026). A working draft, not approved. Eight trial icons have all three
-drawings (calendar, calendar-clock, house, user, mail, bell, trash, settings); the other 107 are the
-0.2.0 drawings, seeded as they were, waiting to be redrawn. Spec: `docs/icon-spec.md` (binding).
-What each icon shows: `docs/drawing-brief.md`. Decisions: `docs/DECISIONS.md`.
+Version 0.3.0 (16 Dec 2026). All 115 icons reviewed or redrawn for nine text sizes; 29 have their own
+small drawing, 32 their own large one. Spec: `docs/icon-spec.md` (binding). What each icon shows:
+`docs/drawing-brief.md`. Decisions: `docs/DECISIONS.md`.
 
 ## The idea
 
@@ -41,7 +47,7 @@ Centre: px above the baseline, 0.375em rounded to a whole px.
 1. **Any site, the stylesheet** (mask, text colour):
 
    ```html
-   <link rel="stylesheet" href="https://<host>/mako-icons.css">
+   <link rel="stylesheet" href="https://mako-icons.netlify.app/mako-icons.css">
    <span class="mako-icon mako-icon-house"></span>                <!-- 1.25em, medium drawing (fallback) -->
    <span class="mako-icon mako-icon-12 mako-icon-house"></span>   <!-- beside 12px text: 16px, small -->
    <span class="mako-icon mako-icon-24 mako-icon-house"></span>   <!-- beside 24px text: 30px, medium, light line -->
@@ -103,7 +109,7 @@ Needs Node 18+ and Google Chrome (headless through `playwright-core`; `CHROME_PA
 
 ```
 npm install
-npm run all   # draw.mjs → make-svg.mjs → check.mjs → build.mjs → preview-check.mjs
+npm run all   # draw.mjs → make-svg.mjs → check.mjs → tools/images.mjs → build.mjs → preview-check.mjs
 ```
 
 - `draw.mjs`: checks every name of `ICON_GROUPS` is drawn in exactly one section file; writes `glyphs.js`.
@@ -112,18 +118,27 @@ npm run all   # draw.mjs → make-svg.mjs → check.mjs → build.mjs → previe
   2…22, the brand mark untouched) and clear space per file set at its real line (`clog.mjs`): small at
   16px (1px), medium at 20px (1px), medium-light at 24px (1px), large at 40px (1.5px). Written
   exceptions in `check.mjs` (qr-code small).
-- `build.mjs`: `dist/` (files, sprite, stylesheet, manifest, `test-cdn.html`, `_headers`) and the
-  public page `dist/index.html` (`build-preview.mjs`).
-- The page's source is `page/`: `page.html` (the shell), `parts/*.html` (one per section), `page.css`,
-  `early.js` (the saved theme before the first paint), `page.js`, `data.mjs` (the picker icons, their
-  words and captions, search synonyms). `build-preview.mjs` fills the tokens and inlines it all into one
-  file with no outside request. The page works with JavaScript off (theme, scale, grid at every size).
+- `tools/images.mjs`: the site's pictures into `page/images/` (the 1200 × 630 Open Graph image, the 32 px
+  favicon, the apple-touch-icon), drawn in headless Chrome.
+- `build.mjs`: `dist/` (files, sprite, stylesheet, manifest, `test-cdn.html`, `_headers`), then the site
+  (`build-site.mjs`).
+- `build-site.mjs`: the pages of the site, each one self-contained (no request leaves the site), plus
+  `favicon.svg`, `LICENSE`, `mako-icons-<version>.zip` (the svg folders, stylesheet, sprite, manifest,
+  LICENSE, README.txt; written with node:zlib), `sitemap.xml`, `robots.txt`.
+- The site's source is `page/`: `layout.html` (the frame and head of every page), `pages/*.html` (Icons,
+  Why, Use, Licence, Changelog, Privacy, Terms), `parts/*.html` (header, footer, the home page's
+  sections, the icon dialog), `page.css`, `early.js` (the saved theme before the first paint), `site.js`
+  (every page), `home.js` (picker, search, dialog), `data.mjs` (pages, maker, contact, picker icons,
+  captions, synonyms, display names), `images/`. The site works with JavaScript off.
 - Captions in `page/data.mjs` carry the fingerprint of the drawing they describe; after a redraw the build
-  names the caption to look at again (`node build-preview.mjs --fingerprints` prints the current ones).
-- `preview-check.mjs`: the page at 390 wide, JavaScript off and on: no requests, no errors, no sideways
-  scroll, the nine scale rows and the grid at each size (the even icon size, its drawing and line, the centre 0.375em above the baseline, no taller line), controls
-  48 high, the theme (and that it is remembered), the picker, search with synonyms and the empty line,
-  the dialog (arrows, Copy, Esc, focus back); no sideways scroll at 360, 768, 1366 and 1920; the
-  stylesheet's size classes.
-- `mako-saas-tokens.css`: a marked copy of Mako SaaS 0.2.0's tokens, inlined into the page.
+  names the caption to look at again (`node build-site.mjs --fingerprints` prints the current ones).
+- `preview-check.mjs`: every page at 360, 390, 768, 1366 and 1920 (and at 390 with JavaScript off): no
+  outside request, no error, no sideways scroll, text of 20 px or more at weight 300, the head's tags,
+  links that resolve; the home page in depth (scale rows, the grid at each size, theme, picker, search,
+  the dialog); LICENSE, the pictures' sizes, the zip (opened, every CRC checked); the stylesheet's classes.
+- `mako-saas-tokens.css`: a marked copy of Mako SaaS 0.2.0's tokens, inlined into every page.
 - `history/`: earlier states (`history/0.2.0/` holds the 0.2.0 glyphs, draw.mjs and spec).
+
+## Licence
+
+MIT © 2026 Mario Windsor & Co. Made by [Mario Windsor & Co](https://mariowindsor.com).

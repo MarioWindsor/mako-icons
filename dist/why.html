@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Why Mako icons</title>
+<meta name="description" content="What is different about Mako icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.">
+<link rel="canonical" href="https://mako-icons.netlify.app/why.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mako icons">
+<meta property="og:title" content="Why Mako icons">
+<meta property="og:description" content="What is different about Mako icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.">
+<meta property="og:url" content="https://mako-icons.netlify.app/why.html">
+<meta property="og:image" content="https://mako-icons.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Icons that sit in a line the way letters do. Mako icons, by Mario Windsor &amp; Co.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Mako icons">
+<meta name="twitter:description" content="What is different about Mako icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.">
+<meta name="twitter:image" content="https://mako-icons.netlify.app/og.png">
+<meta name="twitter:image:alt" content="Icons that sit in a line the way letters do. Mako icons, by Mario Windsor &amp; Co.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>/* page/early.js: runs in the head, before the first paint: the saved theme, so a forced theme never flashes. */
+(function () {
+	var saved = null;
+	try {
+		saved = window.localStorage.getItem('mako-icons-theme');
+	} catch (error) {
+		saved = null;
+	}
+	if (saved === 'light' || saved === 'dark') {
+		document.documentElement.classList.add('theme-' + saved);
+	}
+})();</script>
+<style>
+/* ========================================================================== *
+ * mako-saas-tokens.css · a copy of Mako SaaS's tokens, for this repository's own pages
+ * --------------------------------------------------------------------------
+ * MIRRORS Mako SaaS 0.2.0 (css/0-root.css and css/5-theme.css). Not a new set of values: the
+ * root sizes and the theme roles these pages use, copied by name, with the default "ink" accent
+ * and plain grey neutrals (--neutral-chroma 0, so each step is written with chroma 0).
+ * Read by: build-preview.mjs (inlined into dist/index.html, which must stay self-contained) and
+ * tools/sheet.mjs --ui. When Mako SaaS changes a value, change it here.
+ * Light by default; dark under prefers-color-scheme: dark (unless .theme-light) and under
+ * .theme-dark, the framework's method. The preview page has no script for its switch: build-
+ * preview.mjs adds its radio inputs to the same selectors.
+ * The only px: the 16px and the 1px hairline.
+ * ========================================================================== */
+
+:root {
+	color-scheme: light dark;
+
+	/* == SIZE AND SPACE == */
+	--space-100: 16px;
+	--space-min: calc(var(--space-100) / 8);           /*  2 */
+	--space-25: calc(var(--space-100) / 4);            /*  4 */
+	--space-50: calc(var(--space-100) / 2);            /*  8 */
+	--space-75: calc(var(--space-100) * 0.75);         /* 12 */
+	--space-125: calc(var(--space-100) * 1.25);        /* 20 */
+	--space-150: calc(var(--space-100) * 1.5);         /* 24 */
+	--space-175: calc(var(--space-100) * 1.75);        /* 28 */
+	--space-200: calc(var(--space-100) * 2);           /* 32 */
+	--space-250: calc(var(--space-100) * 2.5);         /* 40 */
+	--space-300: calc(var(--space-100) * 3);           /* 48 */
+	--space-400: calc(var(--space-100) * 4);           /* 64 */
+	--border-width: 1px;
+
+	/* == TYPE: one scale at every width == */
+	--h4: var(--space-200);                            /* 32 */
+	--h5: var(--space-150);                            /* 24 */
+	--h6: var(--space-125);                            /* 20 */
+	--p: var(--space-100);                             /* 16 */
+	--label: calc(var(--space-100) * 0.875);           /* 14 */
+	--small: var(--space-75);                          /* 12 */
+	--font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--fontweight-large-text: 300;
+	--fontweight-large-text-bold: 500;
+	--fontweight-small-text: 400;
+	--fontweight-small-text-bold: 600;
+	--lineheight: 1.5;
+	--lineheight-tight: 1.25;
+
+	/* == CONTROLS, ICONS, LAYOUT == */
+	--space-button: var(--space-300);                  /* 48 */
+	--icon: var(--space-125);                          /* 20 */
+	--icon-small: var(--space-100);                    /* 16 */
+	--icon-large: var(--space-200);                    /* 32 */
+	--icon-xlarge: var(--space-400);                   /* 64 */
+	--gutter: var(--space-100);                        /* 16, then 24 from 1000px */
+	--card: calc(var(--p) * 20);                       /* 320 */
+	--container-width: calc(var(--card) * 5);          /* 1600 */
+	--radius: var(--space-50);                         /*  8 */
+	--radius-large: var(--space-100);                  /* 16 */
+	--radius-round: calc(var(--space-button) / 2);     /* 24 */
+	--shadow-raised: 0 var(--space-min) var(--space-50);
+
+	/* == THEME: light values == */
+	--neutral-0: oklch(0.997 0 0);
+	--neutral-50: oklch(0.975 0 0);
+	--neutral-100: oklch(0.948 0 0);
+	--neutral-200: oklch(0.905 0 0);
+	--neutral-300: oklch(0.855 0 0);
+	--neutral-500: oklch(0.640 0 0);
+	--neutral-600: oklch(0.530 0 0);
+	--neutral-700: oklch(0.460 0 0);
+	--neutral-900: oklch(0.290 0 0);
+	--accent: oklch(0.220 0 0);
+	--on-accent: oklch(1 0 0);
+	--accent-mark: oklch(0.220 0 0);
+	--raised-selected: var(--neutral-0);
+	--alert-error: oklch(0.520 0.2095 4);
+	--alert-info: oklch(0.510 0.1531 252);
+}
+
+@media (min-width: 1000px) {
+	:root {
+		--gutter: var(--space-150);                    /* 24 */
+	}
+}
+
+/* == THEME: dark values, twice (the system's dark, and the forced class), kept identical == */
+@media screen and (prefers-color-scheme: dark) {
+	:root:not(.theme-light, :has(#theme-light:checked)) {
+		--neutral-0: oklch(0.165 0 0);
+		--neutral-50: oklch(0.220 0 0);
+		--neutral-100: oklch(0.290 0 0);
+		--neutral-200: oklch(0.380 0 0);
+		--neutral-300: oklch(0.460 0 0);
+		--neutral-500: oklch(0.640 0 0);
+		--neutral-600: oklch(0.790 0 0);
+		--neutral-700: oklch(0.855 0 0);
+		--neutral-900: oklch(0.948 0 0);
+		--accent: oklch(0.948 0 0);
+		--on-accent: oklch(0.165 0 0);
+		--accent-mark: oklch(0.948 0 0);
+		--raised-selected: var(--neutral-200);
+		--alert-error: oklch(0.840 0.093 4);
+		--alert-info: oklch(0.840 0.0817 252);
+	}
+}
+
+@media screen {
+	:root.theme-dark, :root:has(#theme-dark:checked) {
+		--neutral-0: oklch(0.165 0 0);
+		--neutral-50: oklch(0.220 0 0);
+		--neutral-100: oklch(0.290 0 0);
+		--neutral-200: oklch(0.380 0 0);
+		--neutral-300: oklch(0.460 0 0);
+		--neutral-500: oklch(0.640 0 0);
+		--neutral-600: oklch(0.790 0 0);
+		--neutral-700: oklch(0.855 0 0);
+		--neutral-900: oklch(0.948 0 0);
+		--accent: oklch(0.948 0 0);
+		--on-accent: oklch(0.165 0 0);
+		--accent-mark: oklch(0.948 0 0);
+		--raised-selected: var(--neutral-200);
+		--alert-error: oklch(0.840 0.093 4);
+		--alert-info: oklch(0.840 0.0817 252);
+		color-scheme: dark;
+	}
+}
+
+:root.theme-light, :root:has(#theme-light:checked) {
+	color-scheme: light;
+}
+
+/* == THE ROLES == */
+:root {
+	--background: var(--neutral-0);
+	--surface: var(--neutral-0);
+	--panel: var(--neutral-50);
+	--line: var(--neutral-100);
+	--line-2: var(--neutral-200);
+	--field: var(--neutral-500);
+	--ink: var(--neutral-900);
+	--ink-2: var(--neutral-700);
+	--muted: var(--neutral-600);
+	--accent-soft: color-mix(in oklab, var(--accent) 35%, transparent);
+	--ink-wash: color-mix(in oklab, var(--ink) 8%, transparent);
+	--ink-wash-2: color-mix(in oklab, var(--ink) 16%, transparent);
+	--ink-soft: color-mix(in oklab, var(--ink) 35%, transparent);
+	--shadow: oklch(0.2 0 0 / 0.14);
+	--focus-glow: 0 0 var(--space-min) 0 var(--accent-mark), 0 0 var(--space-50) var(--space-min) var(--accent-soft);
+}
+
+:focus-visible {
+	outline: none;
+	box-shadow: var(--focus-glow);
+}
+
+/* ==========================================================================
+ * page/page.css: the public page (0.3.0, 16 Dec 2026). Inlined by build-preview.mjs after
+ * mako-saas-tokens.css; build-preview.mjs adds generated rules after it (drawing lines, the icon size
+ * classes, the size switch).
+ * A type specimen: ink on paper, hairlines, scale contrast, almost no boxes.
+ * Mako SaaS rules: sizes from the root steps and type roles, breakpoints 500 / 1000 / 1500, controls 48
+ * high, radius 8 / 16. Words that sit beside an icon take the weight Mako SaaS sets their size in, the
+ * weight the icon's line equals: 400 up to 16, 300 from 20 (the light rule is generated from sizes.mjs).
+ * The theme selectors below also follow the page's radio inputs (build-preview.mjs adds them).
+ * ========================================================================== */
+
+/* == Roles Mako SaaS has that the tokens copy does not: the large type sizes, the alert family used by
+      status chips, the raised ground of a dialog (values copied from Mako SaaS 0.2.0 5-theme.css) == */
+:root {
+	--h3: var(--space-250);                            /* 40 */
+	--h2: var(--space-300);                            /* 48 */
+	--h1: var(--space-400);                            /* 64 */
+	--raised: var(--neutral-0);
+	--alert-success: oklch(0.500 0.1172 158);
+	--alert-warning: oklch(0.540 0.1244 62);
+	--scrim: oklch(0.15 0 0 / 0.45);
+	--measure: calc(var(--card) * 2);                  /* 640: the longest line of running text */
+	--section-space: var(--space-400);                 /* 64, then 128 from 1000px */
+	--motion: var(--transition-speed-fast, 0.15s);
+}
+
+@media (min-width: 1000px) {
+	:root {
+		--section-space: calc(var(--space-400) * 2);
+	}
+}
+
+@media screen and (prefers-color-scheme: dark) {
+	:root:not(.theme-light, :has(#theme-light:checked)) {
+		--raised: var(--neutral-50);
+		--alert-success: oklch(0.820 0.0754 158);
+		--alert-warning: oklch(0.860 0.143 85);
+		--scrim: oklch(0.12 0 0 / 0.62);
+	}
+}
+
+@media screen {
+	:root.theme-dark, :root:has(#theme-dark:checked) {
+		--raised: var(--neutral-50);
+		--alert-success: oklch(0.820 0.0754 158);
+		--alert-warning: oklch(0.860 0.143 85);
+		--scrim: oklch(0.12 0 0 / 0.62);
+	}
+}
+
+
+/* == Base == */
+* {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	scroll-padding-top: calc(var(--space-button) * 3);
+}
+
+body {
+	margin: 0;
+	background: var(--background);
+	color: var(--ink);
+	font-family: var(--font-family);
+	font-size: var(--p);
+	font-weight: var(--fontweight-small-text);
+	line-height: var(--lineheight);
+	-webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, figure, ol, ul {
+	margin: 0;
+}
+
+ol, ul {
+	padding: 0;
+	list-style: none;
+}
+
+a {
+	color: inherit;
+}
+
+code, pre {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: var(--border-width);
+	height: var(--border-width);
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.container {
+	width: 100%;
+	max-width: calc(var(--card) * 4);
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+
+	@media (min-width: 1000px) {
+		max-width: calc(var(--card) * 4 + var(--space-400) * 2);
+		padding-inline: var(--space-400);
+	}
+}
+
+/* the type roles, by text size (the scale, the dialog) */
+.text-12 { font-size: var(--small); }
+.text-14 { font-size: var(--label); }
+.text-16 { font-size: var(--p); }
+.text-20 { font-size: var(--h6); }
+.text-24 { font-size: var(--h5); }
+.text-32 { font-size: var(--h4); }
+.text-40 { font-size: var(--h3); }
+.text-48 { font-size: var(--h2); }
+.text-64 { font-size: var(--h1); }
+
+
+/* == Icons: the line comes from the drawing (generated: .drawing-small { --line } …) == */
+.icon {
+	display: inline-block;
+	flex: none;
+	stroke-width: var(--line);
+}
+
+/* beside words: the stylesheet's own placement. 1.25em here; each text size of sizes.mjs gets its even px
+   size from a generated rule (.icon-text-16 { width: 20px … }), placed so the row does not grow */
+.icon-inline {
+	width: 1.25em;
+	height: 1.25em;
+	vertical-align: -0.125em;
+	margin-block: -0.125em;
+}
+
+/* in the grid: the icon size of the chosen text size (generated: --icon), only the drawing that serves it (generated: display) */
+.icon-switching {
+	--line: var(--drawing-line);
+	display: none;
+	width: var(--icon);
+	height: var(--icon);
+}
+
+
+/* == Controls (Mako SaaS button.css, field.css) == */
+.button {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-50);
+	min-height: var(--space-button);
+	padding: 0 var(--space-100);
+	border: var(--border-width) solid transparent;
+	border-radius: var(--radius);
+	background: transparent;
+	color: var(--ink);
+	font: inherit;
+	font-size: var(--label);
+	font-weight: var(--fontweight-small-text-bold);
+	line-height: var(--lineheight-tight);
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+
+	& .icon-inline {
+		margin-block: 0;
+	}
+}
+
+.button-primary {
+	background: var(--accent);
+	color: var(--on-accent);
+	box-shadow: var(--shadow-raised) var(--accent-soft);
+}
+
+.button-secondary {
+	background: var(--ink-wash);
+	border-color: var(--ink-wash-2);
+
+	&:hover {
+		border-color: var(--ink-soft);
+	}
+
+	&.is-copied {
+		border-color: var(--ink);
+	}
+}
+
+.button-outline {
+	border-color: var(--line-2);
+
+	&:hover {
+		border-color: var(--ink-soft);
+	}
+
+	&.is-copied {
+		border-color: var(--ink);
+	}
+}
+
+.button-quiet {
+	@media (width < 500px) {
+		.app-actions & {
+			display: none;
+		}
+	}
+
+
+	padding: 0 var(--space-75);
+	color: var(--ink-2);
+	font-weight: var(--fontweight-small-text);
+}
+
+.icon-button {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--space-button);
+	height: var(--space-button);
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius);
+	background: transparent;
+	color: var(--ink);
+	cursor: pointer;
+
+	&:hover {
+		background: var(--ink-wash);
+	}
+
+	&:disabled {
+		color: var(--line-2);
+		background: transparent;
+		cursor: default;
+	}
+}
+
+.field {
+	display: block;
+	width: 100%;
+	min-height: var(--space-button);
+	padding: 0 var(--space-75);
+	border: var(--border-width) solid var(--field);
+	border-radius: var(--radius);
+	background: var(--surface);
+	color: var(--ink);
+	font: inherit;
+	font-size: var(--p);
+
+	&::placeholder {
+		color: var(--muted);
+		opacity: 1;
+	}
+
+	&:focus-visible {
+		border-color: var(--accent-mark);
+	}
+}
+
+/* segmented: radio inputs and their labels on a tonal track, the chosen one a lifted pill */
+.control {
+	position: absolute;
+	opacity: 0;
+	width: var(--border-width);
+	height: var(--border-width);
+	margin: 0;
+	pointer-events: none;
+}
+
+.segmented {
+	display: flex;
+	gap: var(--space-min);
+	min-width: 0;
+	margin: 0;
+	padding: var(--space-min);
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--ink-wash);
+
+	& label {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 0;
+		min-height: calc(var(--space-button) - var(--space-min) * 2);
+		padding: 0 var(--space-75);
+		border-radius: calc(var(--radius) - var(--space-min));
+		color: var(--muted);
+		font-size: var(--label);
+		line-height: var(--lineheight-tight);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+
+		&:hover {
+			color: var(--ink);
+		}
+	}
+
+	& input:checked + label {
+		background: var(--raised-selected);
+		box-shadow: var(--shadow-raised) var(--shadow);
+		color: var(--ink);
+		font-weight: var(--fontweight-small-text-bold);
+	}
+
+	& input:focus-visible + label {
+		box-shadow: var(--focus-glow);
+	}
+}
+
+.code-line {
+	display: flex;
+	align-items: center;
+	gap: var(--space-50);
+	min-width: 0;
+
+	& pre {
+		flex: 1;
+		min-width: 0;
+		margin: 0;
+		padding: var(--space-75) 0;
+		overflow-x: auto;
+		border-bottom: var(--border-width) solid var(--line-2);
+		font-size: var(--label);
+		line-height: var(--lineheight);
+		-webkit-user-select: all;
+		user-select: all;
+	}
+
+	& .button {
+		min-width: calc(var(--space-100) * 6);
+	}
+}
+
+
+/* == Skip link: first on every page, seen only when it has focus == */
+.skip-link {
+	position: absolute;
+	top: var(--space-50);
+	left: var(--space-50);
+	z-index: 10;
+	padding: var(--space-50) var(--space-100);
+	border-radius: var(--radius);
+	background: var(--accent);
+	color: var(--on-accent);
+	font-size: var(--label);
+	font-weight: var(--fontweight-small-text-bold);
+	text-decoration: none;
+	translate: 0 calc(-100% - var(--space-200));
+
+	&:focus-visible {
+		translate: 0 0;
+	}
+}
+
+
+/* == Header: name, navigation, theme. One row from 1000px; below, the navigation takes its own row,
+      so it never needs a menu button == */
+.site-header-inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas: "name theme" "nav nav";
+	align-items: center;
+	column-gap: var(--space-100);
+	padding-top: var(--space-75);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-areas: "name nav theme";
+		column-gap: var(--space-300);
+		padding-top: var(--space-150);
+	}
+}
+
+.site-name {
+	grid-area: name;
+	justify-self: start;
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--space-button);
+	color: var(--ink);
+	font-size: var(--label);
+	font-weight: var(--fontweight-small-text-bold);
+	line-height: var(--lineheight-tight);
+	text-decoration: none;
+}
+
+.site-version {
+	margin-inline-start: var(--space-25);
+	color: var(--muted);
+	font-weight: var(--fontweight-small-text);
+	font-variant-numeric: tabular-nums;
+}
+
+.site-nav {
+	grid-area: nav;
+	min-width: 0;
+
+	& ul {
+		display: flex;
+		flex-wrap: wrap;
+		margin-inline-start: calc(var(--space-50) * -1);
+	}
+
+	& a {
+		display: flex;
+		align-items: center;
+		min-height: var(--space-button);
+		padding: 0 var(--space-50);
+		color: var(--muted);
+		font-size: var(--label);
+		line-height: var(--lineheight-tight);
+		text-decoration: none;
+
+		&:hover {
+			color: var(--ink);
+		}
+
+		&[aria-current="page"] {
+			color: var(--ink);
+			font-weight: var(--fontweight-small-text-bold);
+		}
+	}
+
+	@media (min-width: 1000px) {
+		& ul {
+			margin-inline-start: 0;
+		}
+	}
+}
+
+/* the theme switch: Pomello's compact pill (24 px buttons, 4 px apart, a 16 px icon, a hairline round
+   it); the chosen one ringed in the site's ink */
+.theme-switch {
+	grid-area: theme;
+	display: inline-flex;
+	gap: var(--space-25);
+	margin: 0;
+	padding: var(--space-25);
+	border: var(--border-width) solid var(--line-2);
+	border-radius: var(--radius-round);
+
+	& label {
+		display: grid;
+		place-items: center;
+		width: var(--space-150);
+		height: var(--space-150);
+		border: var(--border-width) solid transparent;
+		border-radius: var(--radius-round);
+		color: var(--muted);
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+
+		&:hover {
+			color: var(--ink);
+		}
+	}
+
+	& input:checked + label {
+		border-color: var(--ink);
+		background: var(--panel);
+		color: var(--ink);
+	}
+
+	& input:focus-visible + label {
+		box-shadow: var(--focus-glow);
+	}
+}
+
+
+/* == Page heads and running text (Why, Use, Licence, Privacy, Terms, Changelog) == */
+.page-head {
+	padding-top: var(--space-400);
+
+	@media (min-width: 1000px) {
+		padding-top: calc(var(--space-400) * 1.5);
+	}
+}
+
+.page-title {
+	font-size: var(--h3);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+
+	@media (min-width: 1000px) {
+		font-size: var(--h1);
+	}
+}
+
+.page-lead {
+	max-width: var(--measure);
+	margin-top: var(--space-150);
+	color: var(--muted);
+	font-size: var(--h6);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+}
+
+.page-head + .section {
+	padding-top: var(--space-300);
+
+	@media (min-width: 1000px) {
+		padding-top: var(--space-400);
+	}
+}
+
+.prose {
+	max-width: var(--measure);
+
+	& p,
+	& ul {
+		margin-top: var(--space-100);
+	}
+
+	& a {
+		text-underline-offset: 0.2em;
+	}
+
+	& code {
+		font-size: var(--label);
+	}
+}
+
+.prose-title {
+	font-size: var(--h5);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+
+	&:not(:first-child) {
+		margin-top: var(--space-300);
+	}
+}
+
+.prose-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-75);
+
+	& li {
+		position: relative;
+		padding-inline-start: var(--space-150);
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: calc(var(--lineheight) * 0.5em - var(--border-width));
+			left: 0;
+			width: var(--space-75);
+			border-top: var(--border-width) solid var(--ink-soft);
+		}
+	}
+
+	& strong {
+		font-weight: var(--fontweight-small-text-bold);
+	}
+}
+
+.prose-note {
+	color: var(--muted);
+	font-size: var(--label);
+}
+
+.columns {
+	display: grid;
+	gap: var(--space-300);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-400);
+	}
+}
+
+.licence-text {
+	margin-top: var(--space-150);
+	padding-bottom: var(--space-150);
+	border-block: var(--border-width) solid var(--line-2);
+	font-size: var(--label);
+	line-height: var(--lineheight);
+
+	& p {
+		margin-top: var(--space-100);
+	}
+}
+
+
+/* == Opening: one sentence, icons set as letters == */
+.opening {
+	padding-top: var(--space-400);
+
+	@media (min-width: 1000px) {
+		padding-top: calc(var(--space-400) * 2);
+	}
+}
+
+.opening-keep {
+	@media (min-width: 500px) {
+		white-space: nowrap;
+	}
+}
+
+.opening-phrase {
+	@media (min-width: 1000px) {
+		white-space: nowrap;
+	}
+}
+
+.opening-title {
+	max-width: 15em;
+	font-size: var(--h3);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+
+	@media (min-width: 500px) {
+		font-size: var(--h2);
+	}
+
+	@media (min-width: 1000px) {
+		max-width: none;
+		font-size: var(--h1);
+	}
+}
+
+.opening-line {
+	font-weight: var(--fontweight-large-text);
+	max-width: var(--measure);
+	margin-top: var(--space-150);
+	color: var(--muted);
+	font-size: var(--h6);
+	line-height: var(--lineheight-tight);
+
+	@media (min-width: 1000px) {
+		margin-top: var(--space-200);
+	}
+}
+
+
+/* == Sections == */
+.section {
+	padding-top: var(--section-space);
+}
+
+.section-head {
+	margin-bottom: var(--space-200);
+
+	@media (min-width: 1000px) {
+		margin-bottom: var(--space-300);
+	}
+}
+
+.section-title {
+	font-size: var(--h4);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+}
+
+.section-line {
+	max-width: var(--measure);
+	margin-top: var(--space-50);
+	color: var(--muted);
+}
+
+
+/* == Scale: nine rows like a type waterfall == */
+.scale-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space-150) var(--space-200);
+}
+
+.picker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-min);
+	padding: var(--space-min);
+	border-radius: var(--radius);
+	background: var(--ink-wash);
+
+	@media (width < 500px) {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		width: 100%;
+	}
+}
+
+.picker-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: calc(var(--space-button) - var(--space-min) * 2);
+	height: calc(var(--space-button) - var(--space-min) * 2);
+	padding: 0;
+	border: 0;
+	border-radius: calc(var(--radius) - var(--space-min));
+	background: transparent;
+	color: var(--muted);
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+
+	&:hover {
+		color: var(--ink);
+	}
+
+	&[aria-pressed="true"] {
+		background: var(--raised-selected);
+		box-shadow: var(--shadow-raised) var(--shadow);
+		color: var(--ink);
+	}
+
+	&[aria-pressed="true"]:focus-visible {
+		box-shadow: var(--focus-glow);
+	}
+}
+
+.scale {
+	border-top: var(--border-width) solid var(--line-2);
+}
+
+.scale-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-50);
+	padding: var(--space-100) 0;
+	border-bottom: var(--border-width) solid var(--line);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: var(--space-150);
+		padding: var(--space-150) 0;
+	}
+}
+
+.scale-sample {
+	font-weight: var(--fontweight-small-text);
+	line-height: var(--lineheight-tight);
+	white-space: nowrap;
+
+	& .icon-inline {
+		margin-inline-end: 0.3em;
+	}
+}
+
+/* from 1000px the row holds a short phrase starting with the word, so the specimen fills its line */
+.scale-rest {
+	display: none;
+
+	@media (min-width: 1000px) {
+		display: inline;
+	}
+}
+
+.scale-figures {
+	display: grid;
+	grid-template-columns: repeat(3, calc(var(--space-100) * 4.5)) auto;
+	justify-content: start;
+	color: var(--muted);
+	font-size: var(--small);
+	line-height: var(--lineheight-tight);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+
+	@media (min-width: 1000px) {
+		grid-template-columns: repeat(3, calc(var(--space-100) * 4.25)) calc(var(--space-100) * 5.75);
+		gap: 0;
+		font-size: var(--label);
+	}
+}
+
+.figure-number {
+	color: var(--ink);
+}
+
+
+/* == Three drawings == */
+.drawings-body {
+	transition: opacity var(--motion) var(--transition-ease, ease);
+
+	&.is-changing {
+		opacity: 0;
+	}
+}
+
+/* a small heading over each half: the real sizes, then the enlarged comparison */
+.drawings-label {
+	margin-bottom: var(--space-150);
+	color: var(--muted);
+	font-size: var(--label);
+	font-weight: var(--fontweight-small-text);
+	line-height: var(--lineheight-tight);
+
+	&:not(:first-child) {
+		margin-top: var(--space-400);
+	}
+}
+
+.drawings-real {
+	display: grid;
+	gap: var(--space-200);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-300);
+	}
+}
+
+.real-group {
+	min-width: 0;
+	padding-top: var(--space-75);
+	border-top: var(--border-width) solid var(--line-2);
+}
+
+.real-label {
+	line-height: var(--lineheight-tight);
+}
+
+.real-name {
+	font-size: var(--label);
+	font-weight: var(--fontweight-small-text-bold);
+}
+
+.real-serves {
+	margin-inline-start: var(--space-25);
+	color: var(--muted);
+	font-size: var(--small);
+}
+
+.real-samples {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-50) var(--space-200);
+	margin-top: var(--space-150);
+	line-height: var(--lineheight-tight);
+}
+
+.real-sample {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+
+	& .icon-inline {
+		margin-inline-end: 0.3em;
+	}
+}
+
+.drawings {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-100);
+
+	@media (min-width: 1000px) {
+		gap: var(--space-300);
+	}
+}
+
+.drawing {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-100);
+	min-width: 0;
+
+	@media (min-width: 1000px) {
+		gap: var(--space-150);
+	}
+}
+
+.drawing-icon {
+	width: 100%;
+	max-width: calc(var(--space-400) * 3.75);
+	height: auto;
+	aspect-ratio: 1;
+
+	@media (min-width: 1000px) {
+		max-width: var(--card);
+	}
+}
+
+.drawing-caption {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-25);
+	padding-top: var(--space-75);
+	border-top: var(--border-width) solid var(--line-2);
+	line-height: var(--lineheight-tight);
+}
+
+.drawing-name {
+	font-size: var(--h6);
+	font-weight: var(--fontweight-large-text);
+
+	@media (min-width: 1000px) {
+		font-size: var(--h5);
+	}
+}
+
+.drawing-serves {
+	color: var(--muted);
+	font-size: var(--small);
+
+	@media (min-width: 500px) {
+		font-size: var(--label);
+	}
+}
+
+.drawing-change {
+	margin-top: var(--space-25);
+	font-size: var(--label);
+
+	@media (min-width: 500px) {
+		font-size: var(--p);
+	}
+
+	&.is-same {
+		color: var(--muted);
+	}
+}
+
+
+/* == All icons == */
+.icons-count {
+	position: absolute;
+	top: 50%;
+	inset-inline-end: var(--space-75);
+	translate: 0 -50%;
+	color: var(--muted);
+	font-size: var(--small);
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
+}
+
+.icons-bar {
+	position: sticky;
+	top: 0;
+	z-index: var(--stack-sticky, 2);
+	background: var(--background);
+	border-bottom: var(--border-width) solid var(--line-2);
+}
+
+.icons-bar-inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-50);
+	padding-block: var(--space-50);
+
+	@media (min-width: 1000px) {
+		flex-direction: row;
+		align-items: center;
+		gap: var(--space-150);
+		padding-block: var(--space-75);
+	}
+}
+
+.icons-search {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+
+	@media (min-width: 1000px) {
+		max-width: var(--card);
+	}
+}
+
+.icons-search-icon {
+	position: absolute;
+	top: 50%;
+	inset-inline-start: var(--space-75);
+	translate: 0 -50%;
+	color: var(--muted);
+	pointer-events: none;
+}
+
+.icons-search-field {
+	padding-inline: calc(var(--space-75) + var(--icon) + var(--space-50)) calc(var(--space-100) * 5.5);
+
+	&::-webkit-search-cancel-button {
+		display: none;
+	}
+}
+
+.sizes {
+	@media (width < 1000px) {
+		& label {
+			min-height: calc(var(--space-button) - var(--space-50) - var(--space-min) * 2);
+			padding: 0;
+		}
+	}
+
+	@media (min-width: 1000px) {
+		flex: none;
+		margin-inline-start: auto;
+
+		& label {
+			min-width: var(--space-300);
+			padding: 0 var(--space-50);
+		}
+	}
+}
+
+.icon-grid {
+	--cell: max(calc(var(--space-100) * 6), calc(var(--icon) + var(--space-300)));
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr));
+	margin-top: var(--space-150);
+
+	@media (min-width: 1000px) {
+		--cell: max(calc(var(--space-100) * 8), calc(var(--icon) + var(--space-400)));
+	}
+
+	& li {
+		display: flex;
+		border-bottom: var(--border-width) solid var(--line);
+	}
+}
+
+.icon-cell {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-75);
+	min-width: 0;
+	padding: var(--space-150) var(--space-50) var(--space-100);
+	border-radius: var(--radius);
+	color: var(--ink);
+	text-decoration: none;
+	transition: background-color var(--motion) ease;
+
+	&:hover {
+		background: var(--ink-wash);
+
+		& .icon-cell-name {
+			color: var(--ink);
+		}
+	}
+}
+
+.icon-cell-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: var(--icon);
+}
+
+.icon-cell-name {
+	max-width: 100%;
+	min-height: calc(var(--small) * var(--lineheight-tight) * 2);
+	color: var(--muted);
+	font-size: var(--small);
+	line-height: var(--lineheight-tight);
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.icons-empty {
+	padding: var(--space-400) 0;
+
+	& .button {
+		margin-top: var(--space-150);
+	}
+}
+
+.icons-empty-title {
+	font-size: var(--h5);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+	overflow-wrap: anywhere;
+}
+
+.icons-empty-line {
+	margin-top: var(--space-50);
+	color: var(--muted);
+}
+
+
+/* == The icon dialog == */
+.detail {
+	width: calc(100% - var(--gutter) * 2);
+	max-width: calc(var(--card) * 2.5);
+	max-height: calc(100% - var(--space-200));
+	padding: 0;
+	border: var(--border-width) solid var(--line);
+	border-radius: var(--radius-large);
+	background: var(--raised);
+	color: var(--ink);
+	box-shadow: var(--shadow-overlay, 0 var(--space-50) var(--space-200)) var(--shadow);
+
+	&::backdrop {
+		background: var(--scrim);
+	}
+}
+
+.detail-inner {
+	padding: var(--space-100);
+
+	@media (min-width: 500px) {
+		padding: var(--space-200);
+	}
+}
+
+.detail-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-100);
+	margin-top: calc(var(--space-50) * -1);
+}
+
+.detail-title {
+	min-width: 0;
+}
+
+.detail-name {
+	font-size: var(--h5);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+	overflow-wrap: anywhere;
+}
+
+.detail-file-name {
+	margin-top: var(--space-25);
+	color: var(--muted);
+	font-size: var(--small);
+}
+
+.detail-steps {
+	display: flex;
+	flex: none;
+	margin-inline-end: calc(var(--space-75) * -1);
+}
+
+.detail-section-label {
+	margin-top: var(--space-200);
+	color: var(--muted);
+	font-size: var(--small);
+	font-weight: var(--fontweight-small-text);
+	line-height: var(--lineheight-tight);
+}
+
+.detail-real {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-150);
+	margin-top: var(--space-75);
+
+	& .real-samples {
+		margin-top: var(--space-75);
+	}
+}
+
+.detail-drawings {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-100);
+	margin-top: var(--space-75);
+}
+
+.detail-drawing {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-75);
+	min-width: 0;
+
+	& figcaption {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-25);
+		line-height: var(--lineheight-tight);
+	}
+
+	& .button {
+		align-self: stretch;
+		padding: 0 var(--space-50);
+	}
+}
+
+.detail-drawing-icon {
+	width: 100%;
+	max-width: calc(var(--space-100) * 8);
+	height: auto;
+	aspect-ratio: 1;
+}
+
+.detail-drawing-name {
+	font-size: var(--label);
+	font-weight: var(--fontweight-small-text-bold);
+}
+
+.detail-drawing-serves {
+	color: var(--muted);
+	font-size: var(--small);
+}
+
+.detail-code {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-100);
+	margin-top: var(--space-200);
+}
+
+.detail-code-label {
+	color: var(--muted);
+	font-size: var(--small);
+	line-height: var(--lineheight-tight);
+}
+
+.detail-note {
+	margin-top: var(--space-150);
+	color: var(--muted);
+	font-size: var(--small);
+}
+
+
+/* == In use: the two rules, then a clinic app == */
+.rules {
+	display: grid;
+	gap: var(--space-150);
+	margin-bottom: var(--space-300);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-300);
+	}
+}
+
+.rule {
+	padding-top: var(--space-75);
+	border-top: var(--border-width) solid var(--line-2);
+}
+
+.rule-title {
+	font-weight: var(--fontweight-large-text);
+	font-size: var(--h6);
+	line-height: var(--lineheight-tight);
+
+	@media (min-width: 1000px) {
+		font-size: var(--h5);
+	}
+}
+
+.rule-figures {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-25) var(--space-150);
+	margin-top: var(--space-50);
+	color: var(--muted);
+	font-size: var(--label);
+	font-variant-numeric: tabular-nums;
+}
+
+.example-stage {
+	display: grid;
+	gap: var(--space-150);
+	align-items: start;
+
+	@media (min-width: 1000px) {
+		grid-template-columns: minmax(0, 1fr) calc(var(--card) + var(--space-150));
+		gap: var(--space-300);
+	}
+}
+
+.app-frame {
+	display: flex;
+	min-width: 0;
+	overflow: hidden;
+	border: var(--border-width) solid var(--line-2);
+	border-radius: var(--radius-large);
+	background: var(--surface);
+}
+
+.app-sidebar {
+	display: none;
+	flex: none;
+	flex-direction: column;
+	width: calc(var(--card) * 0.75);
+	padding: var(--space-150) calc(var(--gutter) / 2);
+	background: var(--panel);
+
+	@media (min-width: 1000px) {
+		display: flex;
+	}
+}
+
+.app-brand {
+	padding: 0 calc(var(--gutter) / 2) var(--space-150);
+	font-size: var(--label);
+	font-weight: var(--fontweight-small-text-bold);
+	line-height: var(--lineheight-tight);
+}
+
+.navigation {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-min);
+
+	& a {
+		display: flex;
+		align-items: center;
+		gap: var(--space-50);
+		min-height: var(--space-button);
+		padding: 0 calc(var(--gutter) / 2);
+		border-radius: var(--radius);
+		color: var(--ink-2);
+		font-size: var(--label);
+		line-height: var(--lineheight-tight);
+		text-decoration: none;
+
+		& .icon-inline {
+			margin-block: 0;
+			color: var(--muted);
+		}
+
+		&.is-current {
+			background: var(--raised-selected);
+			box-shadow: var(--shadow-raised) var(--shadow);
+			color: var(--ink);
+			font-weight: var(--fontweight-small-text-bold);
+
+			& .icon-inline {
+				color: inherit;
+			}
+		}
+	}
+}
+
+.navigation-count {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: var(--space-125);
+	height: var(--space-125);
+	margin-inline-start: auto;
+	padding: 0 var(--space-25);
+	border-radius: var(--radius-round);
+	background: var(--ink-2);
+	color: var(--surface);
+	font-size: var(--small);
+	font-weight: var(--fontweight-small-text-bold);
+}
+
+.sidebar-toggle {
+	display: flex;
+	align-items: center;
+	gap: var(--space-50);
+	min-height: var(--space-button);
+	margin-top: auto;
+	padding: 0 calc(var(--gutter) / 2);
+	color: var(--muted);
+	font-size: var(--label);
+	line-height: var(--lineheight-tight);
+
+	& .icon-inline {
+		margin-block: 0;
+	}
+}
+
+.app-main {
+	flex: 1;
+	min-width: 0;
+	padding: var(--space-150) var(--space-100) var(--space-100);
+
+	@media (min-width: 500px) {
+		padding: var(--space-200) var(--space-150) var(--space-150);
+	}
+}
+
+.app-title {
+	font-size: var(--h4);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+}
+
+.app-subtitle {
+	margin-top: var(--space-50);
+	color: var(--muted);
+	font-size: var(--small);
+}
+
+.app-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-50);
+	margin-top: var(--space-150);
+}
+
+.list {
+	margin-top: var(--space-150);
+	border-top: var(--border-width) solid var(--line);
+}
+
+.list-row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--space-75) var(--space-100);
+	min-height: calc(var(--space-button) + var(--space-75));
+	padding: var(--space-50) 0;
+	border-bottom: var(--border-width) solid var(--line);
+}
+
+.list-time {
+	color: var(--muted);
+	font-size: var(--label);
+	font-variant-numeric: tabular-nums;
+}
+
+.list-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: var(--lineheight-tight);
+}
+
+.list-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.list-detail {
+	overflow: hidden;
+	color: var(--muted);
+	font-size: var(--small);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.status {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-25);
+	height: calc(var(--space-button) / 2);
+	padding: 0 var(--space-50) 0 var(--space-25);
+	border-radius: var(--radius);
+	background: var(--ink-wash);
+	color: var(--ink-2);
+	font-size: var(--small);
+	font-weight: var(--fontweight-small-text-bold);
+	line-height: 1;
+	white-space: nowrap;
+
+	& .icon-inline {
+		margin-block: 0;
+		vertical-align: 0;
+	}
+}
+
+.status-success { color: var(--alert-success); }
+.status-info { color: var(--alert-info); }
+.status-warning { color: var(--alert-warning); }
+
+.phone-frame {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: calc(var(--card) + var(--space-150));
+	height: calc(var(--card) * 1.75);
+	margin-inline: auto;
+	overflow: hidden;
+	border: var(--border-width) solid var(--line-2);
+	border-radius: calc(var(--radius-large) * 2);
+	background: var(--surface);
+}
+
+.phone-screen {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	padding: var(--space-200) var(--space-100) 0;
+}
+
+.phone-title {
+	font-size: var(--h5);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+}
+
+.empty-state {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+
+	& .button {
+		margin-top: var(--space-150);
+	}
+}
+
+.empty-state-icon {
+	color: var(--muted);
+	margin-bottom: var(--space-150);
+}
+
+.empty-state-title {
+	font-weight: var(--fontweight-large-text);
+	font-size: var(--h6);
+	line-height: var(--lineheight-tight);
+}
+
+.empty-state-line {
+	margin-top: var(--space-50);
+	color: var(--muted);
+	font-size: var(--label);
+}
+
+.tab-bar {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	height: calc(var(--space-button) + var(--space-150));
+	border-top: var(--border-width) solid var(--line);
+}
+
+.tab-bar-item {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-25);
+	color: var(--muted);
+	font-size: var(--small);
+	line-height: var(--lineheight);
+	text-decoration: none;
+
+	&.is-current {
+		color: var(--ink);
+		font-weight: var(--fontweight-small-text-bold);
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			inset-inline: 22%;
+			height: var(--space-min);
+			border-radius: 0 0 var(--space-min) var(--space-min);
+			background: var(--accent);
+		}
+	}
+}
+
+
+/* == Use it == */
+.ways {
+	border-top: var(--border-width) solid var(--line-2);
+}
+
+.way {
+	display: grid;
+	gap: var(--space-50) var(--space-300);
+	padding: var(--space-150) 0;
+	border-bottom: var(--border-width) solid var(--line);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		align-items: center;
+		padding: var(--space-200) 0;
+	}
+
+	& .code-line,
+	& .way-code {
+		margin-top: var(--space-75);
+
+		@media (min-width: 1000px) {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			margin-top: 0;
+		}
+	}
+}
+
+.way-code {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-50);
+	min-width: 0;
+}
+
+/* == Home: the buttons under the opening, the one-line start == */
+.opening-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-50);
+	margin-top: var(--space-200);
+}
+
+.start-section .code-line {
+	max-width: calc(var(--card) * 2.5);
+}
+
+.start-links {
+	margin-top: var(--space-150);
+	color: var(--muted);
+	font-size: var(--label);
+
+	& a {
+		color: var(--ink);
+		text-underline-offset: 0.2em;
+	}
+}
+
+.section-line code {
+	color: var(--ink);
+	font-size: var(--label);
+	overflow-wrap: anywhere;
+}
+
+/* == Why: the side-by-side and the paragraph == */
+.compare {
+	border-top: var(--border-width) solid var(--line-2);
+}
+
+.compare-head {
+	display: none;
+
+	@media (min-width: 1000px) {
+		display: grid;
+		grid-template-columns: calc(var(--space-100) * 7) repeat(2, minmax(0, 1fr));
+		gap: var(--space-300);
+		padding: var(--space-75) 0;
+		border-bottom: var(--border-width) solid var(--line);
+		color: var(--muted);
+		font-size: var(--label);
+	}
+}
+
+.compare-row {
+	display: grid;
+	gap: var(--space-100);
+	padding: var(--space-150) 0;
+	border-bottom: var(--border-width) solid var(--line);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: calc(var(--space-100) * 7) repeat(2, minmax(0, 1fr));
+		align-items: baseline;
+		gap: var(--space-300);
+	}
+}
+
+.compare-size {
+	color: var(--muted);
+	font-size: var(--label);
+	font-variant-numeric: tabular-nums;
+}
+
+.compare-cell {
+	min-width: 0;
+}
+
+.compare-label {
+	margin-bottom: var(--space-50);
+	color: var(--muted);
+	font-size: var(--small);
+
+	@media (min-width: 1000px) {
+		display: none;
+	}
+}
+
+.compare-sample {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 0.6em;
+	line-height: var(--lineheight-tight);
+
+	& .icon-inline {
+		margin-inline-end: 0.3em;
+	}
+}
+
+.compare-figures {
+	margin-top: var(--space-50);
+	color: var(--muted);
+	font-size: var(--small);
+	font-variant-numeric: tabular-nums;
+}
+
+/* the paragraph with a hairline at every line of text (24 px apart at 16 px text) */
+.rhythm {
+	max-width: var(--measure);
+	border-top: var(--border-width) solid var(--line-2);
+	background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--p) * var(--lineheight) - var(--border-width)), var(--line-2) calc(var(--p) * var(--lineheight) - var(--border-width)) calc(var(--p) * var(--lineheight)));
+}
+
+/* == Use: download, the table, the two placements == */
+.download {
+	display: grid;
+	gap: var(--space-150);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+	}
+}
+
+.download-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-50);
+}
+
+.table-wrap {
+	overflow-x: auto;
+}
+
+.size-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--label);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+
+	& th {
+		padding: var(--space-75) var(--space-100) var(--space-75) 0;
+		border-bottom: var(--border-width) solid var(--line-2);
+		color: var(--muted);
+		font-weight: var(--fontweight-small-text);
+		text-align: start;
+	}
+
+	& td {
+		padding: var(--space-75) var(--space-100) var(--space-75) 0;
+		border-bottom: var(--border-width) solid var(--line);
+	}
+
+	& code {
+		font-size: var(--small);
+	}
+}
+
+.placing {
+	display: grid;
+	gap: var(--space-300);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.placing-case {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-75);
+	min-width: 0;
+	padding-top: var(--space-75);
+	border-top: var(--border-width) solid var(--line-2);
+}
+
+.placing-example {
+	padding: var(--space-150) 0;
+}
+
+.way-title {
+	font-size: var(--h6);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+}
+
+.way-line {
+	color: var(--muted);
+	font-size: var(--label);
+
+	& code {
+		color: var(--ink);
+		font-size: var(--small);
+		overflow-wrap: anywhere;
+	}
+}
+
+
+/* == Footer: about, two lists of links, then the © and maker line == */
+.site-footer {
+	margin-top: var(--section-space);
+	padding-bottom: var(--space-400);
+	color: var(--muted);
+	font-size: var(--label);
+
+	& .container > * {
+		border-top: var(--border-width) solid var(--line-2);
+	}
+
+	& a {
+		color: var(--ink-2);
+		text-underline-offset: 0.2em;
+
+		&:hover {
+			color: var(--ink);
+		}
+	}
+}
+
+.footer-columns {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-200);
+	padding: var(--space-200) 0;
+
+	@media (min-width: 1000px) {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+	}
+}
+
+.footer-about {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-50);
+
+	@media (width < 1000px) {
+		grid-column: 1 / -1;
+	}
+}
+
+.footer-name {
+	color: var(--ink);
+	font-weight: var(--fontweight-small-text-bold);
+}
+
+.footer-links ul {
+	display: flex;
+	flex-direction: column;
+}
+
+.footer-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: calc(var(--space-button) - var(--space-50));
+	text-decoration: none;
+}
+
+.footer-bottom {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-25);
+	padding-top: var(--space-150);
+	font-size: var(--small);
+}
+
+
+/* == Motion: one quiet moment (the drawings cross-fade), none when asked for less == */
+@media (prefers-reduced-motion: reduce) {
+	.drawings,
+	.icon-cell {
+		transition: none;
+	}
+}
+
+/* generated by build-site.mjs from sizes.mjs */
+:root { --text: 16px; --icon: 20px; --drawing-line: 1.63; }
+.icon-inline.icon-text-12 { width: 16px; height: 16px; }
+.icon-inline:where(.icon-text-12) { vertical-align: 4px; margin-block: -8px; }
+.icon-inline.icon-text-14 { width: 18px; height: 18px; }
+.icon-inline:where(.icon-text-14) { vertical-align: 5px; margin-block: -9px; }
+.icon-inline.icon-text-16 { width: 20px; height: 20px; }
+.icon-inline:where(.icon-text-16) { vertical-align: 6px; margin-block: -10px; }
+.icon-inline.icon-text-20 { width: 24px; height: 24px; }
+.icon-inline:where(.icon-text-20) { vertical-align: 7px; margin-block: -12px; }
+.icon-inline.icon-text-24 { width: 30px; height: 30px; }
+.icon-inline:where(.icon-text-24) { vertical-align: 9px; margin-block: -15px; }
+.icon-inline.icon-text-32 { width: 40px; height: 40px; }
+.icon-inline:where(.icon-text-32) { vertical-align: 12px; margin-block: -20px; }
+.icon-inline.icon-text-40 { width: 50px; height: 50px; }
+.icon-inline:where(.icon-text-40) { vertical-align: 15px; margin-block: -25px; }
+.icon-inline.icon-text-48 { width: 60px; height: 60px; }
+.icon-inline:where(.icon-text-48) { vertical-align: 18px; margin-block: -30px; }
+.icon-inline.icon-text-64 { width: 80px; height: 80px; }
+.icon-inline:where(.icon-text-64) { vertical-align: 24px; margin-block: -40px; }
+.opening-title .icon-inline.icon-inline { width: 50px; height: 50px; vertical-align: 15px; margin-block: -25px; }
+@media (min-width: 500px) { .opening-title .icon-inline.icon-inline { width: 60px; height: 60px; vertical-align: 18px; margin-block: -30px; } }
+@media (min-width: 1000px) { .opening-title .icon-inline.icon-inline { width: 80px; height: 80px; vertical-align: 24px; margin-block: -40px; } }
+.icon.drawing-small { --line: 1.65; }
+.icon.drawing-medium { --line: 1.63; }
+.icon.drawing-large { --line: 1.32; }
+.icon.line-small { --line: 1.65; }
+.icon.line-medium { --line: 1.63; }
+.icon.line-medium-light { --line: 1.32; }
+.icon.line-large { --line: 1.32; }
+.text-20, .text-24, .text-32, .text-40, .text-48, .text-64 { font-weight: var(--fontweight-large-text); }
+.icon .icon-dot { stroke-width: calc(var(--line) * 1.8); }
+.icon .icon-dot-large { stroke-width: calc(var(--line) * 2.4); }
+.icon-size-16 { width: 16px; height: 16px; }
+:root:has(#size-12:checked) { --text: 12px; --icon: 16px; --drawing-line: 1.65; }
+:root:has(#size-12:checked) .icon-switching.serves-small { display: block; }
+.icon-size-18 { width: 18px; height: 18px; }
+:root:has(#size-14:checked) { --text: 14px; --icon: 18px; --drawing-line: 1.65; }
+:root:has(#size-14:checked) .icon-switching.serves-small { display: block; }
+.icon-size-20 { width: 20px; height: 20px; }
+:root:has(#size-16:checked) { --text: 16px; --icon: 20px; --drawing-line: 1.63; }
+:root:has(#size-16:checked) .icon-switching.serves-medium { display: block; }
+.icon-size-24 { width: 24px; height: 24px; }
+:root:has(#size-20:checked) { --text: 20px; --icon: 24px; --drawing-line: 1.32; }
+:root:has(#size-20:checked) .icon-switching.serves-medium { display: block; }
+.icon-size-30 { width: 30px; height: 30px; }
+:root:has(#size-24:checked) { --text: 24px; --icon: 30px; --drawing-line: 1.32; }
+:root:has(#size-24:checked) .icon-switching.serves-medium { display: block; }
+.icon-size-40 { width: 40px; height: 40px; }
+:root:has(#size-32:checked) { --text: 32px; --icon: 40px; --drawing-line: 1.32; }
+:root:has(#size-32:checked) .icon-switching.serves-large { display: block; }
+.icon-size-50 { width: 50px; height: 50px; }
+:root:has(#size-40:checked) { --text: 40px; --icon: 50px; --drawing-line: 1.32; }
+:root:has(#size-40:checked) .icon-switching.serves-large { display: block; }
+.icon-size-60 { width: 60px; height: 60px; }
+:root:has(#size-48:checked) { --text: 48px; --icon: 60px; --drawing-line: 1.32; }
+:root:has(#size-48:checked) .icon-switching.serves-large { display: block; }
+.icon-size-80 { width: 80px; height: 80px; }
+:root:has(#size-64:checked) { --text: 64px; --icon: 80px; --drawing-line: 1.32; }
+:root:has(#size-64:checked) .icon-switching.serves-large { display: block; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the content</a>
+<!-- Header: name, navigation, theme -->
+<header class="site-header">
+	<div class="site-header-inner container">
+		<a class="site-name" href="index.html">Mako icons <span class="site-version">0.3.0</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<ul>
+				<li><a href="index.html">Icons</a></li>
+				<li><a href="why.html" aria-current="page">Why</a></li>
+				<li><a href="use.html">Use</a></li>
+				<li><a href="licence.html">Licence</a></li>
+				<li><a href="https://github.com/MarioWindsor/mako-icons">GitHub</a></li>
+			</ul>
+		</nav>
+		<fieldset class="theme-switch"><legend class="visually-hidden">Theme</legend><input class="control" type="radio" name="theme" id="theme-auto" value="auto" aria-label="Auto: follow the system" checked><label for="theme-auto" title="Auto: follow the system"><svg class="icon icon-size-16 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="monitor" data-drawing="small" data-set="small"><path d="M7 3L17 3C21 3 22 4 22 8L22 12C22 16 21 17 17 17L7 17C3 17 2 16 2 12L2 8C2 4 3 3 7 3Z"/><path d="M8 21H16M12 17V21"/></svg></label><input class="control" type="radio" name="theme" id="theme-light" value="light" aria-label="Light"><label for="theme-light" title="Light"><svg class="icon icon-size-16 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="sun" data-drawing="small" data-set="small"><circle cx="12" cy="12" r="4"/><path d="M12 4.75L12 2.25M17.13 6.87L18.89 5.11M19.25 12L21.75 12M17.13 17.13L18.89 18.89M12 19.25L12 21.75M6.87 17.13L5.11 18.89M4.75 12L2.25 12M6.87 6.87L5.11 5.11"/></svg></label><input class="control" type="radio" name="theme" id="theme-dark" value="dark" aria-label="Dark"><label for="theme-dark" title="Dark"><svg class="icon icon-size-16 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="moon" data-drawing="small" data-set="small"><path d="M20.96 12.9A9 9 0 1 1 11.1 3.04A7 7 0 0 0 20.96 12.9Z"/></svg></label></fieldset>
+	</div>
+</header>
+<!-- END: Header -->
+<main id="main">
+<!-- Why -->
+<section class="page-head container" aria-labelledby="page-title">
+	<h1 class="page-title" id="page-title">Why Mako icons</h1>
+	<p class="page-lead">Drawn for the text they sit beside, not drawn once and scaled.</p>
+</section>
+
+<section class="section container" aria-labelledby="idea-title">
+	<div class="prose">
+		<h2 class="prose-title" id="idea-title">The idea</h2>
+		<p>A common way to make line icons: draw each one once on a 24 px grid, with one stroke, and scale it to every size. The drawing is the same at 12 px and at 64 px, and its line grows and shrinks with it, whatever the letters beside it do.</p>
+		<p>Mako icons is drawn for text:</p>
+		<ul class="prose-list">
+			<li><strong>One icon size for each text size.</strong> About 1.25 times the text size, rounded to an even number of pixels: 12 px text gets a 16 px icon, 64 px text an 80 px icon.</li>
+			<li><strong>Lines as thick as the letters.</strong> The stem of the text beside it, at the weight it is set in: 400 up to 16 px, 300 from 20 px.</li>
+			<li><strong>Three levels of detail.</strong> Fewer parts when small, more when large. The outline stays the same.</li>
+			<li><strong>Centred on the capitals.</strong> In running text the icon sits where a capital letter sits, and the line does not get taller.</li>
+			<li><strong>An even number of pixels.</strong> Every icon size is even, 16 to 80, so the icon’s box lands on whole pixels on ordinary and sharp screens.</li>
+		</ul>
+	</div>
+</section>
+
+<section class="section container" aria-labelledby="compare-title">
+	<div class="section-head">
+		<h2 class="section-title" id="compare-title">Side by side</h2>
+		<p class="section-line">The same words and the same icon box at four text sizes. Left: our own 0.2.0 drawing, one drawing with a 1.5 line on the grid, scaled. Right: Mako icons 0.3.0. Under each, the icon’s line and the letters’ stem in pixels.</p>
+	</div>
+	<div class="compare"><div class="compare-head" aria-hidden="true"><span></span><span>One drawing, scaled (0.2.0)</span><span>Mako icons 0.3.0</span></div><div class="compare-row"><p class="compare-size">12 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (0.2.0)</p><p class="compare-sample text-12"><span class="compare-pair"><svg class="icon icon-inline icon-text-12 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-12 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M8 5L16 5C20 5 21 6 21 10L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 10C3 6 4 5 8 5Z"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>Today</span></p><p class="compare-figures">line 1.00 px · letters 1.07 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako icons 0.3.0</p><p class="compare-sample text-12"><span class="compare-pair"><svg class="icon icon-inline icon-text-12 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path fill="currentColor" d="M10.25 21V18.25A1.75 1.75 0 0 1 13.75 18.25V21Z"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-12 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z"/><path d="M3 9H21M8 2V6M16 2V6"/></svg>Today</span></p><p class="compare-figures">line 1.10 px · letters 1.07 px · small drawing</p></div></div><div class="compare-row"><p class="compare-size">16 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (0.2.0)</p><p class="compare-sample text-16"><span class="compare-pair"><svg class="icon icon-inline icon-text-16 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-16 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M8 5L16 5C20 5 21 6 21 10L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 10C3 6 4 5 8 5Z"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>Today</span></p><p class="compare-figures">line 1.25 px · letters 1.36 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako icons 0.3.0</p><p class="compare-sample text-16"><span class="compare-pair"><svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z"/><path d="M3 9H21M8 2V6M16 2V6"/><path fill="currentColor" d="M16.5 16.15L16.7 16.15C17.26 16.15 17.4 16.29 17.4 16.85L17.4 17.05C17.4 17.61 17.26 17.75 16.7 17.75L16.5 17.75C15.94 17.75 15.8 17.61 15.8 17.05L15.8 16.85C15.8 16.29 15.94 16.15 16.5 16.15Z"/></svg>Today</span></p><p class="compare-figures">line 1.36 px · letters 1.36 px · medium drawing</p></div></div><div class="compare-row"><p class="compare-size">32 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (0.2.0)</p><p class="compare-sample text-32"><span class="compare-pair"><svg class="icon icon-inline icon-text-32 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span></p><p class="compare-figures">line 2.50 px · letters 2.20 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako icons 0.3.0</p><p class="compare-sample text-32"><span class="compare-pair"><svg class="icon icon-inline icon-text-32 drawing-large line-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/><path d="M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26"/></svg>Home</span></p><p class="compare-figures">line 2.20 px · letters 2.20 px · large drawing</p></div></div><div class="compare-row"><p class="compare-size">64 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (0.2.0)</p><p class="compare-sample text-64"><span class="compare-pair"><svg class="icon icon-inline icon-text-64 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span></p><p class="compare-figures">line 5.00 px · letters 4.39 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako icons 0.3.0</p><p class="compare-sample text-64"><span class="compare-pair"><svg class="icon icon-inline icon-text-64 drawing-large line-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/><path d="M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26"/></svg>Home</span></p><p class="compare-figures">line 4.40 px · letters 4.39 px · large drawing</p></div></div></div>
+</section>
+
+<section class="section container" aria-labelledby="rhythm-title">
+	<div class="section-head">
+		<h2 class="section-title" id="rhythm-title">In a paragraph</h2>
+		<p class="section-line">The faint lines mark each line of text, 24 px apart. The icons sit inside them; no line gets taller.</p>
+	</div>
+	<p class="rhythm">Your next visit <svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="calendar" data-drawing="medium" data-set="medium"><path d="M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z"/><path d="M3 9H21M8 2V6M16 2V6"/><path fill="currentColor" d="M16.5 16.15L16.7 16.15C17.26 16.15 17.4 16.29 17.4 16.85L17.4 17.05C17.4 17.61 17.26 17.75 16.7 17.75L16.5 17.75C15.94 17.75 15.8 17.61 15.8 17.05L15.8 16.85C15.8 16.29 15.94 16.15 16.5 16.15Z"/></svg> is on Tuesday at 10:00. Bring your notes <svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="file" data-drawing="medium" data-set="medium"><path d="M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2"/><path d="M13 2L13 6C13 8.4 13.6 9 16 9L20 9"/><path d="M8 13H16M8 17H13"/></svg> and last month’s invoice <svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="receipt" data-drawing="medium" data-set="medium"><path d="M5 21L5 6C5 3.6 5.6 3 8 3L16 3C18.4 3 19 3.6 19 6L19 21L15.5 19L12 21L8.5 19L5 21Z"/><path d="M9 8H15M9 12H15"/></svg>. We send a reminder <svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="bell" data-drawing="medium" data-set="medium"><path d="M12 4C15.9 4 18.5 6.5 18.5 10.2V12.6C18.5 14.3 19.05 15.2 19.9 15.75C20.75 16.3 20.65 17.25 19.7 17.25H4.3C3.35 17.25 3.25 16.3 4.1 15.75C4.95 15.2 5.5 14.3 5.5 12.6V10.2C5.5 6.5 8.1 4 12 4ZM12 2V4"/><path fill="currentColor" d="M13.5 20.4A1.5 1.1 0 0 1 10.5 20.4Z"/></svg> the day before, and you can change the time <svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="clock" data-drawing="medium" data-set="medium"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12L15.03 13.75"/></svg> from the same link.</p>
+</section>
+
+<section class="section container" aria-labelledby="suits-title">
+	<div class="columns">
+		<div class="prose">
+			<h2 class="prose-title" id="suits-title">Who it suits</h2>
+			<ul class="prose-list">
+				<li>Product and SaaS interfaces set in the system font.</li>
+				<li>Plain HTML and CSS: one stylesheet, or SVG files you copy. No build step, no JavaScript, no font file.</li>
+				<li>Anyone who wants icons and text on one scale.</li>
+			</ul>
+		</div>
+		<div class="prose">
+			<h2 class="prose-title" id="limits-title">Honest limits</h2>
+			<ul class="prose-list">
+				<li>115 icons, aimed at product interfaces: navigation, actions, status, scheduling, money, messages and files. Not a library of thousands.</li>
+				<li>The line was measured on San Francisco, Apple’s system font. Segoe UI and Roboto have slightly different stems, so there the match is close, not exact.</li>
+				<li>It is young: version 0.3.0. It has not yet been checked in Safari or on Windows and Android screens.</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="section container" aria-labelledby="maker-title">
+	<div class="prose">
+		<h2 class="prose-title" id="maker-title">Who made it</h2>
+		<p><a href="https://mariowindsor.com">Mario Windsor &amp; Co</a> drew Mako icons for its own product interfaces and shares them under the MIT licence, so others can use them too.</p>
+	</div>
+</section>
+<!-- END: Why -->
+</main>
+<!-- Footer -->
+<footer class="site-footer">
+	<div class="container">
+		<div class="footer-columns">
+			<div class="footer-about">
+				<p class="footer-name">Mako icons <span class="site-version">0.3.0</span></p>
+				<p>115 line icons drawn for text.</p>
+				<p><a href="mailto:hello@mariowindsor.com">hello@mariowindsor.com</a></p>
+				<p><a href="https://mariowindsor.com">More from Mario Windsor &amp; Co</a></p>
+			</div>
+			<nav class="footer-links" aria-label="Site">
+				<ul>
+					<li><a href="index.html">Icons</a></li>
+					<li><a href="why.html">Why</a></li>
+					<li><a href="use.html">Use</a></li>
+					<li><a href="changelog.html">Changelog</a></li>
+				</ul>
+			</nav>
+			<nav class="footer-links" aria-label="Licence and source">
+				<ul>
+					<li><a href="licence.html">Licence</a></li>
+					<li><a href="privacy.html">Privacy</a></li>
+					<li><a href="terms.html">Terms</a></li>
+					<li><a href="https://github.com/MarioWindsor/mako-icons">GitHub</a></li>
+				</ul>
+			</nav>
+		</div>
+		<div class="footer-bottom">
+			<p>© 2026 Mario Windsor &amp; Co · <a href="licence.html">MIT licence</a> · Made by <a href="https://mariowindsor.com">Mario Windsor &amp; Co</a></p>
+			<p>WhatsApp is a trademark of its owner. Its mark is shown in its owner’s shape and is not covered by the MIT licence.</p>
+		</div>
+	</div>
+</footer>
+<!-- END: Footer -->
+<p class="visually-hidden" id="copy-status" aria-live="polite"></p>
+<script>/* ==========================================================================
+ * page/site.js: the script every page shares (0.3.0, 16 Dec 2026). Inlined at the end of the body.
+ * Without it every page still works: the theme switch is radio inputs read by CSS, code can be selected.
+ * With it: the theme choice is remembered (early.js applies it before the first paint on the next page),
+ * and Copy buttons appear beside code. window.MakoPage.copy is shared with home.js.
+ * ========================================================================== */
+(function () {
+	var STORAGE_KEY = 'mako-icons-theme';
+
+	/* ---------- theme ---------- */
+
+	function setupTheme() {
+		var saved = null;
+		try {
+			saved = window.localStorage.getItem(STORAGE_KEY);
+		} catch (error) {
+			saved = null;
+		}
+		if (saved === 'light' || saved === 'dark') {
+			document.getElementById('theme-' + saved).checked = true;
+		}
+		var inputs = document.querySelectorAll('input[name="theme"]');
+		for (var i = 0; i < inputs.length; i++) {
+			inputs[i].addEventListener('change', applyTheme);
+		}
+	}
+
+	function applyTheme(event) {
+		var value = event.currentTarget.value;
+		var root = document.documentElement;
+		root.classList.remove('theme-light');
+		root.classList.remove('theme-dark');
+		if (value === 'light' || value === 'dark') {
+			root.classList.add('theme-' + value);
+		}
+		try {
+			if (value === 'auto') {
+				window.localStorage.removeItem(STORAGE_KEY);
+			} else {
+				window.localStorage.setItem(STORAGE_KEY, value);
+			}
+		} catch (error) {
+			/* private mode: the choice lasts for this page only */
+		}
+	}
+
+	/* ---------- copy, with "Copied" shown on the button and read out once ---------- */
+
+	function copyText(text, button) {
+		function done() {
+			var label = button.getAttribute('data-label') || button.textContent;
+			button.setAttribute('data-label', label);
+			button.textContent = 'Copied';
+			button.classList.add('is-copied');
+			var status = document.getElementById('copy-status');
+			if (status) {
+				status.textContent = 'Copied';
+			}
+			window.setTimeout(function () {
+				button.textContent = label;
+				button.classList.remove('is-copied');
+				if (status) {
+					status.textContent = '';
+				}
+			}, 1600);
+		}
+		if (navigator.clipboard && window.isSecureContext) {
+			navigator.clipboard.writeText(text).then(done, function () {
+				fallbackCopy(text);
+				done();
+			});
+			return;
+		}
+		fallbackCopy(text);
+		done();
+	}
+
+	function fallbackCopy(text) {
+		var area = document.createElement('textarea');
+		area.value = text;
+		area.setAttribute('readonly', '');
+		area.className = 'visually-hidden';
+		document.body.appendChild(area);
+		area.select();
+		try {
+			document.execCommand('copy');
+		} catch (error) {
+			/* nothing more to try: the text is still selectable on the page */
+		}
+		document.body.removeChild(area);
+	}
+
+	function setupCopyButtons() {
+		var buttons = document.querySelectorAll('.copy-button');
+		for (var b = 0; b < buttons.length; b++) {
+			buttons[b].hidden = false;
+			buttons[b].addEventListener('click', function (event) {
+				var button = event.currentTarget;
+				copyText(button.parentNode.querySelector('code').textContent, button);
+			});
+		}
+	}
+
+	window.MakoPage = { copy: copyText };
+	setupTheme();
+	setupCopyButtons();
+})();</script>
+</body>
+</html>

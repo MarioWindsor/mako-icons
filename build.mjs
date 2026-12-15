@@ -7,9 +7,10 @@
  *   dist/mako-icons.svg                one sprite: "<name>-small", "<name>", "<name>-medium-light", "<name>-large"
  *   dist/mako-icons.css                mask classes in the text colour; per text size an even px icon
  *   dist/mako-icons.json               version, lines, the nine sizes, the file sets (which icons have their own drawing), groups
- *   dist/index.html                    the public page (build-preview.mjs)
+ *   dist/*.html, og.png, favicons,     the public site, LICENSE and the zip of all svgs (build-site.mjs, last)
+ *     LICENSE, mako-icons-<v>.zip
  *   dist/test-cdn.html                 a check page that uses only mako-icons.css
- *   dist/_headers                      CORS, nosniff, noindex, cache
+ *   dist/_headers                      CORS for the icon files, nosniff, cache; test-cdn.html not indexed
  * Every folder holds every icon, so a product never needs to know which icons have their own drawing.
  * The line is part of each file and scales with the icon (sizes.mjs, svg-file.mjs). Dots 1.8 / 2.4 x.
  * Run: node build.mjs
@@ -17,7 +18,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import vm from 'node:vm';
-import { previewHtml } from './build-preview.mjs';
+import { buildSite } from './build-site.mjs';
 import { LINES, DOT, DOT_LARGE, SIZES, FILE_SETS, linePx, fileSet, textsOf, inlineVerticalAlign, inlineMargin } from './sizes.mjs';
 import { svgAttributes, svgInner, writeTree, markupFor } from './svg-file.mjs';
 
@@ -133,9 +134,6 @@ writeFileSync(DIST + 'mako-icons.json', JSON.stringify({
 	small: UP_TO
 }, null, '\t') + '\n');
 
-/* the preview page */
-writeFileSync(DIST + 'index.html', previewHtml());
-
 /* the CDN check page: only mako-icons.css */
 var testNames = ['calendar', 'calendar-clock', 'house', 'user', 'mail', 'bell', 'trash', 'settings', 'qr-code', 'whatsapp'];
 var test = [];
@@ -163,6 +161,8 @@ var headers = [
 	'/*',
 	'  Access-Control-Allow-Origin: *',
 	'  X-Content-Type-Options: nosniff',
+	'',
+	'/test-cdn.html',
 	'  X-Robots-Tag: noindex',
 	'',
 	'/svg/*',
@@ -179,5 +179,7 @@ var headers = [
 	''
 ];
 writeFileSync(DIST + '_headers', headers.join('\n'));
+
+buildSite(DIST);
 
 console.log('dist written: version', VERSION, '| svg', names.length, 'x', FILE_SETS.length, 'sets (own small ' + Object.keys(SMALL).length + ', own large ' + Object.keys(LARGE).length + ') | symbols', names.length * FILE_SETS.length, '| lines', JSON.stringify(LINES));

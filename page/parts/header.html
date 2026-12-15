@@ -1,0 +1,17 @@
+<!-- Header: name, navigation, theme -->
+<header class="site-header">
+	<div class="site-header-inner container">
+		<a class="site-name" href="index.html">Mako icons <span class="site-version">{{value version}}</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<ul>
+				<li><a href="index.html"{{current icons}}>Icons</a></li>
+				<li><a href="why.html"{{current why}}>Why</a></li>
+				<li><a href="use.html"{{current use}}>Use</a></li>
+				<li><a href="licence.html"{{current licence}}>Licence</a></li>
+				<li><a href="{{value repository}}">GitHub</a></li>
+			</ul>
+		</nav>
+		{{slot theme}}
+	</div>
+</header>
+<!-- END: Header -->

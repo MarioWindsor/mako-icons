@@ -1,0 +1,65 @@
+<!-- Why -->
+<section class="page-head container" aria-labelledby="page-title">
+	<h1 class="page-title" id="page-title">Why Mako icons</h1>
+	<p class="page-lead">Drawn for the text they sit beside, not drawn once and scaled.</p>
+</section>
+
+<section class="section container" aria-labelledby="idea-title">
+	<div class="prose">
+		<h2 class="prose-title" id="idea-title">The idea</h2>
+		<p>A common way to make line icons: draw each one once on a 24 px grid, with one stroke, and scale it to every size. The drawing is the same at 12 px and at 64 px, and its line grows and shrinks with it, whatever the letters beside it do.</p>
+		<p>Mako icons is drawn for text:</p>
+		<ul class="prose-list">
+			<li><strong>One icon size for each text size.</strong> About 1.25 times the text size, rounded to an even number of pixels: 12 px text gets a 16 px icon, 64 px text an 80 px icon.</li>
+			<li><strong>Lines as thick as the letters.</strong> The stem of the text beside it, at the weight it is set in: 400 up to 16 px, 300 from 20 px.</li>
+			<li><strong>Three levels of detail.</strong> Fewer parts when small, more when large. The outline stays the same.</li>
+			<li><strong>Centred on the capitals.</strong> In running text the icon sits where a capital letter sits, and the line does not get taller.</li>
+			<li><strong>An even number of pixels.</strong> Every icon size is even, 16 to 80, so the icon’s box lands on whole pixels on ordinary and sharp screens.</li>
+		</ul>
+	</div>
+</section>
+
+<section class="section container" aria-labelledby="compare-title">
+	<div class="section-head">
+		<h2 class="section-title" id="compare-title">Side by side</h2>
+		<p class="section-line">The same words and the same icon box at four text sizes. Left: our own 0.2.0 drawing, one drawing with a 1.5 line on the grid, scaled. Right: Mako icons 0.3.0. Under each, the icon’s line and the letters’ stem in pixels.</p>
+	</div>
+	{{slot compare}}
+</section>
+
+<section class="section container" aria-labelledby="rhythm-title">
+	<div class="section-head">
+		<h2 class="section-title" id="rhythm-title">In a paragraph</h2>
+		<p class="section-line">The faint lines mark each line of text, 24 px apart. The icons sit inside them; no line gets taller.</p>
+	</div>
+	<p class="rhythm">Your next visit {{inline calendar 16}} is on Tuesday at 10:00. Bring your notes {{inline file 16}} and last month’s invoice {{inline receipt 16}}. We send a reminder {{inline bell 16}} the day before, and you can change the time {{inline clock 16}} from the same link.</p>
+</section>
+
+<section class="section container" aria-labelledby="suits-title">
+	<div class="columns">
+		<div class="prose">
+			<h2 class="prose-title" id="suits-title">Who it suits</h2>
+			<ul class="prose-list">
+				<li>Product and SaaS interfaces set in the system font.</li>
+				<li>Plain HTML and CSS: one stylesheet, or SVG files you copy. No build step, no JavaScript, no font file.</li>
+				<li>Anyone who wants icons and text on one scale.</li>
+			</ul>
+		</div>
+		<div class="prose">
+			<h2 class="prose-title" id="limits-title">Honest limits</h2>
+			<ul class="prose-list">
+				<li>{{value count}} icons, aimed at product interfaces: navigation, actions, status, scheduling, money, messages and files. Not a library of thousands.</li>
+				<li>The line was measured on San Francisco, Apple’s system font. Segoe UI and Roboto have slightly different stems, so there the match is close, not exact.</li>
+				<li>It is young: version {{value version}}. It has not yet been checked in Safari or on Windows and Android screens.</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="section container" aria-labelledby="maker-title">
+	<div class="prose">
+		<h2 class="prose-title" id="maker-title">Who made it</h2>
+		<p><a href="{{value maker-url}}">{{value maker}}</a> drew Mako icons for its own product interfaces and shares them under the MIT licence, so others can use them too.</p>
+	</div>
+</section>
+<!-- END: Why -->

@@ -1,6 +1,8 @@
 /*
   Access-Control-Allow-Origin: *
   X-Content-Type-Options: nosniff
+
+/test-cdn.html
   X-Robots-Tag: noindex
 
 /svg/*

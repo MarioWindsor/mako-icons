@@ -1,49 +1,12 @@
 /* ==========================================================================
- * page/page.js: the public page's script (0.3.0, 16 Dec 2026). Inlined at the end of the body.
- * Without it the page still works: the theme and the sizes are radio inputs read by CSS, the scale
- * shows the default icon, the grid's icons link to their files, the code can be selected.
- * With it: the theme is remembered, the picker, the search, the icon dialog, copy buttons.
+ * page/home.js: the Icons page's script (0.3.0, 16 Dec 2026). Inlined after site.js, home page only.
+ * Without it the page still works: the sizes are radio inputs read by CSS, the scale shows the default
+ * icon, the grid's icons link to their files.
+ * With it: the picker, the search, the icon dialog.
  * ========================================================================== */
 (function () {
 	var data = JSON.parse(document.getElementById('page-data').textContent);
 	var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-	/* ---------- theme: remembered, applied as a class (early.js applies it before the first paint) ---------- */
-
-	function setupTheme() {
-		var saved = null;
-		try {
-			saved = window.localStorage.getItem('mako-icons-theme');
-		} catch (error) {
-			saved = null;
-		}
-		if (saved === 'light' || saved === 'dark') {
-			document.getElementById('theme-' + saved).checked = true;
-		}
-		var inputs = document.querySelectorAll('input[name="theme"]');
-		for (var i = 0; i < inputs.length; i++) {
-			inputs[i].addEventListener('change', applyTheme);
-		}
-	}
-
-	function applyTheme(event) {
-		var value = event.currentTarget.value;
-		var root = document.documentElement;
-		root.classList.remove('theme-light');
-		root.classList.remove('theme-dark');
-		if (value === 'light' || value === 'dark') {
-			root.classList.add('theme-' + value);
-		}
-		try {
-			if (value === 'auto') {
-				window.localStorage.removeItem('mako-icons-theme');
-			} else {
-				window.localStorage.setItem('mako-icons-theme', value);
-			}
-		} catch (error) {
-			/* private mode: the choice lasts for this visit only */
-		}
-	}
 
 	/* ---------- the picker: one icon in the nine rows and the three drawings ---------- */
 
@@ -92,10 +55,11 @@
 			showDrawings(drawings, pick);
 			return;
 		}
-		drawings.classList.add('is-changing');
+		var body = document.getElementById('drawings-body');
+		body.classList.add('is-changing');
 		window.setTimeout(function () {
 			showDrawings(drawings, pick);
-			drawings.classList.remove('is-changing');
+			body.classList.remove('is-changing');
 		}, 150);
 	}
 
@@ -130,6 +94,11 @@
 			var change = figures[i].querySelector('.drawing-change');
 			change.textContent = shown.caption;
 			change.classList.toggle('is-same', !shown.own);
+		}
+		var real = document.querySelectorAll('#drawings-real .real-sample');
+		for (var r = 0; r < real.length; r++) {
+			real[r].querySelector('svg').innerHTML = pick.drawings[real[r].getAttribute('data-drawing')].markup;
+			real[r].querySelector('.real-word').textContent = pick.word;
 		}
 		alignDrawings();
 	}
@@ -191,62 +160,7 @@
 		document.getElementById('icons-empty-query').textContent = value.trim();
 	}
 
-	/* ---------- copy ---------- */
-
-	function copyText(text, button) {
-		function done() {
-			var label = button.getAttribute('data-label') || button.textContent;
-			button.setAttribute('data-label', label);
-			button.textContent = 'Copied';
-			button.classList.add('is-copied');
-			var status = document.getElementById('detail-status');
-			if (status) {
-				status.textContent = 'Copied';
-			}
-			window.setTimeout(function () {
-				button.textContent = label;
-				button.classList.remove('is-copied');
-				if (status) {
-					status.textContent = '';
-				}
-			}, 1600);
-		}
-		if (navigator.clipboard && window.isSecureContext) {
-			navigator.clipboard.writeText(text).then(done, function () {
-				fallbackCopy(text);
-				done();
-			});
-			return;
-		}
-		fallbackCopy(text);
-		done();
-	}
-
-	function fallbackCopy(text) {
-		var area = document.createElement('textarea');
-		area.value = text;
-		area.setAttribute('readonly', '');
-		area.className = 'visually-hidden';
-		document.body.appendChild(area);
-		area.select();
-		try {
-			document.execCommand('copy');
-		} catch (error) {
-			/* nothing more to try: the text is still selectable on the page */
-		}
-		document.body.removeChild(area);
-	}
-
-	function setupCodeLines() {
-		var buttons = document.querySelectorAll('.copy-button');
-		for (var b = 0; b < buttons.length; b++) {
-			buttons[b].hidden = false;
-			buttons[b].addEventListener('click', function (event) {
-				var button = event.currentTarget;
-				copyText(button.parentNode.querySelector('code').textContent, button);
-			});
-		}
-	}
+	var copyText = window.MakoPage.copy;
 
 	/* ---------- the icon dialog ---------- */
 
@@ -305,9 +219,41 @@
 		return '<svg class="icon ' + classes + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
 	}
 
-	function humanName(name) {
+	/* an icon's name as words: "calendar-clock" reads "Calendar clock"; acronyms and brands from the map */
+	function displayName(name) {
+		if (data.displayNames[name]) {
+			return data.displayNames[name];
+		}
 		var words = name.replace(/-/g, ' ');
 		return words.charAt(0).toUpperCase() + words.slice(1);
+	}
+
+	function sizeFor(text) {
+		for (var i = 0; i < data.sizes.length; i++) {
+			if (data.sizes[i].text === text) {
+				return data.sizes[i];
+			}
+		}
+		return null;
+	}
+
+	/* each drawing at its real sizes beside the word, for the text sizes it serves */
+	function realSizes(cell, label) {
+		var html = '';
+		for (var g = 0; g < data.realSizes.length; g++) {
+			var group = data.realSizes[g];
+			var samples = '';
+			for (var t = 0; t < group.texts.length; t++) {
+				var size = sizeFor(group.texts[t]);
+				samples += '<span class="real-sample text-' + size.text + '">' + iconSvg(markupIn(cell, size.drawing), 'icon-inline icon-text-' + size.text + ' drawing-' + size.drawing + ' line-' + size.set) + escapeText(label) + '</span>';
+			}
+			html += '<div class="real-group" data-drawing="' + group.drawing + '"><p class="real-label"><span class="real-name">' + group.title + '</span> <span class="real-serves">' + data.serves[group.drawing] + (servesOwn(cell, group.drawing) ? '' : ' · same drawing as medium') + '</span></p><p class="real-samples">' + samples + '</p></div>';
+		}
+		return html;
+	}
+
+	function escapeText(text) {
+		return text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 	}
 
 	function visibleCells() {
@@ -325,19 +271,16 @@
 		var name = cell.getAttribute('data-name');
 		var size = currentSize();
 		var list = visibleCells();
-		document.getElementById('detail-name').textContent = name;
-		var sample = document.getElementById('detail-sample');
-		sample.className = 'detail-sample text-' + size.text;
-		sample.innerHTML = iconSvg(markupIn(cell, size.drawing), 'icon-inline icon-text-' + size.text + ' drawing-' + size.drawing + ' line-' + size.set) + '<span>' + humanName(name) + '</span>';
-		document.getElementById('detail-sample-figures').textContent = size.text + ' px text · ' + size.icon + ' px icon · ' + size.line + ' px line · ' + size.label;
+		var label = displayName(name);
+		document.getElementById('detail-name').textContent = label;
+		document.getElementById('detail-file-name').textContent = name;
+		document.getElementById('detail-real').innerHTML = realSizes(cell, label);
 		var drawings = ['small', 'medium', 'large'];
 		var html = '';
 		for (var d = 0; d < drawings.length; d++) {
-			var own = servesOwn(cell, drawings[d]);
 			html += '<figure class="detail-drawing" data-drawing="' + drawings[d] + '">' +
 				iconSvg(markupIn(cell, drawings[d]), 'detail-drawing-icon drawing-' + drawings[d]) +
-				'<figcaption><span class="detail-drawing-name">' + humanName(drawings[d]) + '</span>' +
-				'<span class="detail-drawing-serves">' + data.serves[drawings[d]] + (own ? '' : ' · same as medium') + '</span></figcaption>' +
+				'<figcaption class="detail-drawing-name">' + data.drawingNames[drawings[d]] + '</figcaption>' +
 				'<button class="button button-outline detail-copy-svg" type="button" data-drawing="' + drawings[d] + '">Copy SVG</button></figure>';
 		}
 		document.getElementById('detail-drawings').innerHTML = html;
@@ -346,6 +289,7 @@
 			copies[c].setAttribute('aria-label', 'Copy the ' + copies[c].getAttribute('data-drawing') + ' SVG of ' + name);
 			copies[c].addEventListener('click', copySvg);
 		}
+		document.getElementById('detail-size').textContent = size.text;
 		document.getElementById('detail-class').textContent = '<span class="mako-icon mako-icon-' + size.text + ' mako-icon-' + name + '"></span>';
 		var folder = data.folders[size.set];
 		document.getElementById('detail-file').textContent = data.host + folder + name + '.svg';
@@ -425,9 +369,7 @@
 		});
 	}
 
-	setupTheme();
 	setupPicker();
 	setupSearch();
-	setupCodeLines();
 	setupDialog();
 })();

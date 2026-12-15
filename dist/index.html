@@ -4,9 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Mako icons 0.3.0: icons that behave like type</title>
-<meta name="description" content="115 line icons for Mako SaaS. Each text size gets its own icon: about 1.25 times the text, rounded to an even pixel, drawn with the letters' own line.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23141414%22%20stroke-width%3D%221.63%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2.5%2011.5L9.76%205C11.55%203.4%2012.45%203.4%2014.24%205L21.5%2011.5%22%2F%3E%3Cpath%20d%3D%22M5%209.2L5%2017C5%2020.2%205.8%2021%209%2021L15%2021C18.2%2021%2019%2020.2%2019%2017L19%209.2%22%2F%3E%3Cpath%20d%3D%22M9.75%2021V17.25A2.25%202.25%200%200%201%2014.25%2017.25V21%22%2F%3E%3C%2Fsvg%3E">
+<title>Mako icons: line icons that sit in a line the way letters do</title>
+<meta name="description" content="Each text size gets its own icon: about 1.25 times the text size, rounded to an even number of pixels, with lines as thick as the letters beside it.">
+<link rel="canonical" href="https://mako-icons.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mako icons">
+<meta property="og:title" content="Mako icons: line icons that sit in a line the way letters do">
+<meta property="og:description" content="Each text size gets its own icon: about 1.25 times the text size, rounded to an even number of pixels, with lines as thick as the letters beside it.">
+<meta property="og:url" content="https://mako-icons.netlify.app/">
+<meta property="og:image" content="https://mako-icons.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Icons that sit in a line the way letters do. Mako icons, by Mario Windsor &amp; Co.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mako icons: line icons that sit in a line the way letters do">
+<meta name="twitter:description" content="Each text size gets its own icon: about 1.25 times the text size, rounded to an even number of pixels, with lines as thick as the letters beside it.">
+<meta name="twitter:image" content="https://mako-icons.netlify.app/og.png">
+<meta name="twitter:image:alt" content="Icons that sit in a line the way letters do. Mako icons, by Mario Windsor &amp; Co.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* page/early.js: runs in the head, before the first paint: the saved theme, so a forced theme never flashes. */
 (function () {
 	var saved = null;
@@ -522,34 +539,253 @@ code, pre {
 }
 
 
-/* == Top: name, version, theme == */
-.top {
-	display: flex;
+/* == Skip link: first on every page, seen only when it has focus == */
+.skip-link {
+	position: absolute;
+	top: var(--space-50);
+	left: var(--space-50);
+	z-index: 10;
+	padding: var(--space-50) var(--space-100);
+	border-radius: var(--radius);
+	background: var(--accent);
+	color: var(--on-accent);
+	font-size: var(--label);
+	font-weight: var(--fontweight-small-text-bold);
+	text-decoration: none;
+	translate: 0 calc(-100% - var(--space-200));
+
+	&:focus-visible {
+		translate: 0 0;
+	}
+}
+
+
+/* == Header: name, navigation, theme. One row from 1000px; below, the navigation takes its own row,
+      so it never needs a menu button == */
+.site-header-inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas: "name theme" "nav nav";
 	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-100);
-	padding-top: var(--space-100);
+	column-gap: var(--space-100);
+	padding-top: var(--space-75);
 
 	@media (min-width: 1000px) {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-areas: "name nav theme";
+		column-gap: var(--space-300);
 		padding-top: var(--space-150);
 	}
 }
 
-.top-name {
+.site-name {
+	grid-area: name;
+	justify-self: start;
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--space-button);
+	color: var(--ink);
 	font-size: var(--label);
 	font-weight: var(--fontweight-small-text-bold);
 	line-height: var(--lineheight-tight);
+	text-decoration: none;
 }
 
-.top-version {
+.site-version {
 	margin-inline-start: var(--space-25);
 	color: var(--muted);
 	font-weight: var(--fontweight-small-text);
 	font-variant-numeric: tabular-nums;
 }
 
-.theme-switch label {
-	padding: 0 var(--space-75);
+.site-nav {
+	grid-area: nav;
+	min-width: 0;
+
+	& ul {
+		display: flex;
+		flex-wrap: wrap;
+		margin-inline-start: calc(var(--space-50) * -1);
+	}
+
+	& a {
+		display: flex;
+		align-items: center;
+		min-height: var(--space-button);
+		padding: 0 var(--space-50);
+		color: var(--muted);
+		font-size: var(--label);
+		line-height: var(--lineheight-tight);
+		text-decoration: none;
+
+		&:hover {
+			color: var(--ink);
+		}
+
+		&[aria-current="page"] {
+			color: var(--ink);
+			font-weight: var(--fontweight-small-text-bold);
+		}
+	}
+
+	@media (min-width: 1000px) {
+		& ul {
+			margin-inline-start: 0;
+		}
+	}
+}
+
+/* the theme switch: Pomello's compact pill (24 px buttons, 4 px apart, a 16 px icon, a hairline round
+   it); the chosen one ringed in the site's ink */
+.theme-switch {
+	grid-area: theme;
+	display: inline-flex;
+	gap: var(--space-25);
+	margin: 0;
+	padding: var(--space-25);
+	border: var(--border-width) solid var(--line-2);
+	border-radius: var(--radius-round);
+
+	& label {
+		display: grid;
+		place-items: center;
+		width: var(--space-150);
+		height: var(--space-150);
+		border: var(--border-width) solid transparent;
+		border-radius: var(--radius-round);
+		color: var(--muted);
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+
+		&:hover {
+			color: var(--ink);
+		}
+	}
+
+	& input:checked + label {
+		border-color: var(--ink);
+		background: var(--panel);
+		color: var(--ink);
+	}
+
+	& input:focus-visible + label {
+		box-shadow: var(--focus-glow);
+	}
+}
+
+
+/* == Page heads and running text (Why, Use, Licence, Privacy, Terms, Changelog) == */
+.page-head {
+	padding-top: var(--space-400);
+
+	@media (min-width: 1000px) {
+		padding-top: calc(var(--space-400) * 1.5);
+	}
+}
+
+.page-title {
+	font-size: var(--h3);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+
+	@media (min-width: 1000px) {
+		font-size: var(--h1);
+	}
+}
+
+.page-lead {
+	max-width: var(--measure);
+	margin-top: var(--space-150);
+	color: var(--muted);
+	font-size: var(--h6);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+}
+
+.page-head + .section {
+	padding-top: var(--space-300);
+
+	@media (min-width: 1000px) {
+		padding-top: var(--space-400);
+	}
+}
+
+.prose {
+	max-width: var(--measure);
+
+	& p,
+	& ul {
+		margin-top: var(--space-100);
+	}
+
+	& a {
+		text-underline-offset: 0.2em;
+	}
+
+	& code {
+		font-size: var(--label);
+	}
+}
+
+.prose-title {
+	font-size: var(--h5);
+	font-weight: var(--fontweight-large-text);
+	line-height: var(--lineheight-tight);
+
+	&:not(:first-child) {
+		margin-top: var(--space-300);
+	}
+}
+
+.prose-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-75);
+
+	& li {
+		position: relative;
+		padding-inline-start: var(--space-150);
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: calc(var(--lineheight) * 0.5em - var(--border-width));
+			left: 0;
+			width: var(--space-75);
+			border-top: var(--border-width) solid var(--ink-soft);
+		}
+	}
+
+	& strong {
+		font-weight: var(--fontweight-small-text-bold);
+	}
+}
+
+.prose-note {
+	color: var(--muted);
+	font-size: var(--label);
+}
+
+.columns {
+	display: grid;
+	gap: var(--space-300);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-400);
+	}
+}
+
+.licence-text {
+	margin-top: var(--space-150);
+	padding-bottom: var(--space-150);
+	border-block: var(--border-width) solid var(--line-2);
+	font-size: var(--label);
+	line-height: var(--lineheight);
+
+	& p {
+		margin-top: var(--space-100);
+	}
 }
 
 
@@ -591,6 +827,7 @@ code, pre {
 }
 
 .opening-line {
+	font-weight: var(--fontweight-large-text);
 	max-width: var(--measure);
 	margin-top: var(--space-150);
 	color: var(--muted);
@@ -743,18 +980,83 @@ code, pre {
 
 
 /* == Three drawings == */
+.drawings-body {
+	transition: opacity var(--motion) var(--transition-ease, ease);
+
+	&.is-changing {
+		opacity: 0;
+	}
+}
+
+/* a small heading over each half: the real sizes, then the enlarged comparison */
+.drawings-label {
+	margin-bottom: var(--space-150);
+	color: var(--muted);
+	font-size: var(--label);
+	font-weight: var(--fontweight-small-text);
+	line-height: var(--lineheight-tight);
+
+	&:not(:first-child) {
+		margin-top: var(--space-400);
+	}
+}
+
+.drawings-real {
+	display: grid;
+	gap: var(--space-200);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-300);
+	}
+}
+
+.real-group {
+	min-width: 0;
+	padding-top: var(--space-75);
+	border-top: var(--border-width) solid var(--line-2);
+}
+
+.real-label {
+	line-height: var(--lineheight-tight);
+}
+
+.real-name {
+	font-size: var(--label);
+	font-weight: var(--fontweight-small-text-bold);
+}
+
+.real-serves {
+	margin-inline-start: var(--space-25);
+	color: var(--muted);
+	font-size: var(--small);
+}
+
+.real-samples {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-50) var(--space-200);
+	margin-top: var(--space-150);
+	line-height: var(--lineheight-tight);
+}
+
+.real-sample {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+
+	& .icon-inline {
+		margin-inline-end: 0.3em;
+	}
+}
+
 .drawings {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: var(--space-100);
-	transition: opacity var(--motion) var(--transition-ease, ease);
 
 	@media (min-width: 1000px) {
 		gap: var(--space-300);
-	}
-
-	&.is-changing {
-		opacity: 0;
 	}
 }
 
@@ -791,6 +1093,7 @@ code, pre {
 
 .drawing-name {
 	font-size: var(--h6);
+	font-weight: var(--fontweight-large-text);
 
 	@media (min-width: 1000px) {
 		font-size: var(--h5);
@@ -1009,12 +1312,21 @@ code, pre {
 	margin-top: calc(var(--space-50) * -1);
 }
 
-.detail-name {
+.detail-title {
 	min-width: 0;
+}
+
+.detail-name {
 	font-size: var(--h5);
-	font-weight: var(--fontweight-small-text);
+	font-weight: var(--fontweight-large-text);
 	line-height: var(--lineheight-tight);
 	overflow-wrap: anywhere;
+}
+
+.detail-file-name {
+	margin-top: var(--space-25);
+	color: var(--muted);
+	font-size: var(--small);
 }
 
 .detail-steps {
@@ -1023,30 +1335,30 @@ code, pre {
 	margin-inline-end: calc(var(--space-75) * -1);
 }
 
-.detail-sample {
+.detail-section-label {
 	margin-top: var(--space-200);
-	padding-bottom: var(--space-75);
-	border-bottom: var(--border-width) solid var(--line);
-	line-height: var(--lineheight-tight);
-	overflow-wrap: anywhere;
-
-	& .icon-inline {
-		margin-inline-end: 0.3em;
-	}
-}
-
-.detail-sample-figures {
-	margin-top: var(--space-50);
 	color: var(--muted);
 	font-size: var(--small);
-	font-variant-numeric: tabular-nums;
+	font-weight: var(--fontweight-small-text);
+	line-height: var(--lineheight-tight);
+}
+
+.detail-real {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-150);
+	margin-top: var(--space-75);
+
+	& .real-samples {
+		margin-top: var(--space-75);
+	}
 }
 
 .detail-drawings {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: var(--space-100);
-	margin-top: var(--space-200);
+	margin-top: var(--space-75);
 }
 
 .detail-drawing {
@@ -1123,6 +1435,7 @@ code, pre {
 }
 
 .rule-title {
+	font-weight: var(--fontweight-large-text);
 	font-size: var(--h6);
 	line-height: var(--lineheight-tight);
 
@@ -1387,6 +1700,7 @@ code, pre {
 }
 
 .empty-state-title {
+	font-weight: var(--fontweight-large-text);
 	font-size: var(--h6);
 	line-height: var(--lineheight-tight);
 }
@@ -1450,7 +1764,8 @@ code, pre {
 		padding: var(--space-200) 0;
 	}
 
-	& .code-line {
+	& .code-line,
+	& .way-code {
 		margin-top: var(--space-75);
 
 		@media (min-width: 1000px) {
@@ -1461,9 +1776,191 @@ code, pre {
 	}
 }
 
+.way-code {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-50);
+	min-width: 0;
+}
+
+/* == Home: the buttons under the opening, the one-line start == */
+.opening-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-50);
+	margin-top: var(--space-200);
+}
+
+.start-section .code-line {
+	max-width: calc(var(--card) * 2.5);
+}
+
+.start-links {
+	margin-top: var(--space-150);
+	color: var(--muted);
+	font-size: var(--label);
+
+	& a {
+		color: var(--ink);
+		text-underline-offset: 0.2em;
+	}
+}
+
+.section-line code {
+	color: var(--ink);
+	font-size: var(--label);
+	overflow-wrap: anywhere;
+}
+
+/* == Why: the side-by-side and the paragraph == */
+.compare {
+	border-top: var(--border-width) solid var(--line-2);
+}
+
+.compare-head {
+	display: none;
+
+	@media (min-width: 1000px) {
+		display: grid;
+		grid-template-columns: calc(var(--space-100) * 7) repeat(2, minmax(0, 1fr));
+		gap: var(--space-300);
+		padding: var(--space-75) 0;
+		border-bottom: var(--border-width) solid var(--line);
+		color: var(--muted);
+		font-size: var(--label);
+	}
+}
+
+.compare-row {
+	display: grid;
+	gap: var(--space-100);
+	padding: var(--space-150) 0;
+	border-bottom: var(--border-width) solid var(--line);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: calc(var(--space-100) * 7) repeat(2, minmax(0, 1fr));
+		align-items: baseline;
+		gap: var(--space-300);
+	}
+}
+
+.compare-size {
+	color: var(--muted);
+	font-size: var(--label);
+	font-variant-numeric: tabular-nums;
+}
+
+.compare-cell {
+	min-width: 0;
+}
+
+.compare-label {
+	margin-bottom: var(--space-50);
+	color: var(--muted);
+	font-size: var(--small);
+
+	@media (min-width: 1000px) {
+		display: none;
+	}
+}
+
+.compare-sample {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 0.6em;
+	line-height: var(--lineheight-tight);
+
+	& .icon-inline {
+		margin-inline-end: 0.3em;
+	}
+}
+
+.compare-figures {
+	margin-top: var(--space-50);
+	color: var(--muted);
+	font-size: var(--small);
+	font-variant-numeric: tabular-nums;
+}
+
+/* the paragraph with a hairline at every line of text (24 px apart at 16 px text) */
+.rhythm {
+	max-width: var(--measure);
+	border-top: var(--border-width) solid var(--line-2);
+	background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--p) * var(--lineheight) - var(--border-width)), var(--line-2) calc(var(--p) * var(--lineheight) - var(--border-width)) calc(var(--p) * var(--lineheight)));
+}
+
+/* == Use: download, the table, the two placements == */
+.download {
+	display: grid;
+	gap: var(--space-150);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+	}
+}
+
+.download-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-50);
+}
+
+.table-wrap {
+	overflow-x: auto;
+}
+
+.size-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--label);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+
+	& th {
+		padding: var(--space-75) var(--space-100) var(--space-75) 0;
+		border-bottom: var(--border-width) solid var(--line-2);
+		color: var(--muted);
+		font-weight: var(--fontweight-small-text);
+		text-align: start;
+	}
+
+	& td {
+		padding: var(--space-75) var(--space-100) var(--space-75) 0;
+		border-bottom: var(--border-width) solid var(--line);
+	}
+
+	& code {
+		font-size: var(--small);
+	}
+}
+
+.placing {
+	display: grid;
+	gap: var(--space-300);
+
+	@media (min-width: 1000px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.placing-case {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-75);
+	min-width: 0;
+	padding-top: var(--space-75);
+	border-top: var(--border-width) solid var(--line-2);
+}
+
+.placing-example {
+	padding: var(--space-150) 0;
+}
+
 .way-title {
 	font-size: var(--h6);
-	font-weight: var(--fontweight-small-text);
+	font-weight: var(--fontweight-large-text);
 	line-height: var(--lineheight-tight);
 }
 
@@ -1479,23 +1976,71 @@ code, pre {
 }
 
 
-/* == Footer == */
-.footer {
+/* == Footer: about, two lists of links, then the © and maker line == */
+.site-footer {
+	margin-top: var(--section-space);
+	padding-bottom: var(--space-400);
+	color: var(--muted);
+	font-size: var(--label);
+
+	& .container > * {
+		border-top: var(--border-width) solid var(--line-2);
+	}
+
+	& a {
+		color: var(--ink-2);
+		text-underline-offset: 0.2em;
+
+		&:hover {
+			color: var(--ink);
+		}
+	}
+}
+
+.footer-columns {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-200);
+	padding: var(--space-200) 0;
+
+	@media (min-width: 1000px) {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+	}
+}
+
+.footer-about {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-50);
+
+	@media (width < 1000px) {
+		grid-column: 1 / -1;
+	}
+}
+
+.footer-name {
+	color: var(--ink);
+	font-weight: var(--fontweight-small-text-bold);
+}
+
+.footer-links ul {
+	display: flex;
+	flex-direction: column;
+}
+
+.footer-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: calc(var(--space-button) - var(--space-50));
+	text-decoration: none;
+}
+
+.footer-bottom {
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-25);
-	margin-top: var(--section-space);
 	padding-top: var(--space-150);
-	padding-bottom: var(--space-400);
-	color: var(--muted);
 	font-size: var(--small);
-
-	&::before {
-		content: "";
-		display: block;
-		margin-bottom: var(--space-150);
-		border-top: var(--border-width) solid var(--line-2);
-	}
 }
 
 
@@ -1507,7 +2052,7 @@ code, pre {
 	}
 }
 
-/* generated by build-preview.mjs from sizes.mjs */
+/* generated by build-site.mjs from sizes.mjs */
 :root { --text: 16px; --icon: 20px; --drawing-line: 1.63; }
 .icon-inline.icon-text-12 { width: 16px; height: 16px; }
 .icon-inline:where(.icon-text-12) { vertical-align: 4px; margin-block: -8px; }
@@ -1537,7 +2082,7 @@ code, pre {
 .icon.line-medium { --line: 1.63; }
 .icon.line-medium-light { --line: 1.32; }
 .icon.line-large { --line: 1.32; }
-.scale-sample.text-20, .detail-sample.text-20, .scale-sample.text-24, .detail-sample.text-24, .scale-sample.text-32, .detail-sample.text-32, .scale-sample.text-40, .detail-sample.text-40, .scale-sample.text-48, .detail-sample.text-48, .scale-sample.text-64, .detail-sample.text-64 { font-weight: var(--fontweight-large-text); }
+.text-20, .text-24, .text-32, .text-40, .text-48, .text-64 { font-weight: var(--fontweight-large-text); }
 .icon .icon-dot { stroke-width: calc(var(--line) * 1.8); }
 .icon .icon-dot-large { stroke-width: calc(var(--line) * 2.4); }
 .icon-size-16 { width: 16px; height: 16px; }
@@ -1570,26 +2115,38 @@ code, pre {
 </style>
 </head>
 <body>
-<!-- Top: name, version, theme -->
-<header class="top container">
-	<p class="top-name">Mako icons <span class="top-version">0.3.0</span></p>
-	<fieldset class="segmented theme-switch"><legend class="visually-hidden">Theme</legend><input class="control" type="radio" name="theme" id="theme-auto" value="auto" checked><label for="theme-auto" title="Follow the system">Auto</label><input class="control" type="radio" name="theme" id="theme-light" value="light"><label for="theme-light">Light</label><input class="control" type="radio" name="theme" id="theme-dark" value="dark"><label for="theme-dark">Dark</label></fieldset>
+<a class="skip-link" href="#main">Skip to the content</a>
+<!-- Header: name, navigation, theme -->
+<header class="site-header">
+	<div class="site-header-inner container">
+		<a class="site-name" href="index.html">Mako icons <span class="site-version">0.3.0</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<ul>
+				<li><a href="index.html" aria-current="page">Icons</a></li>
+				<li><a href="why.html">Why</a></li>
+				<li><a href="use.html">Use</a></li>
+				<li><a href="licence.html">Licence</a></li>
+				<li><a href="https://github.com/MarioWindsor/mako-icons">GitHub</a></li>
+			</ul>
+		</nav>
+		<fieldset class="theme-switch"><legend class="visually-hidden">Theme</legend><input class="control" type="radio" name="theme" id="theme-auto" value="auto" aria-label="Auto: follow the system" checked><label for="theme-auto" title="Auto: follow the system"><svg class="icon icon-size-16 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="monitor" data-drawing="small" data-set="small"><path d="M7 3L17 3C21 3 22 4 22 8L22 12C22 16 21 17 17 17L7 17C3 17 2 16 2 12L2 8C2 4 3 3 7 3Z"/><path d="M8 21H16M12 17V21"/></svg></label><input class="control" type="radio" name="theme" id="theme-light" value="light" aria-label="Light"><label for="theme-light" title="Light"><svg class="icon icon-size-16 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="sun" data-drawing="small" data-set="small"><circle cx="12" cy="12" r="4"/><path d="M12 4.75L12 2.25M17.13 6.87L18.89 5.11M19.25 12L21.75 12M17.13 17.13L18.89 18.89M12 19.25L12 21.75M6.87 17.13L5.11 18.89M4.75 12L2.25 12M6.87 6.87L5.11 5.11"/></svg></label><input class="control" type="radio" name="theme" id="theme-dark" value="dark" aria-label="Dark"><label for="theme-dark" title="Dark"><svg class="icon icon-size-16 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="moon" data-drawing="small" data-set="small"><path d="M20.96 12.9A9 9 0 1 1 11.1 3.04A7 7 0 0 0 20.96 12.9Z"/></svg></label></fieldset>
+	</div>
 </header>
-<!-- END: Top -->
-
+<!-- END: Header -->
+<main id="main">
 <!-- Opening -->
 <section class="opening container" aria-labelledby="opening-title">
 	<h1 class="opening-title" id="opening-title"><span class="opening-phrase">Icons <svg class="icon icon-inline icon-text-64 drawing-large line-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="sparkle" data-drawing="large" data-set="large"><path d="M10.64 5.61C12.01 11.76 12.24 11.99 18.39 13.36C18.76 13.45 18.76 13.55 18.39 13.64C12.24 15.01 12.01 15.24 10.64 21.39C10.55 21.76 10.45 21.76 10.36 21.39C8.99 15.24 8.76 15.01 2.61 13.64C2.24 13.55 2.24 13.45 2.61 13.36C8.76 11.99 8.99 11.76 10.36 5.61C10.45 5.24 10.55 5.24 10.64 5.61Z"/><path fill="currentColor" stroke="none" d="M18.81 1.99C19.47 4.44 19.56 4.53 22.01 5.19C22.15 5.22 22.15 5.28 22.01 5.31C19.56 5.97 19.47 6.06 18.81 8.51C18.78 8.65 18.72 8.65 18.69 8.51C18.03 6.06 17.94 5.97 15.49 5.31C15.35 5.28 15.35 5.22 15.49 5.19C17.94 4.53 18.03 4.44 18.69 1.99C18.72 1.85 18.78 1.85 18.81 1.99ZM20.29 18.12C20.64 19.31 20.69 19.36 21.88 19.71C21.95 19.74 21.95 19.76 21.88 19.79C20.69 20.14 20.64 20.19 20.29 21.38C20.26 21.45 20.24 21.45 20.21 21.38C19.86 20.19 19.81 20.14 18.62 19.79C18.55 19.76 18.55 19.74 18.62 19.71C19.81 19.36 19.86 19.31 20.21 18.12C20.24 18.05 20.26 18.05 20.29 18.12Z"/></svg> that sit in a line <svg class="icon icon-inline icon-text-64 drawing-large line-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="house" data-drawing="large" data-set="large"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/><path d="M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26"/></svg></span> <span class="opening-phrase"><span class="opening-keep">the way letters</span> <svg class="icon icon-inline icon-text-64 drawing-large line-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="pencil" data-drawing="large" data-set="large"><path d="M4 20L6 15L17 4A2.12 2.12 0 0 1 20 7L9 18Z"/><path d="M6 15L9 18M14.5 6.5L17.5 9.5"/></svg> do.</span></h1>
-	<p class="opening-line">Each text size gets its own icon: about 1.25 times the text, rounded to an even pixel, drawn with the letters’ own line.</p>
+	<p class="opening-line">Each text size gets its own icon: about 1.25 times the text size, rounded to an even number of pixels, with lines as thick as the letters beside it.</p>
+	<p class="opening-links"><a class="button button-primary" href="use.html">Use them</a><a class="button button-quiet" href="why.html">Why they are different</a></p>
 </section>
 <!-- END: Opening -->
-<main>
 <!-- Scale: nine text sizes, one icon each -->
 <section class="section scale-section container" aria-labelledby="scale-title">
 	<div class="section-head scale-head">
 		<div>
 			<h2 class="section-title" id="scale-title">One icon for each text size</h2>
-			<p class="section-line">Icon about 1.25 × the text, an even pixel. Line = the letters’ stem. Three drawings.</p>
+			<p class="section-line">Icon about 1.25 × the text size, an even number of pixels. Lines as thick as the letters. Three drawings.</p>
 		</div>
 		<div class="picker" id="picker" role="group" aria-label="Icon shown in the scale and the drawings" hidden><button class="picker-button" type="button" data-pick="house" aria-pressed="true" title="house"><svg class="icon icon-size-20 drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/></svg><span class="visually-hidden">house</span></button><button class="picker-button" type="button" data-pick="calendar" aria-pressed="false" title="calendar"><svg class="icon icon-size-20 drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z"/><path d="M3 9H21M8 2V6M16 2V6"/><path fill="currentColor" d="M16.5 16.15L16.7 16.15C17.26 16.15 17.4 16.29 17.4 16.85L17.4 17.05C17.4 17.61 17.26 17.75 16.7 17.75L16.5 17.75C15.94 17.75 15.8 17.61 15.8 17.05L15.8 16.85C15.8 16.29 15.94 16.15 16.5 16.15Z"/></svg><span class="visually-hidden">calendar</span></button><button class="picker-button" type="button" data-pick="lock" aria-pressed="false" title="lock"><svg class="icon icon-size-20 drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 10L15 10C18.2 10 19 10.8 19 14L19 17C19 20.2 18.2 21 15 21L9 21C5.8 21 5 20.2 5 17L5 14C5 10.8 5.8 10 9 10Z"/><path d="M8 10V7A4 4 0 0 1 16 7V10"/><path d="M12 14.5V16.5"/></svg><span class="visually-hidden">lock</span></button><button class="picker-button" type="button" data-pick="trash" aria-pressed="false" title="trash"><svg class="icon icon-size-20 drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6.5H21M9 6.5L9 5C9 3.4 9.4 3 11 3L13 3C14.6 3 15 3.4 15 5L15 6.5"/><path d="M5 6.5L5.79 18.01C5.96 20.4 6.6 21 9 21L15 21C17.4 21 18.04 20.4 18.21 18.01L19 6.5"/><path d="M10 10.5V17M14 10.5V17"/></svg><span class="visually-hidden">trash</span></button><button class="picker-button" type="button" data-pick="clipboard" aria-pressed="false" title="clipboard"><svg class="icon icon-size-20 drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4L9 4C5 4 4 5 4 9L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9C20 5 19 4 15 4L15 4"/><path d="M11 2L13 2C14.6 2 15 2.4 15 4L15 5C15 6.6 14.6 7 13 7L11 7C9.4 7 9 6.6 9 5L9 4C9 2.4 9.4 2 11 2Z"/><path d="M8.5 12.5H15.5M8.5 16.5H13"/></svg><span class="visually-hidden">clipboard</span></button><button class="picker-button" type="button" data-pick="sparkle" aria-pressed="false" title="sparkle"><svg class="icon icon-size-20 drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.64 5.61C12.01 11.76 12.24 11.99 18.39 13.36C18.76 13.45 18.76 13.55 18.39 13.64C12.24 15.01 12.01 15.24 10.64 21.39C10.55 21.76 10.45 21.76 10.36 21.39C8.99 15.24 8.76 15.01 2.61 13.64C2.24 13.55 2.24 13.45 2.61 13.36C8.76 11.99 8.99 11.76 10.36 5.61C10.45 5.24 10.55 5.24 10.64 5.61Z"/><path fill="currentColor" stroke="none" d="M18.81 1.99C19.47 4.44 19.56 4.53 22.01 5.19C22.15 5.22 22.15 5.28 22.01 5.31C19.56 5.97 19.47 6.06 18.81 8.51C18.78 8.65 18.72 8.65 18.69 8.51C18.03 6.06 17.94 5.97 15.49 5.31C15.35 5.28 15.35 5.22 15.49 5.19C17.94 4.53 18.03 4.44 18.69 1.99C18.72 1.85 18.78 1.85 18.81 1.99Z"/></svg><span class="visually-hidden">sparkle</span></button><button class="picker-button" type="button" data-pick="file" aria-pressed="false" title="file"><svg class="icon icon-size-20 drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2"/><path d="M13 2L13 6C13 8.4 13.6 9 16 9L20 9"/><path d="M8 13H16M8 17H13"/></svg><span class="visually-hidden">file</span></button><button class="picker-button" type="button" data-pick="settings" aria-pressed="false" title="settings"><svg class="icon icon-size-20 drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6H7M11 6H21M3 12H13M17 12H21M3 18H5M9 18H21"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span class="visually-hidden">settings</span></button><button class="picker-button" type="button" data-pick="building" aria-pressed="false" title="building"><svg class="icon icon-size-20 drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21L3 7C3 3.8 3.8 3 7 3L11 3C14.2 3 15 3.8 15 7L15 21M15 9L18 9C20.4 9 21 9.6 21 12L21 21M2 21H22M6.5 7.5H8.5M6.5 11.5H8.5M6.5 15.5H8.5M18 13.5V16.5"/></svg><span class="visually-hidden">building</span></button><button class="picker-button" type="button" data-pick="bell" aria-pressed="false" title="bell"><svg class="icon icon-size-20 drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4C15.9 4 18.5 6.5 18.5 10.2V12.6C18.5 14.3 19.05 15.2 19.9 15.75C20.75 16.3 20.65 17.25 19.7 17.25H4.3C3.35 17.25 3.25 16.3 4.1 15.75C4.95 15.2 5.5 14.3 5.5 12.6V10.2C5.5 6.5 8.1 4 12 4ZM12 2V4"/><path fill="currentColor" d="M13.5 20.4A1.5 1.1 0 0 1 10.5 20.4Z"/></svg><span class="visually-hidden">bell</span></button></div>
 	</div>
@@ -1602,7 +2159,7 @@ code, pre {
 		<h2 class="section-title" id="drawings-title">Three drawings</h2>
 		<p class="section-line">Same outline, same place. Only the detail inside changes: less when small, more when large.</p>
 	</div>
-	<div class="drawings" id="drawings" data-pick="house"><figure class="drawing" data-drawing="small"><svg class="icon drawing-icon drawing-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path fill="currentColor" d="M10.25 21V18.25A1.75 1.75 0 0 1 13.75 18.25V21Z"/></svg><figcaption class="drawing-caption"><span class="drawing-name">Small</span><span class="drawing-serves">12 and 14 px text</span><span class="drawing-change">Solid door</span></figcaption></figure><figure class="drawing" data-drawing="medium"><svg class="icon drawing-icon drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/></svg><figcaption class="drawing-caption"><span class="drawing-name">Medium</span><span class="drawing-serves">16 to 24 px text, lighter line from 20</span><span class="drawing-change">Outlined door</span></figcaption></figure><figure class="drawing" data-drawing="large"><svg class="icon drawing-icon drawing-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/><path d="M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26"/></svg><figcaption class="drawing-caption"><span class="drawing-name">Large</span><span class="drawing-serves">32 to 64 px text</span><span class="drawing-change">Adds a chimney</span></figcaption></figure></div>
+	<div class="drawings-body" id="drawings-body"><h3 class="drawings-label">At their real sizes, beside a word</h3><div class="drawings-real" id="drawings-real"><div class="real-group" data-drawing="small"><p class="real-label"><span class="real-name">Small</span> <span class="real-serves">12 and 14 px text</span></p><p class="real-samples"><span class="real-sample text-12" data-drawing="small"><svg class="icon icon-inline icon-text-12 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path fill="currentColor" d="M10.25 21V18.25A1.75 1.75 0 0 1 13.75 18.25V21Z"/></svg><span class="real-word">Home</span></span><span class="real-sample text-14" data-drawing="small"><svg class="icon icon-inline icon-text-14 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path fill="currentColor" d="M10.25 21V18.25A1.75 1.75 0 0 1 13.75 18.25V21Z"/></svg><span class="real-word">Home</span></span></p></div><div class="real-group" data-drawing="medium"><p class="real-label"><span class="real-name">Medium</span> <span class="real-serves">16 to 24 px text, lighter line from 20</span></p><p class="real-samples"><span class="real-sample text-16" data-drawing="medium"><svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/></svg><span class="real-word">Home</span></span><span class="real-sample text-20" data-drawing="medium"><svg class="icon icon-inline icon-text-20 drawing-medium line-medium-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/></svg><span class="real-word">Home</span></span><span class="real-sample text-24" data-drawing="medium"><svg class="icon icon-inline icon-text-24 drawing-medium line-medium-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/></svg><span class="real-word">Home</span></span></p></div><div class="real-group" data-drawing="large"><p class="real-label"><span class="real-name">Large</span> <span class="real-serves">32 to 64 px text</span></p><p class="real-samples"><span class="real-sample text-32" data-drawing="large"><svg class="icon icon-inline icon-text-32 drawing-large line-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/><path d="M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26"/></svg><span class="real-word">Home</span></span><span class="real-sample text-48" data-drawing="large"><svg class="icon icon-inline icon-text-48 drawing-large line-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/><path d="M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26"/></svg><span class="real-word">Home</span></span></p></div></div><h3 class="drawings-label">Enlarged to the same size, to compare the detail</h3><div class="drawings" id="drawings" data-pick="house"><figure class="drawing" data-drawing="small"><svg class="icon drawing-icon drawing-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path fill="currentColor" d="M10.25 21V18.25A1.75 1.75 0 0 1 13.75 18.25V21Z"/></svg><figcaption class="drawing-caption"><span class="drawing-name">Small</span><span class="drawing-change">Solid door</span></figcaption></figure><figure class="drawing" data-drawing="medium"><svg class="icon drawing-icon drawing-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/></svg><figcaption class="drawing-caption"><span class="drawing-name">Medium</span><span class="drawing-change">Outlined door</span></figcaption></figure><figure class="drawing" data-drawing="large"><svg class="icon drawing-icon drawing-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/><path d="M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26"/></svg><figcaption class="drawing-caption"><span class="drawing-name">Large</span><span class="drawing-change">Adds a chimney</span></figcaption></figure></div></div>
 </section>
 <!-- END: Drawings -->
 <!-- Icons: the whole pack at one text size -->
@@ -1728,55 +2285,38 @@ code, pre {
 	</figure>
 </section>
 <!-- END: In use -->
-<!-- Use it: three ways -->
-<section class="section use-section container" aria-labelledby="use-title">
+
+<!-- Start: the one line most people need -->
+<section class="section start-section container" aria-labelledby="start-title">
 	<div class="section-head">
-		<h2 class="section-title" id="use-title">Use it</h2>
-		<p class="section-line">Three ways. Each icon is in every folder, so you never need to know which have their own drawing.</p>
+		<h2 class="section-title" id="start-title">Start with one line</h2>
+		<p class="section-line">Link the stylesheet, then name the text size and the icon: <code>mako-icon mako-icon-16 mako-icon-house</code>.</p>
 	</div>
-	<ol class="ways">
-		<li class="way">
-			<h3 class="way-title">Link the stylesheet</h3>
-			<p class="way-line">Any site. Then <code>mako-icon mako-icon-16 mako-icon-house</code>: name the text size, get its icon.</p>
-			<div class="code-line"><pre><code data-full>&lt;link rel="stylesheet" href="https://mako-icons.netlify.app/mako-icons.css"&gt;</code></pre><button class="button button-outline copy-button" type="button" hidden>Copy</button></div>
-		</li>
-		<li class="way">
-			<h3 class="way-title">Copy an SVG</h3>
-			<p class="way-line">Medium in <code>svg/</code>, the others in <code>svg/small/</code>, <code>svg/medium-light/</code> (the medium drawing with the light line, for 20 and 24) and <code>svg/large/</code>. Or click any icon above.</p>
-			<div class="code-line"><pre><code data-full>https://mako-icons.netlify.app/svg/house.svg</code></pre><button class="button button-outline copy-button" type="button" hidden>Copy</button></div>
-		</li>
-		<li class="way">
-			<h3 class="way-title">Use the sprite</h3>
-			<p class="way-line">Same site only: host <a href="mako-icons.svg">mako-icons.svg</a> next to your pages, because browsers do not load a sprite from another site. Symbols: <code>house-small</code>, <code>house</code>, <code>house-medium-light</code>, <code>house-large</code>.</p>
-			<div class="code-line"><pre><code>&lt;svg&gt;&lt;use href="mako-icons.svg#house"/&gt;&lt;/svg&gt;</code></pre><button class="button button-outline copy-button" type="button" hidden>Copy</button></div>
-		</li>
-	</ol>
+	<div class="code-line"><pre><code>&lt;link rel="stylesheet" href="https://mako-icons.netlify.app/mako-icons.css"&gt;</code></pre><button class="button button-outline copy-button" type="button" hidden>Copy</button></div>
+	<p class="start-links"><a href="use.html">All the ways to use them</a> · <a href="mako-icons-0.3.0.zip">Download all SVGs (184 kB)</a> · <a href="https://github.com/MarioWindsor/mako-icons">Source on GitHub</a></p>
 </section>
-<!-- END: Use it -->
-</main>
-<!-- Footer -->
-<footer class="footer container">
-	<p>Mako icons 0.3.0 · 115 icons drawn for Mako SaaS · <a href="mako-icons.json">mako-icons.json</a></p>
-	<p>WhatsApp is a trademark of its owner; its mark is shown in its owner’s shape.</p>
-</footer>
-<!-- END: Footer -->
-<!-- Detail: one icon, opened from the grid (filled by page.js) -->
+<!-- END: Start -->
+<!-- Detail: one icon, opened from the grid (filled by home.js) -->
 <dialog class="detail" id="detail" aria-labelledby="detail-name">
 	<div class="detail-inner">
 		<div class="detail-head">
-			<h2 class="detail-name" id="detail-name">icon</h2>
+			<div class="detail-title">
+				<h2 class="detail-name" id="detail-name">Icon</h2>
+				<p class="detail-file-name"><code id="detail-file-name">icon</code></p>
+			</div>
 			<div class="detail-steps">
 				<button class="icon-button" type="button" id="detail-previous" aria-label="Previous icon" title="Previous icon (left arrow)"><svg class="icon icon-size-20 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="chevron-left" data-drawing="medium" data-set="medium"><path d="M15.25 5.5L8.75 12L15.25 18.5"/></svg></button>
 				<button class="icon-button" type="button" id="detail-next" aria-label="Next icon" title="Next icon (right arrow)"><svg class="icon icon-size-20 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="chevron-right" data-drawing="medium" data-set="medium"><path d="M8.75 5.5L15.25 12L8.75 18.5"/></svg></button>
 				<button class="icon-button" type="button" id="detail-close" aria-label="Close" title="Close (Esc)"><svg class="icon icon-size-20 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="x" data-drawing="medium" data-set="medium"><path d="M6.52 6.52L17.48 17.48M17.48 6.52L6.52 17.48"/></svg></button>
 			</div>
 		</div>
-		<p class="detail-sample" id="detail-sample"></p>
-		<p class="detail-sample-figures" id="detail-sample-figures"></p>
+		<h3 class="detail-section-label">At its real sizes, beside a word</h3>
+		<div class="detail-real" id="detail-real"></div>
+		<h3 class="detail-section-label">Enlarged to the same size, to compare the detail</h3>
 		<div class="detail-drawings" id="detail-drawings"></div>
 		<div class="detail-code">
 			<div class="detail-code-row">
-				<p class="detail-code-label">CSS class</p>
+				<p class="detail-code-label">CSS class, for <span id="detail-size">16</span> px text (the size picked above the grid)</p>
 				<div class="code-line"><pre><code id="detail-class"></code></pre><button class="button button-outline" type="button" data-copy="detail-class">Copy</button></div>
 			</div>
 			<div class="detail-code-row">
@@ -1784,28 +2324,61 @@ code, pre {
 				<div class="code-line"><pre><code id="detail-file"></code></pre><button class="button button-outline" type="button" data-copy="detail-file">Copy</button></div>
 			</div>
 		</div>
-		<p class="detail-note" id="detail-note" hidden>WhatsApp is a trademark of its owner. Its mark is used in its owner’s shape, not redrawn.</p>
-		<p class="visually-hidden" id="detail-status" aria-live="polite"></p>
+		<p class="detail-note" id="detail-note" hidden>WhatsApp is a trademark of its owner. Its mark is used in its owner’s shape, is not redrawn and is not covered by the MIT licence.</p>
 	</div>
 </dialog>
 <!-- END: Detail -->
-<script type="application/json" id="page-data">{"host":"https://mako-icons.netlify.app/","version":"0.3.0","total":115,"lines":{"small":1.65,"medium":1.63,"medium-light":1.32,"large":1.32},"folders":{"small":"svg/small/","medium":"svg/","medium-light":"svg/medium-light/","large":"svg/large/"},"dot":1.8,"dotLarge":2.4,"sizes":[{"text":12,"weight":400,"icon":16,"drawing":"small","set":"small","label":"small","line":"1.10"},{"text":14,"weight":400,"icon":18,"drawing":"small","set":"small","label":"small","line":"1.24"},{"text":16,"weight":400,"icon":20,"drawing":"medium","set":"medium","label":"medium","line":"1.36"},{"text":20,"weight":300,"icon":24,"drawing":"medium","set":"medium-light","label":"medium, light","line":"1.32"},{"text":24,"weight":300,"icon":30,"drawing":"medium","set":"medium-light","label":"medium, light","line":"1.65"},{"text":32,"weight":300,"icon":40,"drawing":"large","set":"large","label":"large","line":"2.20"},{"text":40,"weight":300,"icon":50,"drawing":"large","set":"large","label":"large","line":"2.75"},{"text":48,"weight":300,"icon":60,"drawing":"large","set":"large","label":"large","line":"3.30"},{"text":64,"weight":300,"icon":80,"drawing":"large","set":"large","label":"large","line":"4.40"}],"picks":[{"name":"house","word":"Home","rest":" visit today","drawings":{"small":{"markup":"\u003cpath d=\"M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5\"/>\u003cpath d=\"M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2\"/>\u003cpath fill=\"currentColor\" d=\"M10.25 21V18.25A1.75 1.75 0 0 1 13.75 18.25V21Z\"/>","caption":"Solid door","own":true},"medium":{"markup":"\u003cpath d=\"M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5\"/>\u003cpath d=\"M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2\"/>\u003cpath d=\"M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21\"/>","caption":"Outlined door","own":true},"large":{"markup":"\u003cpath d=\"M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5\"/>\u003cpath d=\"M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2\"/>\u003cpath d=\"M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21\"/>\u003cpath d=\"M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26\"/>","caption":"Adds a chimney","own":true}}},{"name":"calendar","word":"Today","rest":" and Friday","drawings":{"small":{"markup":"\u003cpath d=\"M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z\"/>\u003cpath d=\"M3 9H21M8 2V6M16 2V6\"/>","caption":"Empty page","own":true},"medium":{"markup":"\u003cpath d=\"M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z\"/>\u003cpath d=\"M3 9H21M8 2V6M16 2V6\"/>\u003cpath fill=\"currentColor\" d=\"M16.5 16.15L16.7 16.15C17.26 16.15 17.4 16.29 17.4 16.85L17.4 17.05C17.4 17.61 17.26 17.75 16.7 17.75L16.5 17.75C15.94 17.75 15.8 17.61 15.8 17.05L15.8 16.85C15.8 16.29 15.94 16.15 16.5 16.15Z\"/>","caption":"One day marked","own":true},"large":{"markup":"\u003cpath d=\"M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z\"/>\u003cpath d=\"M3 9H21M8 2V6M16 2V6\"/>\u003cpath class=\"icon-dot\" d=\"M12 12.4h0.01M16.6 12.4h0.01M7.4 16.95h0.01M12 16.95h0.01M16.6 16.95h0.01\"/>","caption":"A month of days","own":true}}},{"name":"lock","word":"Locked","rest":" by admin","drawings":{"small":{"markup":"\u003cpath d=\"M9 10L15 10C18.2 10 19 10.8 19 14L19 17C19 20.2 18.2 21 15 21L9 21C5.8 21 5 20.2 5 17L5 14C5 10.8 5.8 10 9 10Z\"/>\u003cpath d=\"M8 10V7A4 4 0 0 1 16 7V10\"/>\u003cpath class=\"icon-dot\" d=\"M12 15.5h0.01\"/>","caption":"A dot","own":true},"medium":{"markup":"\u003cpath d=\"M9 10L15 10C18.2 10 19 10.8 19 14L19 17C19 20.2 18.2 21 15 21L9 21C5.8 21 5 20.2 5 17L5 14C5 10.8 5.8 10 9 10Z\"/>\u003cpath d=\"M8 10V7A4 4 0 0 1 16 7V10\"/>\u003cpath d=\"M12 14.5V16.5\"/>","caption":"A slot","own":true},"large":{"markup":"\u003cpath d=\"M9 10L15 10C18.2 10 19 10.8 19 14L19 17C19 20.2 18.2 21 15 21L9 21C5.8 21 5 20.2 5 17L5 14C5 10.8 5.8 10 9 10Z\"/>\u003cpath d=\"M8 10V7A4 4 0 0 1 16 7V10\"/>\u003cpath fill=\"currentColor\" d=\"M11.45 14.75A0.55 0.55 0 1 0 12.55 14.75A0.55 0.55 0 1 0 11.45 14.75ZM12 15V16.75\"/>","caption":"A keyhole","own":true}}},{"name":"trash","word":"Delete","rest":" the draft","drawings":{"small":{"markup":"\u003cpath d=\"M3 6.5H21M9 6.5L9 5C9 3.4 9.4 3 11 3L13 3C14.6 3 15 3.4 15 5L15 6.5\"/>\u003cpath d=\"M5 6.5L5.79 18.01C5.96 20.4 6.6 21 9 21L15 21C17.4 21 18.04 20.4 18.21 18.01L19 6.5\"/>\u003cpath d=\"M12 10.5V17\"/>","caption":"One rib","own":true},"medium":{"markup":"\u003cpath d=\"M3 6.5H21M9 6.5L9 5C9 3.4 9.4 3 11 3L13 3C14.6 3 15 3.4 15 5L15 6.5\"/>\u003cpath d=\"M5 6.5L5.79 18.01C5.96 20.4 6.6 21 9 21L15 21C17.4 21 18.04 20.4 18.21 18.01L19 6.5\"/>\u003cpath d=\"M10 10.5V17M14 10.5V17\"/>","caption":"Two ribs","own":true},"large":{"markup":"\u003cpath d=\"M3.8 5.2L20.2 5.2C21.24 5.2 21.5 5.46 21.5 6.5L21.5 6.5C21.5 7.54 21.24 7.8 20.2 7.8L3.8 7.8C2.76 7.8 2.5 7.54 2.5 6.5L2.5 6.5C2.5 5.46 2.76 5.2 3.8 5.2Z\"/>\u003cpath d=\"M9 5.2L9 4.35C9 2.95 9.35 2.6 10.75 2.6L13.25 2.6C14.65 2.6 15 2.95 15 4.35L15 5.2\"/>\u003cpath d=\"M4.75 7.8L5.52 18.01C5.7 20.4 6.35 21 8.75 21L15.25 21C17.65 21 18.3 20.4 18.48 18.01L19.25 7.8\"/>\u003cpath d=\"M10 11.5V17.5M14 11.5V17.5\"/>","caption":"A lid with a rim","own":true}}},{"name":"clipboard","word":"Tasks","rest":" for today","drawings":{"small":{"markup":"\u003cpath d=\"M9.9 4L9 4C5 4 4 5 4 9L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9C20 5 19 4 15 4L14.1 4\"/>\u003cpath fill=\"currentColor\" stroke=\"none\" d=\"M10.8 2.5L13.2 2.5C14.64 2.5 15 2.86 15 4.3L15 4.7C15 6.14 14.64 6.5 13.2 6.5L10.8 6.5C9.36 6.5 9 6.14 9 4.7L9 4.3C9 2.86 9.36 2.5 10.8 2.5Z\"/>\u003cpath d=\"M8.5 12H15.5M8.5 16.5H13\"/>","caption":"Solid clip","own":true},"medium":{"markup":"\u003cpath d=\"M9 4L9 4C5 4 4 5 4 9L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9C20 5 19 4 15 4L15 4\"/>\u003cpath d=\"M11 2L13 2C14.6 2 15 2.4 15 4L15 5C15 6.6 14.6 7 13 7L11 7C9.4 7 9 6.6 9 5L9 4C9 2.4 9.4 2 11 2Z\"/>\u003cpath d=\"M8.5 12.5H15.5M8.5 16.5H13\"/>","caption":"Outlined clip","own":true},"large":{"markup":"\u003cpath d=\"M9 4L9 4C5 4 4 5 4 9L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9C20 5 19 4 15 4L15 4\"/>\u003cpath d=\"M11 2L13 2C14.6 2 15 2.4 15 4L15 5C15 6.6 14.6 7 13 7L11 7C9.4 7 9 6.6 9 5L9 4C9 2.4 9.4 2 11 2Z\"/>\u003cpath d=\"M8 12.6L9.3 13.9L11.6 11.6M13.5 12.8H16M8.5 17.5H15.5\"/>","caption":"Adds a tick","own":true}}},{"name":"sparkle","word":"Magic","rest":" in a click","drawings":{"small":{"markup":"\u003cpath d=\"M12.15 3.18C13.69 10.05 13.95 10.31 20.82 11.85C21.23 11.94 21.23 12.06 20.82 12.15C13.95 13.69 13.69 13.95 12.15 20.82C12.06 21.23 11.94 21.23 11.85 20.82C10.31 13.95 10.05 13.69 3.18 12.15C2.77 12.06 2.77 11.94 3.18 11.85C10.05 10.31 10.31 10.05 11.85 3.18C11.94 2.77 12.06 2.77 12.15 3.18Z\"/>","caption":"One star","own":true},"medium":{"markup":"\u003cpath d=\"M10.64 5.61C12.01 11.76 12.24 11.99 18.39 13.36C18.76 13.45 18.76 13.55 18.39 13.64C12.24 15.01 12.01 15.24 10.64 21.39C10.55 21.76 10.45 21.76 10.36 21.39C8.99 15.24 8.76 15.01 2.61 13.64C2.24 13.55 2.24 13.45 2.61 13.36C8.76 11.99 8.99 11.76 10.36 5.61C10.45 5.24 10.55 5.24 10.64 5.61Z\"/>\u003cpath fill=\"currentColor\" stroke=\"none\" d=\"M18.81 1.99C19.47 4.44 19.56 4.53 22.01 5.19C22.15 5.22 22.15 5.28 22.01 5.31C19.56 5.97 19.47 6.06 18.81 8.51C18.78 8.65 18.72 8.65 18.69 8.51C18.03 6.06 17.94 5.97 15.49 5.31C15.35 5.28 15.35 5.22 15.49 5.19C17.94 4.53 18.03 4.44 18.69 1.99C18.72 1.85 18.78 1.85 18.81 1.99Z\"/>","caption":"Two stars","own":true},"large":{"markup":"\u003cpath d=\"M10.64 5.61C12.01 11.76 12.24 11.99 18.39 13.36C18.76 13.45 18.76 13.55 18.39 13.64C12.24 15.01 12.01 15.24 10.64 21.39C10.55 21.76 10.45 21.76 10.36 21.39C8.99 15.24 8.76 15.01 2.61 13.64C2.24 13.55 2.24 13.45 2.61 13.36C8.76 11.99 8.99 11.76 10.36 5.61C10.45 5.24 10.55 5.24 10.64 5.61Z\"/>\u003cpath fill=\"currentColor\" stroke=\"none\" d=\"M18.81 1.99C19.47 4.44 19.56 4.53 22.01 5.19C22.15 5.22 22.15 5.28 22.01 5.31C19.56 5.97 19.47 6.06 18.81 8.51C18.78 8.65 18.72 8.65 18.69 8.51C18.03 6.06 17.94 5.97 15.49 5.31C15.35 5.28 15.35 5.22 15.49 5.19C17.94 4.53 18.03 4.44 18.69 1.99C18.72 1.85 18.78 1.85 18.81 1.99ZM20.29 18.12C20.64 19.31 20.69 19.36 21.88 19.71C21.95 19.74 21.95 19.76 21.88 19.79C20.69 20.14 20.64 20.19 20.29 21.38C20.26 21.45 20.24 21.45 20.21 21.38C19.86 20.19 19.81 20.14 18.62 19.79C18.55 19.76 18.55 19.74 18.62 19.71C19.81 19.36 19.86 19.31 20.21 18.12C20.24 18.05 20.26 18.05 20.29 18.12Z\"/>","caption":"Three stars","own":true}}},{"name":"file","word":"Files","rest":" from March","drawings":{"small":{"markup":"\u003cpath d=\"M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2\"/>\u003cpath d=\"M13 2L13 6C13 8.4 13.6 9 16 9L20 9\"/>\u003cpath d=\"M8 13H16M8 17H13\"/>","caption":"Same as medium","own":false},"medium":{"markup":"\u003cpath d=\"M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2\"/>\u003cpath d=\"M13 2L13 6C13 8.4 13.6 9 16 9L20 9\"/>\u003cpath d=\"M8 13H16M8 17H13\"/>","caption":"Two lines of text","own":true},"large":{"markup":"\u003cpath d=\"M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2\"/>\u003cpath d=\"M13 2L13 6C13 8.4 13.6 9 16 9L20 9\"/>\u003cpath d=\"M8 12.5H16M8 15.75H14.5M8 19H12\"/>","caption":"Three lines of text","own":true}}},{"name":"settings","word":"Adjust","rest":" the hours","drawings":{"small":{"markup":"\u003cpath d=\"M3 7.5H21M3 16.5H21\"/>\u003cpath fill=\"currentColor\" d=\"M5.9 7.5A2.1 2.1 0 1 0 10.1 7.5A2.1 2.1 0 1 0 5.9 7.5ZM13.9 16.5A2.1 2.1 0 1 0 18.1 16.5A2.1 2.1 0 1 0 13.9 16.5Z\"/>","caption":"Two sliders, solid knobs","own":true},"medium":{"markup":"\u003cpath d=\"M3 6H7M11 6H21M3 12H13M17 12H21M3 18H5M9 18H21\"/>\u003ccircle cx=\"9\" cy=\"6\" r=\"2\"/>\u003ccircle cx=\"15\" cy=\"12\" r=\"2\"/>\u003ccircle cx=\"7\" cy=\"18\" r=\"2\"/>","caption":"Three sliders, open knobs","own":true},"large":{"markup":"\u003cpath d=\"M3 6H6.75M11.25 6H21M3 12H13.25M17.75 12H21M3 18H5.25M9.75 18H21\"/>\u003ccircle cx=\"9\" cy=\"6\" r=\"2.25\"/>\u003ccircle cx=\"15.5\" cy=\"12\" r=\"2.25\"/>\u003ccircle cx=\"7.5\" cy=\"18\" r=\"2.25\"/>","caption":"Larger knobs","own":true}}},{"name":"building","word":"Office","rest":" in Pune","drawings":{"small":{"markup":"\u003cpath d=\"M3 21L3 7C3 3.8 3.8 3 7 3L11 3C14.2 3 15 3.8 15 7L15 21M15 9L18 9C20.4 9 21 9.6 21 12L21 21M2 21H22M6.5 7.5H8.5M6.5 11.5H8.5M6.5 15.5H8.5\"/>","caption":"No window in the wing","own":true},"medium":{"markup":"\u003cpath d=\"M3 21L3 7C3 3.8 3.8 3 7 3L11 3C14.2 3 15 3.8 15 7L15 21M15 9L18 9C20.4 9 21 9.6 21 12L21 21M2 21H22M6.5 7.5H8.5M6.5 11.5H8.5M6.5 15.5H8.5M18 13.5V16.5\"/>","caption":"One column of windows","own":true},"large":{"markup":"\u003cpath d=\"M3 21L3 7C3 3.8 3.8 3 7 3L11 3C14.2 3 15 3.8 15 7L15 21M15 9L18 9C20.4 9 21 9.6 21 12L21 21M2 21H22M6 7H7.6M10.4 7H12M6 10.5H7.6M10.4 10.5H12M6 14H7.6M10.4 14H12M18 13.5V16.5\"/>","caption":"Two columns of windows","own":true}}},{"name":"bell","word":"Alerts","rest":" for today","drawings":{"small":{"markup":"\u003cpath d=\"M12 4C15.9 4 18.5 6.5 18.5 10.2V12.6C18.5 14.3 19.05 15.2 19.9 15.75C20.75 16.3 20.65 17.25 19.7 17.25H4.3C3.35 17.25 3.25 16.3 4.1 15.75C4.95 15.2 5.5 14.3 5.5 12.6V10.2C5.5 6.5 8.1 4 12 4ZM12 2V4\"/>\u003cpath fill=\"currentColor\" d=\"M13.5 20.4A1.5 1.1 0 0 1 10.5 20.4Z\"/>","caption":"Same as medium","own":false},"medium":{"markup":"\u003cpath d=\"M12 4C15.9 4 18.5 6.5 18.5 10.2V12.6C18.5 14.3 19.05 15.2 19.9 15.75C20.75 16.3 20.65 17.25 19.7 17.25H4.3C3.35 17.25 3.25 16.3 4.1 15.75C4.95 15.2 5.5 14.3 5.5 12.6V10.2C5.5 6.5 8.1 4 12 4ZM12 2V4\"/>\u003cpath fill=\"currentColor\" d=\"M13.5 20.4A1.5 1.1 0 0 1 10.5 20.4Z\"/>","caption":"Plain bell","own":true},"large":{"markup":"\u003cpath d=\"M12 4C15.9 4 18.5 6.5 18.5 10.2V12.6C18.5 14.3 19.05 15.2 19.9 15.75C20.75 16.3 20.65 17.25 19.7 17.25H4.3C3.35 17.25 3.25 16.3 4.1 15.75C4.95 15.2 5.5 14.3 5.5 12.6V10.2C5.5 6.5 8.1 4 12 4ZM12 2V4\"/>\u003cpath d=\"M8.6 9.8A3.6 3.6 0 0 1 10.7 7.1\"/>\u003cpath fill=\"currentColor\" d=\"M13.5 20.4A1.5 1.1 0 0 1 10.5 20.4Z\"/>","caption":"Adds a glint","own":true}}}],"serves":{"small":"12 and 14 px text","medium":"16 to 24 px text, lighter line from 20","large":"32 to 64 px text"}}</script>
+</main>
+<!-- Footer -->
+<footer class="site-footer">
+	<div class="container">
+		<div class="footer-columns">
+			<div class="footer-about">
+				<p class="footer-name">Mako icons <span class="site-version">0.3.0</span></p>
+				<p>115 line icons drawn for text.</p>
+				<p><a href="mailto:hello@mariowindsor.com">hello@mariowindsor.com</a></p>
+				<p><a href="https://mariowindsor.com">More from Mario Windsor &amp; Co</a></p>
+			</div>
+			<nav class="footer-links" aria-label="Site">
+				<ul>
+					<li><a href="index.html">Icons</a></li>
+					<li><a href="why.html">Why</a></li>
+					<li><a href="use.html">Use</a></li>
+					<li><a href="changelog.html">Changelog</a></li>
+				</ul>
+			</nav>
+			<nav class="footer-links" aria-label="Licence and source">
+				<ul>
+					<li><a href="licence.html">Licence</a></li>
+					<li><a href="privacy.html">Privacy</a></li>
+					<li><a href="terms.html">Terms</a></li>
+					<li><a href="https://github.com/MarioWindsor/mako-icons">GitHub</a></li>
+				</ul>
+			</nav>
+		</div>
+		<div class="footer-bottom">
+			<p>© 2026 Mario Windsor &amp; Co · <a href="licence.html">MIT licence</a> · Made by <a href="https://mariowindsor.com">Mario Windsor &amp; Co</a></p>
+			<p>WhatsApp is a trademark of its owner. Its mark is shown in its owner’s shape and is not covered by the MIT licence.</p>
+		</div>
+	</div>
+</footer>
+<!-- END: Footer -->
+<p class="visually-hidden" id="copy-status" aria-live="polite"></p>
 <script>/* ==========================================================================
- * page/page.js: the public page's script (0.3.0, 16 Dec 2026). Inlined at the end of the body.
- * Without it the page still works: the theme and the sizes are radio inputs read by CSS, the scale
- * shows the default icon, the grid's icons link to their files, the code can be selected.
- * With it: the theme is remembered, the picker, the search, the icon dialog, copy buttons.
+ * page/site.js: the script every page shares (0.3.0, 16 Dec 2026). Inlined at the end of the body.
+ * Without it every page still works: the theme switch is radio inputs read by CSS, code can be selected.
+ * With it: the theme choice is remembered (early.js applies it before the first paint on the next page),
+ * and Copy buttons appear beside code. window.MakoPage.copy is shared with home.js.
  * ========================================================================== */
 (function () {
-	var data = JSON.parse(document.getElementById('page-data').textContent);
-	var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	var STORAGE_KEY = 'mako-icons-theme';
 
-	/* ---------- theme: remembered, applied as a class (early.js applies it before the first paint) ---------- */
+	/* ---------- theme ---------- */
 
 	function setupTheme() {
 		var saved = null;
 		try {
-			saved = window.localStorage.getItem('mako-icons-theme');
+			saved = window.localStorage.getItem(STORAGE_KEY);
 		} catch (error) {
 			saved = null;
 		}
@@ -1828,14 +2401,86 @@ code, pre {
 		}
 		try {
 			if (value === 'auto') {
-				window.localStorage.removeItem('mako-icons-theme');
+				window.localStorage.removeItem(STORAGE_KEY);
 			} else {
-				window.localStorage.setItem('mako-icons-theme', value);
+				window.localStorage.setItem(STORAGE_KEY, value);
 			}
 		} catch (error) {
-			/* private mode: the choice lasts for this visit only */
+			/* private mode: the choice lasts for this page only */
 		}
 	}
+
+	/* ---------- copy, with "Copied" shown on the button and read out once ---------- */
+
+	function copyText(text, button) {
+		function done() {
+			var label = button.getAttribute('data-label') || button.textContent;
+			button.setAttribute('data-label', label);
+			button.textContent = 'Copied';
+			button.classList.add('is-copied');
+			var status = document.getElementById('copy-status');
+			if (status) {
+				status.textContent = 'Copied';
+			}
+			window.setTimeout(function () {
+				button.textContent = label;
+				button.classList.remove('is-copied');
+				if (status) {
+					status.textContent = '';
+				}
+			}, 1600);
+		}
+		if (navigator.clipboard && window.isSecureContext) {
+			navigator.clipboard.writeText(text).then(done, function () {
+				fallbackCopy(text);
+				done();
+			});
+			return;
+		}
+		fallbackCopy(text);
+		done();
+	}
+
+	function fallbackCopy(text) {
+		var area = document.createElement('textarea');
+		area.value = text;
+		area.setAttribute('readonly', '');
+		area.className = 'visually-hidden';
+		document.body.appendChild(area);
+		area.select();
+		try {
+			document.execCommand('copy');
+		} catch (error) {
+			/* nothing more to try: the text is still selectable on the page */
+		}
+		document.body.removeChild(area);
+	}
+
+	function setupCopyButtons() {
+		var buttons = document.querySelectorAll('.copy-button');
+		for (var b = 0; b < buttons.length; b++) {
+			buttons[b].hidden = false;
+			buttons[b].addEventListener('click', function (event) {
+				var button = event.currentTarget;
+				copyText(button.parentNode.querySelector('code').textContent, button);
+			});
+		}
+	}
+
+	window.MakoPage = { copy: copyText };
+	setupTheme();
+	setupCopyButtons();
+})();</script>
+<script type="application/json" id="page-data">{"host":"https://mako-icons.netlify.app/","version":"0.3.0","total":115,"lines":{"small":1.65,"medium":1.63,"medium-light":1.32,"large":1.32},"folders":{"small":"svg/small/","medium":"svg/","medium-light":"svg/medium-light/","large":"svg/large/"},"dot":1.8,"dotLarge":2.4,"sizes":[{"text":12,"weight":400,"icon":16,"drawing":"small","set":"small","label":"small","line":"1.10"},{"text":14,"weight":400,"icon":18,"drawing":"small","set":"small","label":"small","line":"1.24"},{"text":16,"weight":400,"icon":20,"drawing":"medium","set":"medium","label":"medium","line":"1.36"},{"text":20,"weight":300,"icon":24,"drawing":"medium","set":"medium-light","label":"medium, light","line":"1.32"},{"text":24,"weight":300,"icon":30,"drawing":"medium","set":"medium-light","label":"medium, light","line":"1.65"},{"text":32,"weight":300,"icon":40,"drawing":"large","set":"large","label":"large","line":"2.20"},{"text":40,"weight":300,"icon":50,"drawing":"large","set":"large","label":"large","line":"2.75"},{"text":48,"weight":300,"icon":60,"drawing":"large","set":"large","label":"large","line":"3.30"},{"text":64,"weight":300,"icon":80,"drawing":"large","set":"large","label":"large","line":"4.40"}],"picks":[{"name":"house","word":"Home","rest":" visit today","drawings":{"small":{"markup":"\u003cpath d=\"M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5\"/>\u003cpath d=\"M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2\"/>\u003cpath fill=\"currentColor\" d=\"M10.25 21V18.25A1.75 1.75 0 0 1 13.75 18.25V21Z\"/>","caption":"Solid door","own":true},"medium":{"markup":"\u003cpath d=\"M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5\"/>\u003cpath d=\"M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2\"/>\u003cpath d=\"M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21\"/>","caption":"Outlined door","own":true},"large":{"markup":"\u003cpath d=\"M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5\"/>\u003cpath d=\"M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2\"/>\u003cpath d=\"M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21\"/>\u003cpath d=\"M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26\"/>","caption":"Adds a chimney","own":true}}},{"name":"calendar","word":"Today","rest":" and Friday","drawings":{"small":{"markup":"\u003cpath d=\"M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z\"/>\u003cpath d=\"M3 9H21M8 2V6M16 2V6\"/>","caption":"Empty page","own":true},"medium":{"markup":"\u003cpath d=\"M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z\"/>\u003cpath d=\"M3 9H21M8 2V6M16 2V6\"/>\u003cpath fill=\"currentColor\" d=\"M16.5 16.15L16.7 16.15C17.26 16.15 17.4 16.29 17.4 16.85L17.4 17.05C17.4 17.61 17.26 17.75 16.7 17.75L16.5 17.75C15.94 17.75 15.8 17.61 15.8 17.05L15.8 16.85C15.8 16.29 15.94 16.15 16.5 16.15Z\"/>","caption":"One day marked","own":true},"large":{"markup":"\u003cpath d=\"M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z\"/>\u003cpath d=\"M3 9H21M8 2V6M16 2V6\"/>\u003cpath class=\"icon-dot\" d=\"M12 12.4h0.01M16.6 12.4h0.01M7.4 16.95h0.01M12 16.95h0.01M16.6 16.95h0.01\"/>","caption":"A month of days","own":true}}},{"name":"lock","word":"Locked","rest":" by admin","drawings":{"small":{"markup":"\u003cpath d=\"M9 10L15 10C18.2 10 19 10.8 19 14L19 17C19 20.2 18.2 21 15 21L9 21C5.8 21 5 20.2 5 17L5 14C5 10.8 5.8 10 9 10Z\"/>\u003cpath d=\"M8 10V7A4 4 0 0 1 16 7V10\"/>\u003cpath class=\"icon-dot\" d=\"M12 15.5h0.01\"/>","caption":"A dot","own":true},"medium":{"markup":"\u003cpath d=\"M9 10L15 10C18.2 10 19 10.8 19 14L19 17C19 20.2 18.2 21 15 21L9 21C5.8 21 5 20.2 5 17L5 14C5 10.8 5.8 10 9 10Z\"/>\u003cpath d=\"M8 10V7A4 4 0 0 1 16 7V10\"/>\u003cpath d=\"M12 14.5V16.5\"/>","caption":"A slot","own":true},"large":{"markup":"\u003cpath d=\"M9 10L15 10C18.2 10 19 10.8 19 14L19 17C19 20.2 18.2 21 15 21L9 21C5.8 21 5 20.2 5 17L5 14C5 10.8 5.8 10 9 10Z\"/>\u003cpath d=\"M8 10V7A4 4 0 0 1 16 7V10\"/>\u003cpath fill=\"currentColor\" d=\"M11.45 14.75A0.55 0.55 0 1 0 12.55 14.75A0.55 0.55 0 1 0 11.45 14.75ZM12 15V16.75\"/>","caption":"A keyhole","own":true}}},{"name":"trash","word":"Delete","rest":" the draft","drawings":{"small":{"markup":"\u003cpath d=\"M3 6.5H21M9 6.5L9 5C9 3.4 9.4 3 11 3L13 3C14.6 3 15 3.4 15 5L15 6.5\"/>\u003cpath d=\"M5 6.5L5.79 18.01C5.96 20.4 6.6 21 9 21L15 21C17.4 21 18.04 20.4 18.21 18.01L19 6.5\"/>\u003cpath d=\"M12 10.5V17\"/>","caption":"One rib","own":true},"medium":{"markup":"\u003cpath d=\"M3 6.5H21M9 6.5L9 5C9 3.4 9.4 3 11 3L13 3C14.6 3 15 3.4 15 5L15 6.5\"/>\u003cpath d=\"M5 6.5L5.79 18.01C5.96 20.4 6.6 21 9 21L15 21C17.4 21 18.04 20.4 18.21 18.01L19 6.5\"/>\u003cpath d=\"M10 10.5V17M14 10.5V17\"/>","caption":"Two ribs","own":true},"large":{"markup":"\u003cpath d=\"M3.8 5.2L20.2 5.2C21.24 5.2 21.5 5.46 21.5 6.5L21.5 6.5C21.5 7.54 21.24 7.8 20.2 7.8L3.8 7.8C2.76 7.8 2.5 7.54 2.5 6.5L2.5 6.5C2.5 5.46 2.76 5.2 3.8 5.2Z\"/>\u003cpath d=\"M9 5.2L9 4.35C9 2.95 9.35 2.6 10.75 2.6L13.25 2.6C14.65 2.6 15 2.95 15 4.35L15 5.2\"/>\u003cpath d=\"M4.75 7.8L5.52 18.01C5.7 20.4 6.35 21 8.75 21L15.25 21C17.65 21 18.3 20.4 18.48 18.01L19.25 7.8\"/>\u003cpath d=\"M10 11.5V17.5M14 11.5V17.5\"/>","caption":"A lid with a rim","own":true}}},{"name":"clipboard","word":"Tasks","rest":" for today","drawings":{"small":{"markup":"\u003cpath d=\"M9.9 4L9 4C5 4 4 5 4 9L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9C20 5 19 4 15 4L14.1 4\"/>\u003cpath fill=\"currentColor\" stroke=\"none\" d=\"M10.8 2.5L13.2 2.5C14.64 2.5 15 2.86 15 4.3L15 4.7C15 6.14 14.64 6.5 13.2 6.5L10.8 6.5C9.36 6.5 9 6.14 9 4.7L9 4.3C9 2.86 9.36 2.5 10.8 2.5Z\"/>\u003cpath d=\"M8.5 12H15.5M8.5 16.5H13\"/>","caption":"Solid clip","own":true},"medium":{"markup":"\u003cpath d=\"M9 4L9 4C5 4 4 5 4 9L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9C20 5 19 4 15 4L15 4\"/>\u003cpath d=\"M11 2L13 2C14.6 2 15 2.4 15 4L15 5C15 6.6 14.6 7 13 7L11 7C9.4 7 9 6.6 9 5L9 4C9 2.4 9.4 2 11 2Z\"/>\u003cpath d=\"M8.5 12.5H15.5M8.5 16.5H13\"/>","caption":"Outlined clip","own":true},"large":{"markup":"\u003cpath d=\"M9 4L9 4C5 4 4 5 4 9L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9C20 5 19 4 15 4L15 4\"/>\u003cpath d=\"M11 2L13 2C14.6 2 15 2.4 15 4L15 5C15 6.6 14.6 7 13 7L11 7C9.4 7 9 6.6 9 5L9 4C9 2.4 9.4 2 11 2Z\"/>\u003cpath d=\"M8 12.6L9.3 13.9L11.6 11.6M13.5 12.8H16M8.5 17.5H15.5\"/>","caption":"Adds a tick","own":true}}},{"name":"sparkle","word":"Magic","rest":" in a click","drawings":{"small":{"markup":"\u003cpath d=\"M12.15 3.18C13.69 10.05 13.95 10.31 20.82 11.85C21.23 11.94 21.23 12.06 20.82 12.15C13.95 13.69 13.69 13.95 12.15 20.82C12.06 21.23 11.94 21.23 11.85 20.82C10.31 13.95 10.05 13.69 3.18 12.15C2.77 12.06 2.77 11.94 3.18 11.85C10.05 10.31 10.31 10.05 11.85 3.18C11.94 2.77 12.06 2.77 12.15 3.18Z\"/>","caption":"One star","own":true},"medium":{"markup":"\u003cpath d=\"M10.64 5.61C12.01 11.76 12.24 11.99 18.39 13.36C18.76 13.45 18.76 13.55 18.39 13.64C12.24 15.01 12.01 15.24 10.64 21.39C10.55 21.76 10.45 21.76 10.36 21.39C8.99 15.24 8.76 15.01 2.61 13.64C2.24 13.55 2.24 13.45 2.61 13.36C8.76 11.99 8.99 11.76 10.36 5.61C10.45 5.24 10.55 5.24 10.64 5.61Z\"/>\u003cpath fill=\"currentColor\" stroke=\"none\" d=\"M18.81 1.99C19.47 4.44 19.56 4.53 22.01 5.19C22.15 5.22 22.15 5.28 22.01 5.31C19.56 5.97 19.47 6.06 18.81 8.51C18.78 8.65 18.72 8.65 18.69 8.51C18.03 6.06 17.94 5.97 15.49 5.31C15.35 5.28 15.35 5.22 15.49 5.19C17.94 4.53 18.03 4.44 18.69 1.99C18.72 1.85 18.78 1.85 18.81 1.99Z\"/>","caption":"Two stars","own":true},"large":{"markup":"\u003cpath d=\"M10.64 5.61C12.01 11.76 12.24 11.99 18.39 13.36C18.76 13.45 18.76 13.55 18.39 13.64C12.24 15.01 12.01 15.24 10.64 21.39C10.55 21.76 10.45 21.76 10.36 21.39C8.99 15.24 8.76 15.01 2.61 13.64C2.24 13.55 2.24 13.45 2.61 13.36C8.76 11.99 8.99 11.76 10.36 5.61C10.45 5.24 10.55 5.24 10.64 5.61Z\"/>\u003cpath fill=\"currentColor\" stroke=\"none\" d=\"M18.81 1.99C19.47 4.44 19.56 4.53 22.01 5.19C22.15 5.22 22.15 5.28 22.01 5.31C19.56 5.97 19.47 6.06 18.81 8.51C18.78 8.65 18.72 8.65 18.69 8.51C18.03 6.06 17.94 5.97 15.49 5.31C15.35 5.28 15.35 5.22 15.49 5.19C17.94 4.53 18.03 4.44 18.69 1.99C18.72 1.85 18.78 1.85 18.81 1.99ZM20.29 18.12C20.64 19.31 20.69 19.36 21.88 19.71C21.95 19.74 21.95 19.76 21.88 19.79C20.69 20.14 20.64 20.19 20.29 21.38C20.26 21.45 20.24 21.45 20.21 21.38C19.86 20.19 19.81 20.14 18.62 19.79C18.55 19.76 18.55 19.74 18.62 19.71C19.81 19.36 19.86 19.31 20.21 18.12C20.24 18.05 20.26 18.05 20.29 18.12Z\"/>","caption":"Three stars","own":true}}},{"name":"file","word":"Files","rest":" from March","drawings":{"small":{"markup":"\u003cpath d=\"M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2\"/>\u003cpath d=\"M13 2L13 6C13 8.4 13.6 9 16 9L20 9\"/>\u003cpath d=\"M8 13H16M8 17H13\"/>","caption":"Same as medium","own":false},"medium":{"markup":"\u003cpath d=\"M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2\"/>\u003cpath d=\"M13 2L13 6C13 8.4 13.6 9 16 9L20 9\"/>\u003cpath d=\"M8 13H16M8 17H13\"/>","caption":"Two lines of text","own":true},"large":{"markup":"\u003cpath d=\"M13 2L9 2C5 2 4 3 4 7L4 17C4 21 5 22 9 22L15 22C19 22 20 21 20 17L20 9L13 2\"/>\u003cpath d=\"M13 2L13 6C13 8.4 13.6 9 16 9L20 9\"/>\u003cpath d=\"M8 12.5H16M8 15.75H14.5M8 19H12\"/>","caption":"Three lines of text","own":true}}},{"name":"settings","word":"Adjust","rest":" the hours","drawings":{"small":{"markup":"\u003cpath d=\"M3 7.5H21M3 16.5H21\"/>\u003cpath fill=\"currentColor\" d=\"M5.9 7.5A2.1 2.1 0 1 0 10.1 7.5A2.1 2.1 0 1 0 5.9 7.5ZM13.9 16.5A2.1 2.1 0 1 0 18.1 16.5A2.1 2.1 0 1 0 13.9 16.5Z\"/>","caption":"Two sliders, solid knobs","own":true},"medium":{"markup":"\u003cpath d=\"M3 6H7M11 6H21M3 12H13M17 12H21M3 18H5M9 18H21\"/>\u003ccircle cx=\"9\" cy=\"6\" r=\"2\"/>\u003ccircle cx=\"15\" cy=\"12\" r=\"2\"/>\u003ccircle cx=\"7\" cy=\"18\" r=\"2\"/>","caption":"Three sliders, open knobs","own":true},"large":{"markup":"\u003cpath d=\"M3 6H6.75M11.25 6H21M3 12H13.25M17.75 12H21M3 18H5.25M9.75 18H21\"/>\u003ccircle cx=\"9\" cy=\"6\" r=\"2.25\"/>\u003ccircle cx=\"15.5\" cy=\"12\" r=\"2.25\"/>\u003ccircle cx=\"7.5\" cy=\"18\" r=\"2.25\"/>","caption":"Larger knobs","own":true}}},{"name":"building","word":"Office","rest":" in Pune","drawings":{"small":{"markup":"\u003cpath d=\"M3 21L3 7C3 3.8 3.8 3 7 3L11 3C14.2 3 15 3.8 15 7L15 21M15 9L18 9C20.4 9 21 9.6 21 12L21 21M2 21H22M6.5 7.5H8.5M6.5 11.5H8.5M6.5 15.5H8.5\"/>","caption":"No window in the wing","own":true},"medium":{"markup":"\u003cpath d=\"M3 21L3 7C3 3.8 3.8 3 7 3L11 3C14.2 3 15 3.8 15 7L15 21M15 9L18 9C20.4 9 21 9.6 21 12L21 21M2 21H22M6.5 7.5H8.5M6.5 11.5H8.5M6.5 15.5H8.5M18 13.5V16.5\"/>","caption":"One column of windows","own":true},"large":{"markup":"\u003cpath d=\"M3 21L3 7C3 3.8 3.8 3 7 3L11 3C14.2 3 15 3.8 15 7L15 21M15 9L18 9C20.4 9 21 9.6 21 12L21 21M2 21H22M6 7H7.6M10.4 7H12M6 10.5H7.6M10.4 10.5H12M6 14H7.6M10.4 14H12M18 13.5V16.5\"/>","caption":"Two columns of windows","own":true}}},{"name":"bell","word":"Alerts","rest":" for today","drawings":{"small":{"markup":"\u003cpath d=\"M12 4C15.9 4 18.5 6.5 18.5 10.2V12.6C18.5 14.3 19.05 15.2 19.9 15.75C20.75 16.3 20.65 17.25 19.7 17.25H4.3C3.35 17.25 3.25 16.3 4.1 15.75C4.95 15.2 5.5 14.3 5.5 12.6V10.2C5.5 6.5 8.1 4 12 4ZM12 2V4\"/>\u003cpath fill=\"currentColor\" d=\"M13.5 20.4A1.5 1.1 0 0 1 10.5 20.4Z\"/>","caption":"Same as medium","own":false},"medium":{"markup":"\u003cpath d=\"M12 4C15.9 4 18.5 6.5 18.5 10.2V12.6C18.5 14.3 19.05 15.2 19.9 15.75C20.75 16.3 20.65 17.25 19.7 17.25H4.3C3.35 17.25 3.25 16.3 4.1 15.75C4.95 15.2 5.5 14.3 5.5 12.6V10.2C5.5 6.5 8.1 4 12 4ZM12 2V4\"/>\u003cpath fill=\"currentColor\" d=\"M13.5 20.4A1.5 1.1 0 0 1 10.5 20.4Z\"/>","caption":"Plain bell","own":true},"large":{"markup":"\u003cpath d=\"M12 4C15.9 4 18.5 6.5 18.5 10.2V12.6C18.5 14.3 19.05 15.2 19.9 15.75C20.75 16.3 20.65 17.25 19.7 17.25H4.3C3.35 17.25 3.25 16.3 4.1 15.75C4.95 15.2 5.5 14.3 5.5 12.6V10.2C5.5 6.5 8.1 4 12 4ZM12 2V4\"/>\u003cpath d=\"M8.6 9.8A3.6 3.6 0 0 1 10.7 7.1\"/>\u003cpath fill=\"currentColor\" d=\"M13.5 20.4A1.5 1.1 0 0 1 10.5 20.4Z\"/>","caption":"Adds a glint","own":true}}}],"realSizes":[{"drawing":"small","title":"Small","texts":[12,14]},{"drawing":"medium","title":"Medium","texts":[16,20,24]},{"drawing":"large","title":"Large","texts":[32,48]}],"drawingNames":{"small":"Small","medium":"Medium","large":"Large"},"displayNames":{"qr-code":"QR code","whatsapp":"WhatsApp","wifi":"Wi-Fi","wifi-off":"Wi-Fi off"},"serves":{"small":"12 and 14 px text","medium":"16 to 24 px text, lighter line from 20","large":"32 to 64 px text"}}</script>
+<script>/* ==========================================================================
+ * page/home.js: the Icons page's script (0.3.0, 16 Dec 2026). Inlined after site.js, home page only.
+ * Without it the page still works: the sizes are radio inputs read by CSS, the scale shows the default
+ * icon, the grid's icons link to their files.
+ * With it: the picker, the search, the icon dialog.
+ * ========================================================================== */
+(function () {
+	var data = JSON.parse(document.getElementById('page-data').textContent);
+	var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 	/* ---------- the picker: one icon in the nine rows and the three drawings ---------- */
 
@@ -1884,10 +2529,11 @@ code, pre {
 			showDrawings(drawings, pick);
 			return;
 		}
-		drawings.classList.add('is-changing');
+		var body = document.getElementById('drawings-body');
+		body.classList.add('is-changing');
 		window.setTimeout(function () {
 			showDrawings(drawings, pick);
-			drawings.classList.remove('is-changing');
+			body.classList.remove('is-changing');
 		}, 150);
 	}
 
@@ -1922,6 +2568,11 @@ code, pre {
 			var change = figures[i].querySelector('.drawing-change');
 			change.textContent = shown.caption;
 			change.classList.toggle('is-same', !shown.own);
+		}
+		var real = document.querySelectorAll('#drawings-real .real-sample');
+		for (var r = 0; r < real.length; r++) {
+			real[r].querySelector('svg').innerHTML = pick.drawings[real[r].getAttribute('data-drawing')].markup;
+			real[r].querySelector('.real-word').textContent = pick.word;
 		}
 		alignDrawings();
 	}
@@ -1983,62 +2634,7 @@ code, pre {
 		document.getElementById('icons-empty-query').textContent = value.trim();
 	}
 
-	/* ---------- copy ---------- */
-
-	function copyText(text, button) {
-		function done() {
-			var label = button.getAttribute('data-label') || button.textContent;
-			button.setAttribute('data-label', label);
-			button.textContent = 'Copied';
-			button.classList.add('is-copied');
-			var status = document.getElementById('detail-status');
-			if (status) {
-				status.textContent = 'Copied';
-			}
-			window.setTimeout(function () {
-				button.textContent = label;
-				button.classList.remove('is-copied');
-				if (status) {
-					status.textContent = '';
-				}
-			}, 1600);
-		}
-		if (navigator.clipboard && window.isSecureContext) {
-			navigator.clipboard.writeText(text).then(done, function () {
-				fallbackCopy(text);
-				done();
-			});
-			return;
-		}
-		fallbackCopy(text);
-		done();
-	}
-
-	function fallbackCopy(text) {
-		var area = document.createElement('textarea');
-		area.value = text;
-		area.setAttribute('readonly', '');
-		area.className = 'visually-hidden';
-		document.body.appendChild(area);
-		area.select();
-		try {
-			document.execCommand('copy');
-		} catch (error) {
-			/* nothing more to try: the text is still selectable on the page */
-		}
-		document.body.removeChild(area);
-	}
-
-	function setupCodeLines() {
-		var buttons = document.querySelectorAll('.copy-button');
-		for (var b = 0; b < buttons.length; b++) {
-			buttons[b].hidden = false;
-			buttons[b].addEventListener('click', function (event) {
-				var button = event.currentTarget;
-				copyText(button.parentNode.querySelector('code').textContent, button);
-			});
-		}
-	}
+	var copyText = window.MakoPage.copy;
 
 	/* ---------- the icon dialog ---------- */
 
@@ -2097,9 +2693,41 @@ code, pre {
 		return '<svg class="icon ' + classes + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
 	}
 
-	function humanName(name) {
+	/* an icon's name as words: "calendar-clock" reads "Calendar clock"; acronyms and brands from the map */
+	function displayName(name) {
+		if (data.displayNames[name]) {
+			return data.displayNames[name];
+		}
 		var words = name.replace(/-/g, ' ');
 		return words.charAt(0).toUpperCase() + words.slice(1);
+	}
+
+	function sizeFor(text) {
+		for (var i = 0; i < data.sizes.length; i++) {
+			if (data.sizes[i].text === text) {
+				return data.sizes[i];
+			}
+		}
+		return null;
+	}
+
+	/* each drawing at its real sizes beside the word, for the text sizes it serves */
+	function realSizes(cell, label) {
+		var html = '';
+		for (var g = 0; g < data.realSizes.length; g++) {
+			var group = data.realSizes[g];
+			var samples = '';
+			for (var t = 0; t < group.texts.length; t++) {
+				var size = sizeFor(group.texts[t]);
+				samples += '<span class="real-sample text-' + size.text + '">' + iconSvg(markupIn(cell, size.drawing), 'icon-inline icon-text-' + size.text + ' drawing-' + size.drawing + ' line-' + size.set) + escapeText(label) + '</span>';
+			}
+			html += '<div class="real-group" data-drawing="' + group.drawing + '"><p class="real-label"><span class="real-name">' + group.title + '</span> <span class="real-serves">' + data.serves[group.drawing] + (servesOwn(cell, group.drawing) ? '' : ' · same drawing as medium') + '</span></p><p class="real-samples">' + samples + '</p></div>';
+		}
+		return html;
+	}
+
+	function escapeText(text) {
+		return text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 	}
 
 	function visibleCells() {
@@ -2117,19 +2745,16 @@ code, pre {
 		var name = cell.getAttribute('data-name');
 		var size = currentSize();
 		var list = visibleCells();
-		document.getElementById('detail-name').textContent = name;
-		var sample = document.getElementById('detail-sample');
-		sample.className = 'detail-sample text-' + size.text;
-		sample.innerHTML = iconSvg(markupIn(cell, size.drawing), 'icon-inline icon-text-' + size.text + ' drawing-' + size.drawing + ' line-' + size.set) + '<span>' + humanName(name) + '</span>';
-		document.getElementById('detail-sample-figures').textContent = size.text + ' px text · ' + size.icon + ' px icon · ' + size.line + ' px line · ' + size.label;
+		var label = displayName(name);
+		document.getElementById('detail-name').textContent = label;
+		document.getElementById('detail-file-name').textContent = name;
+		document.getElementById('detail-real').innerHTML = realSizes(cell, label);
 		var drawings = ['small', 'medium', 'large'];
 		var html = '';
 		for (var d = 0; d < drawings.length; d++) {
-			var own = servesOwn(cell, drawings[d]);
 			html += '<figure class="detail-drawing" data-drawing="' + drawings[d] + '">' +
 				iconSvg(markupIn(cell, drawings[d]), 'detail-drawing-icon drawing-' + drawings[d]) +
-				'<figcaption><span class="detail-drawing-name">' + humanName(drawings[d]) + '</span>' +
-				'<span class="detail-drawing-serves">' + data.serves[drawings[d]] + (own ? '' : ' · same as medium') + '</span></figcaption>' +
+				'<figcaption class="detail-drawing-name">' + data.drawingNames[drawings[d]] + '</figcaption>' +
 				'<button class="button button-outline detail-copy-svg" type="button" data-drawing="' + drawings[d] + '">Copy SVG</button></figure>';
 		}
 		document.getElementById('detail-drawings').innerHTML = html;
@@ -2138,6 +2763,7 @@ code, pre {
 			copies[c].setAttribute('aria-label', 'Copy the ' + copies[c].getAttribute('data-drawing') + ' SVG of ' + name);
 			copies[c].addEventListener('click', copySvg);
 		}
+		document.getElementById('detail-size').textContent = size.text;
 		document.getElementById('detail-class').textContent = '<span class="mako-icon mako-icon-' + size.text + ' mako-icon-' + name + '"></span>';
 		var folder = data.folders[size.set];
 		document.getElementById('detail-file').textContent = data.host + folder + name + '.svg';
@@ -2217,10 +2843,8 @@ code, pre {
 		});
 	}
 
-	setupTheme();
 	setupPicker();
 	setupSearch();
-	setupCodeLines();
 	setupDialog();
 })();</script>
 </body>

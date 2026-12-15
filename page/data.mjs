@@ -1,7 +1,8 @@
 /* ==========================================================================
  * page/data.mjs: the words of the public page that depend on the drawings (0.3.0, 16 Dec 2026).
- * Read by build-preview.mjs.
+ * Read by build-site.mjs.
  *
+ * PAGES, MAKER, CONTACT, REPOSITORY, DISPLAY_NAMES: the site around the icons.
  * HOST: the address the pack is served from (full URLs in the code lines and the dialog).
  * PICKER: the icons offered in the scale and in "Three drawings", in order; the first is the default
  *   (house: the clearest change from small to large). Each has the word it sits beside in the scale
@@ -9,8 +10,8 @@
  *   the figures at 1000px: preview-check.mjs measures it),
  *   and one caption per drawing, written by looking at the drawing.
  *   A caption is [words, fingerprint]. The fingerprint is the drawing it was written for; when an
- *   artist redraws, build-preview.mjs warns and names the caption to look at again.
- *   See the current fingerprints: node build-preview.mjs --fingerprints
+ *   artist redraws, build-site.mjs warns and names the caption to look at again.
+ *   See the current fingerprints: node build-site.mjs --fingerprints
  *   Where a drawing is the medium drawing (no own small or large), the page says so by itself.
  * SYNONYMS: everyday words the search also finds (bin finds trash). Unknown names are skipped with a
  *   warning.
@@ -18,6 +19,33 @@
 
 /* where the pack is served: the stylesheet and file addresses on the page are written with it */
 export var HOST = 'https://mako-icons.netlify.app/';
+
+/* who makes it, where the source is, how to write (owner's decisions, 16 Dec 2026) */
+export var MAKER = 'Mario Windsor & Co';
+export var MAKER_URL = 'https://mariowindsor.com';
+export var CONTACT = 'hello@mariowindsor.com';
+export var REPOSITORY = 'https://github.com/MarioWindsor/mako-icons';
+export var YEAR = '2026';
+export var POLICY_DATE = '16 December 2026';
+
+/* the pages of the site: file in dist/, source in page/pages/, the navigation item it marks, its head */
+export var PAGES = [
+	{ file: 'index.html', source: 'index', nav: 'icons', title: 'Mako icons: line icons that sit in a line the way letters do', description: 'Each text size gets its own icon: about 1.25 times the text size, rounded to an even number of pixels, with lines as thick as the letters beside it.' },
+	{ file: 'why.html', source: 'why', nav: 'why', title: 'Why Mako icons', description: 'What is different about Mako icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.' },
+	{ file: 'use.html', source: 'use', nav: 'use', title: 'Use Mako icons', description: 'Three ways to use Mako icons: the stylesheet, a copied SVG or the sprite. The size classes, running text and buttons, the download and the changes from 0.2.0.' },
+	{ file: 'licence.html', source: 'licence', nav: 'licence', title: 'Licence: Mako icons', description: 'Mako icons are free under the MIT licence. What you may do, the one condition, and the trademark note.' },
+	{ file: 'changelog.html', source: 'changelog', nav: '', title: 'Changelog: Mako icons', description: 'What changed in each version of Mako icons.' },
+	{ file: 'privacy.html', source: 'privacy', nav: '', title: 'Privacy: Mako icons', description: 'No cookies, no analytics, no tracking. What the host keeps, and how to reach us.' },
+	{ file: 'terms.html', source: 'terms', nav: '', title: 'Terms: Mako icons', description: 'Short terms for the Mako icons website.' }
+];
+
+/* how an icon's name reads as words where it is not plain (acronyms, brands) */
+export var DISPLAY_NAMES = {
+	'qr-code': 'QR code',
+	'whatsapp': 'WhatsApp',
+	'wifi': 'Wi-Fi',
+	'wifi-off': 'Wi-Fi off'
+};
 
 export var PICKER = [
 	{ name: 'house', word: 'Home', phrase: 'Home visit today', small: ['Solid door', 'b8cda124'], medium: ['Outlined door', '85bcc3e9'], large: ['Adds a chimney', 'db8fb09c'] },
