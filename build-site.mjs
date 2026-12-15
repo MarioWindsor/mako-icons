@@ -244,10 +244,11 @@ function slotTheme() {
    so it still works without JavaScript */
 function slotSizes() {
 	var out = '<div class="size-select"><label class="visually-hidden" for="size-select">Text size</label>';
+	out += '<span class="size-select-prefix" aria-hidden="true">Size</span>';
 	out += '<select class="field size-select-field" id="size-select" name="size">';
 	for (var i = 0; i < SIZES.length; i++) {
 		var text = String(SIZES[i].text);
-		out += '<option id="size-' + text + '" value="' + text + '"' + (text === String(DEFAULT_TEXT) ? ' selected' : '') + ' title="' + SIZES[i].text + 'px text: ' + units(SIZES[i].icon) + 'px icon, ' + SET_LABELS[SIZES[i].set] + '">' + text + 'px text</option>';
+		out += '<option id="size-' + text + '" value="' + text + '"' + (text === String(DEFAULT_TEXT) ? ' selected' : '') + ' title="' + SIZES[i].text + 'px text: ' + units(SIZES[i].icon) + 'px icon, ' + SET_LABELS[SIZES[i].set] + '">' + text + '</option>';
 	}
 	return out + '</select>' + aloneIcon('chevron-down', 20, 'size-select-icon') + '</div>';
 }

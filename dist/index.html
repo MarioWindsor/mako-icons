@@ -1190,11 +1190,21 @@ code, pre {
 
 .size-select-field {
 	width: auto;
-	padding-inline: var(--space-75) calc(var(--space-75) + var(--space-125) + var(--space-25)); /* its chevron is always 20 */
+	padding-inline: calc(var(--space-75) + var(--space-250)) calc(var(--space-75) + var(--space-125) + var(--space-25)); /* room for "Size" before the number; its chevron is always 20 */
 	font-variant-numeric: tabular-nums;
 	appearance: none;
 	-webkit-appearance: none;
 	cursor: pointer;
+}
+
+.size-select-prefix {
+	position: absolute;
+	top: 50%;
+	inset-inline-start: var(--space-75);
+	translate: 0 -50%;
+	color: var(--muted);
+	font-size: var(--p);
+	pointer-events: none;
 }
 
 .size-select-icon {
@@ -2179,7 +2189,7 @@ code, pre {
 				<input class="field icons-search-field" id="icons-search-field" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
 				<p class="icons-count" id="icons-count" aria-live="polite">115 icons</p>
 			</div>
-			<div class="size-select"><label class="visually-hidden" for="size-select">Text size</label><select class="field size-select-field" id="size-select" name="size"><option id="size-12" value="12" title="12px text: 16px icon, small">12px text</option><option id="size-14" value="14" title="14px text: 18px icon, small">14px text</option><option id="size-16" value="16" selected title="16px text: 20px icon, medium">16px text</option><option id="size-20" value="20" title="20px text: 24px icon, medium, light">20px text</option><option id="size-24" value="24" title="24px text: 30px icon, medium, light">24px text</option><option id="size-32" value="32" title="32px text: 40px icon, large">32px text</option><option id="size-40" value="40" title="40px text: 50px icon, large">40px text</option><option id="size-48" value="48" title="48px text: 60px icon, large">48px text</option><option id="size-64" value="64" title="64px text: 80px icon, large">64px text</option></select><svg class="icon icon-size-20 drawing-medium line-medium size-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="chevron-down" data-drawing="medium" data-set="medium"><path d="M5.5 8.75L12 15.25L18.5 8.75"/></svg></div>
+			<div class="size-select"><label class="visually-hidden" for="size-select">Text size</label><span class="size-select-prefix" aria-hidden="true">Size</span><select class="field size-select-field" id="size-select" name="size"><option id="size-12" value="12" title="12px text: 16px icon, small">12</option><option id="size-14" value="14" title="14px text: 18px icon, small">14</option><option id="size-16" value="16" selected title="16px text: 20px icon, medium">16</option><option id="size-20" value="20" title="20px text: 24px icon, medium, light">20</option><option id="size-24" value="24" title="24px text: 30px icon, medium, light">24</option><option id="size-32" value="32" title="32px text: 40px icon, large">32</option><option id="size-40" value="40" title="40px text: 50px icon, large">40</option><option id="size-48" value="48" title="48px text: 60px icon, large">48</option><option id="size-64" value="64" title="64px text: 80px icon, large">64</option></select><svg class="icon icon-size-20 drawing-medium line-medium size-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-name="chevron-down" data-drawing="medium" data-set="medium"><path d="M5.5 8.75L12 15.25L18.5 8.75"/></svg></div>
 		</div>
 	</div>
 	<div class="container">
