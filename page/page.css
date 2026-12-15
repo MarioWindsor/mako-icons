@@ -388,11 +388,12 @@ code, pre {
 	grid-area: name;
 	justify-self: start;
 	display: inline-flex;
-	align-items: center;
+	align-items: baseline;
+	white-space: nowrap;
 	min-height: var(--space-button);
 	color: var(--ink);
-	font-size: var(--label);
-	font-weight: var(--fontweight-small-text-bold);
+	font-size: var(--h4);
+	font-weight: var(--fontweight-large-text); /* 32px is large text: weight 300, as every size from 20 (owner, 16 Dec 2026) */
 	line-height: var(--lineheight-tight);
 	text-decoration: none;
 }
@@ -400,6 +401,7 @@ code, pre {
 .site-version {
 	margin-inline-start: var(--space-25);
 	color: var(--muted);
+	font-size: var(--small); /* small beside the 32px name, so the name never wraps on a phone */
 	font-weight: var(--fontweight-small-text);
 	font-variant-numeric: tabular-nums;
 }
