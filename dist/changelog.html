@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Changelog: Mako icons</title>
-<meta name="description" content="What changed in each version of Mako icons.">
+<title>Changelog: Mako Icons</title>
+<meta name="description" content="What changed in each version of Mako Icons.">
 <link rel="canonical" href="https://mako-icons.netlify.app/changelog.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Mako icons">
-<meta property="og:title" content="Changelog: Mako icons">
-<meta property="og:description" content="What changed in each version of Mako icons.">
+<meta property="og:site_name" content="Mako Icons">
+<meta property="og:title" content="Changelog: Mako Icons">
+<meta property="og:description" content="What changed in each version of Mako Icons.">
 <meta property="og:url" content="https://mako-icons.netlify.app/changelog.html">
 <meta property="og:image" content="https://mako-icons.netlify.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Icons that sit in a line the way letters do. Mako icons, by Mario Windsor &amp; Co.">
+<meta property="og:image:alt" content="Icons that sit in a line the way letters do. Mako Icons, by Mario Windsor &amp; Co.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Changelog: Mako icons">
-<meta name="twitter:description" content="What changed in each version of Mako icons.">
+<meta name="twitter:title" content="Changelog: Mako Icons">
+<meta name="twitter:description" content="What changed in each version of Mako Icons.">
 <meta name="twitter:image" content="https://mako-icons.netlify.app/og.png">
-<meta name="twitter:image:alt" content="Icons that sit in a line the way letters do. Mako icons, by Mario Windsor &amp; Co.">
+<meta name="twitter:image:alt" content="Icons that sit in a line the way letters do. Mako Icons, by Mario Windsor &amp; Co.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -590,13 +590,17 @@ code, pre {
 	font-weight: var(--fontweight-large-text); /* 32px is large text: weight 300, as every size from 20 (owner, 16 Dec 2026) */
 	line-height: var(--lineheight-tight);
 	text-decoration: none;
+
+	/* below 360 px (a 320 px phone) "Mako Icons 3.0" at --h4 meets the theme switch: the owner's rule, "if the name
+	   wraps take it down to --h5" (16 Dec 2026). The one breakpoint outside 500 / 1000 / 1500, kept for that reason */
+	@media (width < 360px) {
+		font-size: var(--h5);
+	}
 }
 
 .site-version {
 	margin-inline-start: var(--space-25);
-	color: var(--muted);
-	font-size: var(--small); /* small beside the 32px name, so the name never wraps on a phone */
-	font-weight: var(--fontweight-small-text);
+	color: var(--muted); /* the name's size and weight, muted (owner, 16 Dec 2026) */
 	font-variant-numeric: tabular-nums;
 }
 
@@ -2134,7 +2138,7 @@ code, pre {
 <!-- Header: name, navigation, theme -->
 <header class="site-header">
 	<div class="site-header-inner container">
-		<a class="site-name" href="index.html">Mako icons <span class="site-version">0.3.0</span></a>
+		<a class="site-name" href="index.html">Mako Icons <span class="site-version">3.0</span></a>
 		<nav class="site-nav" aria-label="Main">
 			<ul>
 				<li><a href="index.html">Icons</a></li>
@@ -2157,7 +2161,7 @@ code, pre {
 
 <section class="section container" aria-labelledby="version-030">
 	<div class="prose">
-		<h2 class="prose-title" id="version-030">0.3.0 · 16 December 2026</h2>
+		<h2 class="prose-title" id="version-030">3.0 · 16 December 2026</h2>
 		<ul class="prose-list">
 			<li>One icon for each text size: about 1.25 times the text size, rounded to an even number of pixels, from 16 to 80.</li>
 			<li>Three drawings by size: small for 12 and 14 px text, medium for 16 to 24, large for 32 to 64.</li>
@@ -2166,11 +2170,11 @@ code, pre {
 			<li>Breaking changes: see <a href="use.html#breaking-title">Use</a>.</li>
 			<li>This site, and the MIT licence.</li>
 		</ul>
-		<h2 class="prose-title" id="version-020">0.2.0 · 14 December 2026</h2>
+		<h2 class="prose-title" id="version-020">2.0 · 14 December 2026</h2>
 		<ul class="prose-list">
 			<li>Icon sizes 16, 20, 24, 32 and 64 px, with a fixed line capped at 2 px.</li>
 		</ul>
-		<h2 class="prose-title" id="version-010">0.1.0 · 13 December 2026</h2>
+		<h2 class="prose-title" id="version-010">1.0 · 13 December 2026</h2>
 		<ul class="prose-list">
 			<li>115 line icons on a 24 grid, and the build that hosts them.</li>
 		</ul>
@@ -2183,7 +2187,7 @@ code, pre {
 	<div class="container">
 		<div class="footer-columns">
 			<div class="footer-about">
-				<p class="footer-name">Mako icons <span class="site-version">0.3.0</span></p>
+				<p class="footer-name">Mako Icons <span class="site-version">3.0</span></p>
 				<p>115 line icons drawn for text.</p>
 				<p><a href="mailto:hello@mariowindsor.com">hello@mariowindsor.com</a></p>
 				<p><a href="https://mariowindsor.com">More from Mario Windsor &amp; Co</a></p>

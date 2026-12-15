@@ -48,6 +48,9 @@ var SMALL = sandbox.S;
 var LARGE = sandbox.L;
 var GROUPS = sandbox.R;
 var VERSION = JSON.parse(readFileSync(HERE + 'package.json', 'utf8')).version;
+/* the version as people see it: without the leading zero, 0.3.0 → 3.0 (owner, 16 Dec 2026). Files, the zip's name and
+   mako-icons.json keep VERSION */
+var SHOWN_VERSION = VERSION.replace(/^0\./, '');
 var DEFAULT_TEXT = 16;
 var DRAWING_NAMES = { small: 'Small', medium: 'Medium', large: 'Large' };
 /* how a file set is named on the page (the medium drawing with the light line, at 20 and 24) */
@@ -345,7 +348,7 @@ function slotCompare() {
 	old = oldSandbox.G;
 	var texts = [12, 16, 32, 64];
 	var icons = [['house', 'Home'], ['calendar', 'Today']];
-	var out = '<div class="compare"><div class="compare-head" aria-hidden="true"><span></span><span>One drawing, scaled (0.2.0)</span><span>Mako icons 0.3.0</span></div>';
+	var out = '<div class="compare"><div class="compare-head" aria-hidden="true"><span></span><span>One drawing, scaled (2.0)</span><span>Mako Icons ' + SHOWN_VERSION + '</span></div>';
 	for (var t = 0; t < texts.length; t++) {
 		var entry = entryForText(texts[t]);
 		var oldLine = Math.round(entry.icon * OLD_LINE / 24 * 100) / 100;
@@ -359,8 +362,8 @@ function slotCompare() {
 		}
 		out += '<div class="compare-row">' +
 			'<p class="compare-size">' + entry.text + ' px text</p>' +
-			'<div class="compare-cell"><p class="compare-label">One drawing, scaled (0.2.0)</p><p class="compare-sample text-' + entry.text + '">' + oldWords + '</p><p class="compare-figures">line ' + oldLine.toFixed(2) + ' px · letters ' + stem.toFixed(2) + ' px · same drawing at every size</p></div>' +
-			'<div class="compare-cell"><p class="compare-label">Mako icons 0.3.0</p><p class="compare-sample text-' + entry.text + '">' + newWords + '</p><p class="compare-figures">line ' + linePx(entry).toFixed(2) + ' px · letters ' + stem.toFixed(2) + ' px · ' + entry.drawing + ' drawing</p></div>' +
+			'<div class="compare-cell"><p class="compare-label">One drawing, scaled (2.0)</p><p class="compare-sample text-' + entry.text + '">' + oldWords + '</p><p class="compare-figures">line ' + oldLine.toFixed(2) + ' px · letters ' + stem.toFixed(2) + ' px · same drawing at every size</p></div>' +
+			'<div class="compare-cell"><p class="compare-label">Mako Icons ' + SHOWN_VERSION + '</p><p class="compare-sample text-' + entry.text + '">' + newWords + '</p><p class="compare-figures">line ' + linePx(entry).toFixed(2) + ' px · letters ' + stem.toFixed(2) + ' px · ' + entry.drawing + ' drawing</p></div>' +
 			'</div>';
 	}
 	return out + '</div>';
@@ -504,7 +507,7 @@ function fill(text, page) {
 		var args = rest.trim() ? rest.trim().split(/\s+/) : [];
 		if (kind === 'value') {
 			var values = {
-				version: VERSION,
+				version: SHOWN_VERSION,
 				count: String(total),
 				host: HOST,
 				maker: escapeHtml(MAKER),
@@ -626,7 +629,7 @@ function filesUnder(root, prefix) {
 }
 
 var ZIP_README = [
-	'Mako icons ' + VERSION,
+	'Mako Icons ' + SHOWN_VERSION + ' (files ' + VERSION + ')',
 	'',
 	total + ' line icons drawn for text. Each text size gets its own icon: about 1.25 times the text size,',
 	'rounded to an even number of pixels, with lines as thick as the letters beside it.',

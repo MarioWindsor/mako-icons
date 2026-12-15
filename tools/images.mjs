@@ -43,7 +43,7 @@ var og = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
 	'.name{font-weight:600;font-size:24px}.muted{color:' + MUTED + '}' +
 	'</style></head><body>' +
 	'<h1>Icons ' + icon('sparkle', big) + ' that sit in a line ' + icon('house', big) + '<br>the way letters ' + icon('pencil', big) + ' do.</h1>' +
-	'<div class="foot"><span><span class="name">Mako icons</span> <span class="muted">' + COUNT + ' free line icons · MIT</span></span><span class="muted">mako-icons.netlify.app</span></div>' +
+	'<div class="foot"><span><span class="name">Mako Icons</span> <span class="muted">' + COUNT + ' free line icons · MIT</span></span><span class="muted">mako-icons.netlify.app</span></div>' +
 	'</body></html>';
 
 var touch = '<!DOCTYPE html><html><head><style>html,body{margin:0}body{width:180px;height:180px;background:' + PAPER + ';display:grid;place-items:center;color:' + INK + '}</style></head><body>' +

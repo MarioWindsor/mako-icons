@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Terms: Mako icons</title>
-<meta name="description" content="Short terms for the Mako icons website.">
+<title>Terms: Mako Icons</title>
+<meta name="description" content="Short terms for the Mako Icons website.">
 <link rel="canonical" href="https://mako-icons.netlify.app/terms.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Mako icons">
-<meta property="og:title" content="Terms: Mako icons">
-<meta property="og:description" content="Short terms for the Mako icons website.">
+<meta property="og:site_name" content="Mako Icons">
+<meta property="og:title" content="Terms: Mako Icons">
+<meta property="og:description" content="Short terms for the Mako Icons website.">
 <meta property="og:url" content="https://mako-icons.netlify.app/terms.html">
 <meta property="og:image" content="https://mako-icons.netlify.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Icons that sit in a line the way letters do. Mako icons, by Mario Windsor &amp; Co.">
+<meta property="og:image:alt" content="Icons that sit in a line the way letters do. Mako Icons, by Mario Windsor &amp; Co.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Terms: Mako icons">
-<meta name="twitter:description" content="Short terms for the Mako icons website.">
+<meta name="twitter:title" content="Terms: Mako Icons">
+<meta name="twitter:description" content="Short terms for the Mako Icons website.">
 <meta name="twitter:image" content="https://mako-icons.netlify.app/og.png">
-<meta name="twitter:image:alt" content="Icons that sit in a line the way letters do. Mako icons, by Mario Windsor &amp; Co.">
+<meta name="twitter:image:alt" content="Icons that sit in a line the way letters do. Mako Icons, by Mario Windsor &amp; Co.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -590,13 +590,17 @@ code, pre {
 	font-weight: var(--fontweight-large-text); /* 32px is large text: weight 300, as every size from 20 (owner, 16 Dec 2026) */
 	line-height: var(--lineheight-tight);
 	text-decoration: none;
+
+	/* below 360 px (a 320 px phone) "Mako Icons 3.0" at --h4 meets the theme switch: the owner's rule, "if the name
+	   wraps take it down to --h5" (16 Dec 2026). The one breakpoint outside 500 / 1000 / 1500, kept for that reason */
+	@media (width < 360px) {
+		font-size: var(--h5);
+	}
 }
 
 .site-version {
 	margin-inline-start: var(--space-25);
-	color: var(--muted);
-	font-size: var(--small); /* small beside the 32px name, so the name never wraps on a phone */
-	font-weight: var(--fontweight-small-text);
+	color: var(--muted); /* the name's size and weight, muted (owner, 16 Dec 2026) */
 	font-variant-numeric: tabular-nums;
 }
 
@@ -2134,7 +2138,7 @@ code, pre {
 <!-- Header: name, navigation, theme -->
 <header class="site-header">
 	<div class="site-header-inner container">
-		<a class="site-name" href="index.html">Mako icons <span class="site-version">0.3.0</span></a>
+		<a class="site-name" href="index.html">Mako Icons <span class="site-version">3.0</span></a>
 		<nav class="site-nav" aria-label="Main">
 			<ul>
 				<li><a href="index.html">Icons</a></li>
@@ -2176,7 +2180,7 @@ code, pre {
 	<div class="container">
 		<div class="footer-columns">
 			<div class="footer-about">
-				<p class="footer-name">Mako icons <span class="site-version">0.3.0</span></p>
+				<p class="footer-name">Mako Icons <span class="site-version">3.0</span></p>
 				<p>115 line icons drawn for text.</p>
 				<p><a href="mailto:hello@mariowindsor.com">hello@mariowindsor.com</a></p>
 				<p><a href="https://mariowindsor.com">More from Mario Windsor &amp; Co</a></p>

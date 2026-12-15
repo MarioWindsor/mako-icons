@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Why Mako icons</title>
-<meta name="description" content="What is different about Mako icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.">
+<title>Why Mako Icons</title>
+<meta name="description" content="What is different about Mako Icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.">
 <link rel="canonical" href="https://mako-icons.netlify.app/why.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Mako icons">
-<meta property="og:title" content="Why Mako icons">
-<meta property="og:description" content="What is different about Mako icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.">
+<meta property="og:site_name" content="Mako Icons">
+<meta property="og:title" content="Why Mako Icons">
+<meta property="og:description" content="What is different about Mako Icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.">
 <meta property="og:url" content="https://mako-icons.netlify.app/why.html">
 <meta property="og:image" content="https://mako-icons.netlify.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Icons that sit in a line the way letters do. Mako icons, by Mario Windsor &amp; Co.">
+<meta property="og:image:alt" content="Icons that sit in a line the way letters do. Mako Icons, by Mario Windsor &amp; Co.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Why Mako icons">
-<meta name="twitter:description" content="What is different about Mako icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.">
+<meta name="twitter:title" content="Why Mako Icons">
+<meta name="twitter:description" content="What is different about Mako Icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.">
 <meta name="twitter:image" content="https://mako-icons.netlify.app/og.png">
-<meta name="twitter:image:alt" content="Icons that sit in a line the way letters do. Mako icons, by Mario Windsor &amp; Co.">
+<meta name="twitter:image:alt" content="Icons that sit in a line the way letters do. Mako Icons, by Mario Windsor &amp; Co.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -590,13 +590,17 @@ code, pre {
 	font-weight: var(--fontweight-large-text); /* 32px is large text: weight 300, as every size from 20 (owner, 16 Dec 2026) */
 	line-height: var(--lineheight-tight);
 	text-decoration: none;
+
+	/* below 360 px (a 320 px phone) "Mako Icons 3.0" at --h4 meets the theme switch: the owner's rule, "if the name
+	   wraps take it down to --h5" (16 Dec 2026). The one breakpoint outside 500 / 1000 / 1500, kept for that reason */
+	@media (width < 360px) {
+		font-size: var(--h5);
+	}
 }
 
 .site-version {
 	margin-inline-start: var(--space-25);
-	color: var(--muted);
-	font-size: var(--small); /* small beside the 32px name, so the name never wraps on a phone */
-	font-weight: var(--fontweight-small-text);
+	color: var(--muted); /* the name's size and weight, muted (owner, 16 Dec 2026) */
 	font-variant-numeric: tabular-nums;
 }
 
@@ -2134,7 +2138,7 @@ code, pre {
 <!-- Header: name, navigation, theme -->
 <header class="site-header">
 	<div class="site-header-inner container">
-		<a class="site-name" href="index.html">Mako icons <span class="site-version">0.3.0</span></a>
+		<a class="site-name" href="index.html">Mako Icons <span class="site-version">3.0</span></a>
 		<nav class="site-nav" aria-label="Main">
 			<ul>
 				<li><a href="index.html">Icons</a></li>
@@ -2151,7 +2155,7 @@ code, pre {
 <main id="main">
 <!-- Why -->
 <section class="page-head container" aria-labelledby="page-title">
-	<h1 class="page-title" id="page-title">Why Mako icons</h1>
+	<h1 class="page-title" id="page-title">Why Mako Icons</h1>
 	<p class="page-lead">Drawn for the text they sit beside, not drawn once and scaled.</p>
 </section>
 
@@ -2159,7 +2163,7 @@ code, pre {
 	<div class="prose">
 		<h2 class="prose-title" id="idea-title">The idea</h2>
 		<p>A common way to make line icons: draw each one once on a 24 px grid, with one stroke, and scale it to every size. The drawing is the same at 12 px and at 64 px, and its line grows and shrinks with it, whatever the letters beside it do.</p>
-		<p>Mako icons is drawn for text:</p>
+		<p>Mako Icons is drawn for text:</p>
 		<ul class="prose-list">
 			<li><strong>One icon size for each text size.</strong> About 1.25 times the text size, rounded to an even number of pixels: 12 px text gets a 16 px icon, 64 px text an 80 px icon.</li>
 			<li><strong>Lines as thick as the letters.</strong> The stem of the text beside it, at the weight it is set in: 400 up to 16 px, 300 from 20 px.</li>
@@ -2173,9 +2177,9 @@ code, pre {
 <section class="section container" aria-labelledby="compare-title">
 	<div class="section-head">
 		<h2 class="section-title" id="compare-title">Side by side</h2>
-		<p class="section-line">The same words and the same icon box at four text sizes. Left: our own 0.2.0 drawing, one drawing with a 1.5 line on the grid, scaled. Right: Mako icons 0.3.0. Under each, the icon’s line and the letters’ stem in pixels.</p>
+		<p class="section-line">The same words and the same icon box at four text sizes. Left: our own 2.0 drawing, one drawing with a 1.5 line on the grid, scaled. Right: Mako Icons 0.3.0. Under each, the icon’s line and the letters’ stem in pixels.</p>
 	</div>
-	<div class="compare"><div class="compare-head" aria-hidden="true"><span></span><span>One drawing, scaled (0.2.0)</span><span>Mako icons 0.3.0</span></div><div class="compare-row"><p class="compare-size">12 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (0.2.0)</p><p class="compare-sample text-12"><span class="compare-pair"><svg class="icon icon-inline icon-text-12 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-12 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M8 5L16 5C20 5 21 6 21 10L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 10C3 6 4 5 8 5Z"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>Today</span></p><p class="compare-figures">line 1.00 px · letters 1.07 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako icons 0.3.0</p><p class="compare-sample text-12"><span class="compare-pair"><svg class="icon icon-inline icon-text-12 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path fill="currentColor" d="M10.25 21V18.25A1.75 1.75 0 0 1 13.75 18.25V21Z"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-12 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z"/><path d="M3 9H21M8 2V6M16 2V6"/></svg>Today</span></p><p class="compare-figures">line 1.10 px · letters 1.07 px · small drawing</p></div></div><div class="compare-row"><p class="compare-size">16 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (0.2.0)</p><p class="compare-sample text-16"><span class="compare-pair"><svg class="icon icon-inline icon-text-16 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-16 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M8 5L16 5C20 5 21 6 21 10L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 10C3 6 4 5 8 5Z"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>Today</span></p><p class="compare-figures">line 1.25 px · letters 1.36 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako icons 0.3.0</p><p class="compare-sample text-16"><span class="compare-pair"><svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z"/><path d="M3 9H21M8 2V6M16 2V6"/><path fill="currentColor" d="M16.5 16.15L16.7 16.15C17.26 16.15 17.4 16.29 17.4 16.85L17.4 17.05C17.4 17.61 17.26 17.75 16.7 17.75L16.5 17.75C15.94 17.75 15.8 17.61 15.8 17.05L15.8 16.85C15.8 16.29 15.94 16.15 16.5 16.15Z"/></svg>Today</span></p><p class="compare-figures">line 1.36 px · letters 1.36 px · medium drawing</p></div></div><div class="compare-row"><p class="compare-size">32 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (0.2.0)</p><p class="compare-sample text-32"><span class="compare-pair"><svg class="icon icon-inline icon-text-32 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span></p><p class="compare-figures">line 2.50 px · letters 2.20 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako icons 0.3.0</p><p class="compare-sample text-32"><span class="compare-pair"><svg class="icon icon-inline icon-text-32 drawing-large line-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/><path d="M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26"/></svg>Home</span></p><p class="compare-figures">line 2.20 px · letters 2.20 px · large drawing</p></div></div><div class="compare-row"><p class="compare-size">64 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (0.2.0)</p><p class="compare-sample text-64"><span class="compare-pair"><svg class="icon icon-inline icon-text-64 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span></p><p class="compare-figures">line 5.00 px · letters 4.39 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako icons 0.3.0</p><p class="compare-sample text-64"><span class="compare-pair"><svg class="icon icon-inline icon-text-64 drawing-large line-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/><path d="M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26"/></svg>Home</span></p><p class="compare-figures">line 4.40 px · letters 4.39 px · large drawing</p></div></div></div>
+	<div class="compare"><div class="compare-head" aria-hidden="true"><span></span><span>One drawing, scaled (2.0)</span><span>Mako Icons 3.0</span></div><div class="compare-row"><p class="compare-size">12 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (2.0)</p><p class="compare-sample text-12"><span class="compare-pair"><svg class="icon icon-inline icon-text-12 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-12 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M8 5L16 5C20 5 21 6 21 10L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 10C3 6 4 5 8 5Z"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>Today</span></p><p class="compare-figures">line 1.00 px · letters 1.07 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako Icons 3.0</p><p class="compare-sample text-12"><span class="compare-pair"><svg class="icon icon-inline icon-text-12 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path fill="currentColor" d="M10.25 21V18.25A1.75 1.75 0 0 1 13.75 18.25V21Z"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-12 drawing-small line-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z"/><path d="M3 9H21M8 2V6M16 2V6"/></svg>Today</span></p><p class="compare-figures">line 1.10 px · letters 1.07 px · small drawing</p></div></div><div class="compare-row"><p class="compare-size">16 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (2.0)</p><p class="compare-sample text-16"><span class="compare-pair"><svg class="icon icon-inline icon-text-16 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-16 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M8 5L16 5C20 5 21 6 21 10L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 10C3 6 4 5 8 5Z"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>Today</span></p><p class="compare-figures">line 1.25 px · letters 1.36 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako Icons 3.0</p><p class="compare-sample text-16"><span class="compare-pair"><svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/></svg>Home</span><span class="compare-pair"><svg class="icon icon-inline icon-text-16 drawing-medium line-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4L16 4C20 4 21 5 21 9L21 16C21 20 20 21 16 21L8 21C4 21 3 20 3 16L3 9C3 5 4 4 8 4Z"/><path d="M3 9H21M8 2V6M16 2V6"/><path fill="currentColor" d="M16.5 16.15L16.7 16.15C17.26 16.15 17.4 16.29 17.4 16.85L17.4 17.05C17.4 17.61 17.26 17.75 16.7 17.75L16.5 17.75C15.94 17.75 15.8 17.61 15.8 17.05L15.8 16.85C15.8 16.29 15.94 16.15 16.5 16.15Z"/></svg>Today</span></p><p class="compare-figures">line 1.36 px · letters 1.36 px · medium drawing</p></div></div><div class="compare-row"><p class="compare-size">32 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (2.0)</p><p class="compare-sample text-32"><span class="compare-pair"><svg class="icon icon-inline icon-text-32 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span></p><p class="compare-figures">line 2.50 px · letters 2.20 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako Icons 3.0</p><p class="compare-sample text-32"><span class="compare-pair"><svg class="icon icon-inline icon-text-32 drawing-large line-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/><path d="M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26"/></svg>Home</span></p><p class="compare-figures">line 2.20 px · letters 2.20 px · large drawing</p></div></div><div class="compare-row"><p class="compare-size">64 px text</p><div class="compare-cell"><p class="compare-label">One drawing, scaled (2.0)</p><p class="compare-sample text-64"><span class="compare-pair"><svg class="icon icon-inline icon-text-64 compare-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" stroke-width="1.5"><path d="M2.5 11L12 3L21.5 11"/><path d="M5 9L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9"/><path d="M10 21V17A2 2 0 0 1 14 17V21"/></svg>Home</span></p><p class="compare-figures">line 5.00 px · letters 4.39 px · same drawing at every size</p></div><div class="compare-cell"><p class="compare-label">Mako Icons 3.0</p><p class="compare-sample text-64"><span class="compare-pair"><svg class="icon icon-inline icon-text-64 drawing-large line-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L9.76 5C11.55 3.4 12.45 3.4 14.24 5L21.5 11.5"/><path d="M5 9.2L5 17C5 20.2 5.8 21 9 21L15 21C18.2 21 19 20.2 19 17L19 9.2"/><path d="M9.75 21V17.25A2.25 2.25 0 0 1 14.25 17.25V21"/><path d="M15.4 6.05L15.4 5.2C15.4 4.4 15.6 4.2 16.4 4.2L18 4.2C18.8 4.2 19 4.4 19 5.2L19 9.26"/></svg>Home</span></p><p class="compare-figures">line 4.40 px · letters 4.39 px · large drawing</p></div></div></div>
 </section>
 
 <section class="section container" aria-labelledby="rhythm-title">
@@ -2201,7 +2205,7 @@ code, pre {
 			<ul class="prose-list">
 				<li>115 icons, aimed at product interfaces: navigation, actions, status, scheduling, money, messages and files. Not a library of thousands.</li>
 				<li>The line was measured on San Francisco, Apple’s system font. Segoe UI and Roboto have slightly different stems, so there the match is close, not exact.</li>
-				<li>It is young: version 0.3.0. It has not yet been checked in Safari or on Windows and Android screens.</li>
+				<li>It is young: version 3.0. It has not yet been checked in Safari or on Windows and Android screens.</li>
 			</ul>
 		</div>
 	</div>
@@ -2210,7 +2214,7 @@ code, pre {
 <section class="section container" aria-labelledby="maker-title">
 	<div class="prose">
 		<h2 class="prose-title" id="maker-title">Who made it</h2>
-		<p><a href="https://mariowindsor.com">Mario Windsor &amp; Co</a> drew Mako icons for its own product interfaces and shares them under the MIT licence, so others can use them too.</p>
+		<p><a href="https://mariowindsor.com">Mario Windsor &amp; Co</a> drew Mako Icons for its own product interfaces and shares them under the MIT licence, so others can use them too.</p>
 	</div>
 </section>
 <!-- END: Why -->
@@ -2220,7 +2224,7 @@ code, pre {
 	<div class="container">
 		<div class="footer-columns">
 			<div class="footer-about">
-				<p class="footer-name">Mako icons <span class="site-version">0.3.0</span></p>
+				<p class="footer-name">Mako Icons <span class="site-version">3.0</span></p>
 				<p>115 line icons drawn for text.</p>
 				<p><a href="mailto:hello@mariowindsor.com">hello@mariowindsor.com</a></p>
 				<p><a href="https://mariowindsor.com">More from Mario Windsor &amp; Co</a></p>

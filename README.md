@@ -1,4 +1,4 @@
-# Mako icons
+# Mako Icons
 
 115 thin, rounded line icons drawn for text: each text size gets its own icon, about 1.25 times the text
 size, rounded to an even number of pixels, with lines as thick as the letters beside it. Drawn from

@@ -30,13 +30,13 @@ export var POLICY_DATE = '16 December 2026';
 
 /* the pages of the site: file in dist/, source in page/pages/, the navigation item it marks, its head */
 export var PAGES = [
-	{ file: 'index.html', source: 'index', nav: 'icons', title: 'Mako icons: line icons that sit in a line the way letters do', description: 'Each text size gets its own icon: about 1.25 times the text size, rounded to an even number of pixels, with lines as thick as the letters beside it.' },
-	{ file: 'why.html', source: 'why', nav: 'why', title: 'Why Mako icons', description: 'What is different about Mako icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.' },
-	{ file: 'use.html', source: 'use', nav: 'use', title: 'Use Mako icons', description: 'Three ways to use Mako icons: the stylesheet, a copied SVG or the sprite. The size classes, running text and buttons, the download and the changes from 0.2.0.' },
-	{ file: 'licence.html', source: 'licence', nav: 'licence', title: 'Licence: Mako icons', description: 'Mako icons are free under the MIT licence. What you may do, the one condition, and the trademark note.' },
-	{ file: 'changelog.html', source: 'changelog', nav: '', title: 'Changelog: Mako icons', description: 'What changed in each version of Mako icons.' },
-	{ file: 'privacy.html', source: 'privacy', nav: '', title: 'Privacy: Mako icons', description: 'No cookies, no analytics, no tracking. What the host keeps, and how to reach us.' },
-	{ file: 'terms.html', source: 'terms', nav: '', title: 'Terms: Mako icons', description: 'Short terms for the Mako icons website.' }
+	{ file: 'index.html', source: 'index', nav: 'icons', title: 'Mako Icons: line icons that sit in a line the way letters do', description: 'Each text size gets its own icon: about 1.25 times the text size, rounded to an even number of pixels, with lines as thick as the letters beside it.' },
+	{ file: 'why.html', source: 'why', nav: 'why', title: 'Why Mako Icons', description: 'What is different about Mako Icons, shown live: one icon size per text size, lines as thick as the letters, three levels of detail, and an even number of pixels.' },
+	{ file: 'use.html', source: 'use', nav: 'use', title: 'Use Mako Icons', description: 'Three ways to use Mako Icons: the stylesheet, a copied SVG or the sprite. The size classes, running text and buttons, the download and the changes from 0.2.0.' },
+	{ file: 'licence.html', source: 'licence', nav: 'licence', title: 'Licence: Mako Icons', description: 'Mako Icons are free under the MIT licence. What you may do, the one condition, and the trademark note.' },
+	{ file: 'changelog.html', source: 'changelog', nav: '', title: 'Changelog: Mako Icons', description: 'What changed in each version of Mako Icons.' },
+	{ file: 'privacy.html', source: 'privacy', nav: '', title: 'Privacy: Mako Icons', description: 'No cookies, no analytics, no tracking. What the host keeps, and how to reach us.' },
+	{ file: 'terms.html', source: 'terms', nav: '', title: 'Terms: Mako Icons', description: 'Short terms for the Mako Icons website.' }
 ];
 
 /* how an icon's name reads as words where it is not plain (acronyms, brands) */
