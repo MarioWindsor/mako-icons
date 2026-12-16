@@ -3,3 +3,5 @@ node_modules
 shots/
 *.log
 .DS_Store
+# the download zip is built for the site only, never kept in the repository (GitHub Support, 17 Dec 2026)
+dist/*.zip

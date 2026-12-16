@@ -6,7 +6,6 @@ geometry on a 24 grid for Mako SaaS. Nothing is copied from another icon set. `w
 in its owner's shape.
 
 - Site: https://mako-icons.netlify.app/ (the icons, why they are different, how to use them)
-- Download: https://mako-icons.netlify.app/mako-icons-0.3.0.zip
 - Licence: MIT (`LICENSE`). The WhatsApp mark and the name "Mako" are not covered.
 - Made by [Mario Windsor & Co](https://mariowindsor.com) · hello@mariowindsor.com
 
@@ -124,7 +123,8 @@ npm run all   # draw.mjs → make-svg.mjs → check.mjs → tools/images.mjs →
   (`build-site.mjs`).
 - `build-site.mjs`: the pages of the site, each one self-contained (no request leaves the site), plus
   `favicon.svg`, `LICENSE`, `mako-icons-<version>.zip` (the svg folders, stylesheet, sprite, manifest,
-  LICENSE, README.txt; written with node:zlib), `sitemap.xml`, `robots.txt`.
+  LICENSE, README.txt; written with node:zlib; built for the site only and not kept in this repository),
+  `sitemap.xml`, `robots.txt`.
 - The site's source is `page/`: `layout.html` (the frame and head of every page), `pages/*.html` (Icons,
   Why, Use, Licence, Changelog, Privacy, Terms), `parts/*.html` (header, footer, the home page's
   sections, the icon dialog), `page.css`, `early.js` (the saved theme before the first paint), `site.js`
